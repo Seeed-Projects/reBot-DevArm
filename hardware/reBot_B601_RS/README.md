@@ -64,6 +64,12 @@ Long-term dragging of Wiring Harness 1 may abrade the motor connector and result
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Wiring Harness Clips for Two Sides of Motor 1 | <img src="./3D_Printed_Parts/images/RS_Motor1_wiring_harness_clip.jpg" width="80"> | `RS_Motor1_wiring_harness_clip.stp` | Bambu Lab Black ABS | 2 | 0.4 mm nozzle, 0.2 mm layer height, 30% infill |
 
+If you run the arm without the gripper, the connector that fed the gripper motor is left open: an XT30 (2+2) male with the 48 V bus on its two power pins. This blank plug is an all-plastic XT30 female. It pushes onto the male and covers the power pins, so they can't be touched or shorted while you handle the arm. There is no metal in it: the pins go into blind holes 1.5 mm deeper than they reach, and their spring holds the plug on, as it holds a real XT30. The two small CAN pins stay uncovered. Unplug or plug it only with the power off, like any XT30 on the arm.
+
+| Part Description | Image | File Name | Material | Qty | Remarks |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| XT30 Blank Plug (covers an unused gripper connector) | <img src="./3D_Printed_Parts/images/XT30_blank_plug.png" width="80"> | [`XT30_blank_plug.step`](./3D_Printed_Parts/XT30_blank_plug.step) · [`XT30_blank_plug.stl`](./3D_Printed_Parts/XT30_blank_plug.stl) | PLA | 1 | 0.4 mm nozzle, 0.12 mm layer height, solid (100% infill), standing on its back face with the posts up, no supports. Ø2.20 mm bores for the Ø2.0 mm pins, tuned on a Bambu Lab P1S (it prints small holes about 0.2 mm under size). The slot takes a zip tie to keep the plug on the cable. 0.5 g. Contributed by [@TimSlendebroek](https://github.com/TimSlendebroek) |
+
 The B601 wrist camera mounts are shared by **B601-RS and B601-DM**. Models, previews, and downloads are maintained in the [shared camera mount catalog](../camera-mounts/README.md).
 
 ### 🧩 Printing Recommendations
