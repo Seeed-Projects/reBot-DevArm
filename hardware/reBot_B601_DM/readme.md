@@ -28,7 +28,7 @@ This BOM is for the reBot Arm B601 DM robotic arm, which uses Damiao 43 series m
 *   3D_Printed_Parts/: Step files for all 3D printed parts.
 *   Metal_Parts/: Step files for all CNC machined metal parts.
 *   Purchased_Parts/: Step files for all purchased components.
-*   reBot_B601_DM_v1.1_20260625.step: Full robotic arm assembly file (current); reBot_B601_DM_v1.1_20260425.step is kept as the previous revision.
+*   reBot_B601_DM_v1.1_20260625.step: Full robotic arm assembly file (current). Previous revisions are available in the git history.
 
 # 🛒[Gets All Parts](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html)
 - We offer five kit options:
@@ -215,7 +215,7 @@ The power supply assembly is divided into two main sections: the Front Cover and
 | Step | Operation Instructions | Image | Remarks |
 |:---:|---|---|---|
 | 1-1 | Prepare the parts and printed components required for front shell assembly | <img src="./Assembly_Steps/powerstep_images/1-1.png" width="80"> | Check that all parts are complete |
-| 1-2 | Wiring sequence instructions for each part; assemble according to the wiring sequence | <img src="./Assembly_Steps/powerstep_images/1-2(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-2(2).png" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-2(3).png" width="80"> | Connect strictly according to the wiring sequence |
+| 1-2 | Wiring sequence instructions for each part; assemble according to the wiring sequence | <img src="./Assembly_Steps/powerstep_images/1-2(1).jpg" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-2(2).jpg" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-2(3).jpg" width="80"> | Connect strictly according to the wiring sequence |
 | 1-3 | Install the XT60 connector | <img src="./Assembly_Steps/powerstep_images/1-3(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-3(2).png" width="80"> | Secure with 304 stainless steel Phillips countersunk head screws M3x8 and hex nuts M3x2.5 |
 | 1-4 | Install the 3-in-1 IEC socket | <img src="./Assembly_Steps/powerstep_images/1-4(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-4(2).png" width="80"> | Secure the 3-in-1 IEC socket with 304 stainless steel Phillips pan head screws M3x8 |
 | 1-5 | Internal wiring of the front shell | <img src="./Assembly_Steps/powerstep_images/1-5(1).png" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-5(2).png" width="80"> | Check connections against the wiring sequence diagram |

@@ -211,7 +211,7 @@ B601 の手首カメラマウントは **B601-RS と B601-DM で共通**です�
 | Step | 操作手順 | 画像 | 備考 |
 |:---:|---|---|---|
 | 1-1 | フロントカバーの組み立てに必要な部品とプリント部品を準備する | <img src="./Assembly_Steps/powerstep_images/1-1.png" width="80"> | 部品がすべて揃っているか確認してください |
-| 1-2 | 各部品の結線順序の説明。結線順序に従って組み立てる | <img src="./Assembly_Steps/powerstep_images/1-2(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-2(2).png" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-2(3).png" width="80"> | 必ず結線順序どおりに接続してください |
+| 1-2 | 各部品の結線順序の説明。結線順序に従って組み立てる | <img src="./Assembly_Steps/powerstep_images/1-2(1).jpg" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-2(2).jpg" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-2(3).jpg" width="80"> | 必ず結線順序どおりに接続してください |
 | 1-3 | XT60 コネクタを取り付ける | <img src="./Assembly_Steps/powerstep_images/1-3(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-3(2).png" width="80"> | 304ステンレス十字穴付き皿ねじ M3x8 と六角ナット M3x2.5 で固定します |
 | 1-4 | 三合一 IEC ソケットを取り付ける | <img src="./Assembly_Steps/powerstep_images/1-4(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-4(2).png" width="80"> | 三合一 IEC ソケットを304ステンレス十字穴付きなべねじ M3x8 で固定します |
 | 1-5 | フロントカバー内部の配線 | <img src="./Assembly_Steps/powerstep_images/1-5(1).png" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-5(2).png" width="80"> | 結線順序図と照らし合わせて接続を確認してください |
