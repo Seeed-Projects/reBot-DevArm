@@ -9,7 +9,8 @@
     <exclude body1="base_link" body2="link1"/>
     <exclude body1="link1" body2="link2"/>
     <exclude body1="link2" body2="link3"/>
-    <exclude body1="link2" body2="link5"/>
+    <!-- link2/link5 is NOT excluded: the folded wrist link rests on link2 (a real stop). Excluding it let link5
+         sink into link2 and the wrist sag to about -0.2 rad at rest. -->
     <exclude body1="link3" body2="link4"/>
     <exclude body1="link3" body2="link5"/>
     <exclude body1="link4" body2="link5"/>

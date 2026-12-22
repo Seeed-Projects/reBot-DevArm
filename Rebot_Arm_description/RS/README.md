@@ -23,7 +23,8 @@ RS/
 - The current RS URDF uses measured masses and centers of mass. The model totals 6.5503 kg. Each gripper finger weighs 55.9 g and has 0–50 mm of travel. [URDF source](urdf/ReBot_Arm_RS.urdf)
 - Each 55.9 g finger consists of 43.9 g of metal hardware and a 12.0 g 3D-printed finger. Pinocchio has six revolute joints and two prismatic finger joints, with `nq = nv = 8`.
 - `meshes/visual/` contains 54 STL files used only for rendering and colors, including wrist-camera visuals.
-- `meshes/shared/` contains 10 STL files used for both rendering and collision. RS currently has no independent meshes used only for URDF collision.
+- `meshes/shared/` contains 12 STL files used for both rendering and collision, including `upper_limit_left.STL` / `upper_limit_right.STL`: the CNC "Upper Limit L/R" plates (`hardware/reBot_B601_RS/Metal_Parts/2-Upper-Limit_*.stp`) that act as the joint 2 mechanical stop. They ride on `link2` and rest on `link1` when the arm is folded, and were cut from the full assembly STEP. In MJCF they touch `link1` through explicit `<pair>` contacts, because `link1`/`link2` meshes overlap at the joint and are never collided otherwise. RS currently has no independent meshes used only for URDF collision.
+- `link2`/`link5` is intentionally **not** excluded from collision in `rs_grasp_scene.xml`: the folded wrist rests on `link2`. Excluding the pair lets `link5` sink into `link2`, so the unpowered arm sags (`joint4` settles at about -0.2 rad instead of +0.03 rad).
 - `meshes/mujoco_collision/` contains 10 MuJoCo collision meshes for the front, middle, and rear finger segments, carriages, and travel stops.
 - The URDF uses `../meshes/...` relative paths and does not depend on ROS package URIs. Copy the complete `RS/` directory to use it.
 - The ROS 2 runtime model remains in `rebotarm_ros2_RS/src/rebotarm_bringup/description/`. Compare and synchronize the two locations after model updates.
