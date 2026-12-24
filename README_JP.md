@@ -175,6 +175,7 @@ B601 の公開後、コミュニティから最も多く寄せられた質問は
 | :--- | :---: | :--- | :--- |
 | iPhone、HEBI Mobile I/O、Meta Quest によるテレオペレーション | [@ammarjmahmood](https://github.com/ammarjmahmood) | スマートフォンや Quest コントローラーを動かすとグリッパーが追従します。TidyBot++（CoRL 2024）の相対姿勢マッピングを採用：ネイティブ SwiftUI と ARKit の iPhone アプリ、HEBI Mobile I/O、Quest の WebXR パススルー、200 Hz MIT ドライバー、重力フィードフォワード、公式 RS URDF による逆運動学と安全インターロック。B601-RS と iPhone 16 Pro Max で検証済み。 | [rebot-phone-teleop](https://github.com/ammarjmahmood/rebot-phone-teleop) |
 | ハンドヘルド HMI、Zephyr RTOS / CAN / ROS 2 | [@xiayip](https://github.com/xiayip) | reBot Arm RS 向けのハンドヘルド端末。関節のリアルタイムテレメトリ、エンコーダによる位置制御、ダンピング／インピーダンスモード、手導きによる軌道記録・再生、Flash 永続保存、ROS 2 コントローラ切替要求に対応。 | [reBot_Arm_HMI](https://github.com/xiayip/reBot_Arm_HMI) · [動画デモ](https://www.bilibili.com/video/BV1MNnw6gEEe/) |
+| Windows での LeRobot v3 データ収集 | [@ken-ab](https://github.com/ken-ab) | PCAN-USB で接続した B601-RS で、ダイレクトティーチングやリーダー・フォロワー方式の遠隔操作による実演を記録。ローカルのブラウザで俯瞰映像と手首カメラの映像を関節角度とともにフレーム単位で確認できます。 | [Abai All In Lab](https://github.com/ken-ab/abai-all-in-embodied/tree/main/skills/abai-allin-lab/b601) |
 
 ## ⚙️ ハードウェア仕様
 
