@@ -23,7 +23,8 @@ RS/
 - 当前 RS URDF 使用实测质量和质心。模型总质量为 6.5503 kg，每侧夹爪手指为 55.9 g，滑动行程各为 0–50 mm。 [URDF 源文件](urdf/ReBot_Arm_RS.urdf)
 - 每侧 55.9 g 由 43.9 g 金属件及 12.0 g 3D 打印件组成。Pinocchio 中包含六个旋转关节与两个夹爪滑动关节，`nq = nv = 8`。
 - `meshes/visual/` 包含 54 个仅用于渲染和配色的 STL（含腕部相机视觉件）。
-- `meshes/shared/` 包含 10 个同时用于渲染和碰撞的 STL；RS 当前没有只用于 URDF 碰撞的独立网格。
+- `meshes/shared/` 包含 12 个同时用于渲染和碰撞的 STL，其中 `upper_limit_left.STL` / `upper_limit_right.STL` 是 CNC 加工的“上限位 L/R”板（`hardware/reBot_B601_RS/Metal_Parts/2-Upper-Limit_*.stp`），即关节 2 的机械限位：它们装在 `link2` 上，机械臂折叠时顶在 `link1` 上，网格取自完整装配体 STEP。MJCF 中它们通过显式 `<pair>` 与 `link1` 接触（`link1`/`link2` 网格在关节处重叠，默认不做碰撞）；RS 当前没有只用于 URDF 碰撞的独立网格。
+- `rs_grasp_scene.xml` 中有意**不**排除 `link2`/`link5` 的碰撞：折叠时腕部连杆搭在 `link2` 上。若排除该碰撞对，`link5` 会陷入 `link2`，断电后的机械臂会下垂（`joint4` 静止在约 -0.2 rad，而不是约 +0.03 rad）。
 - `meshes/mujoco_collision/` 包含 10 个 MuJoCo 使用的夹指前、中、后段以及滑块、限位块碰撞网格。
 - URDF 使用 `../meshes/...` 相对路径，不依赖 ROS package URI，复制整个 `RS/` 目录即可使用。
 - ROS 2 运行时模型仍位于 `rebotarm_ros2_RS/src/rebotarm_bringup/description/`，两处模型更新后应同步核对。

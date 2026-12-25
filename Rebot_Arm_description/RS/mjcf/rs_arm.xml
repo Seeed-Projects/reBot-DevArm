@@ -8,6 +8,8 @@
     <mesh name="pla2_black" file="visual/pla2_black.STL" />
     <mesh name="pla2_green" file="visual/pla2_green.STL" />
     <mesh name="link2" file="shared/link2.STL" />
+    <mesh name="upper_limit_left" file="shared/upper_limit_left.STL" />
+    <mesh name="upper_limit_right" file="shared/upper_limit_right.STL" />
     <mesh name="cnc3" file="visual/cnc3.STL" />
     <mesh name="motor_4" file="visual/motor_4.STL" />
     <mesh name="pla3_black" file="visual/pla3_black_without_seeed_badge.STL" />
@@ -135,7 +137,7 @@
         <joint name="joint1" type="hinge" axis="0 0 -1" limited="true" range="-2.8 2.8" damping="0.5" frictionloss="0"/>
         <inertial pos="0.00817652280320541 0.00122584211922395 0.0331419658967293" mass="0.4658" fullinertia="0.00025207 0.00015464 0.00023416 0 -0.00002832 0"/>
         <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="link1" />
-        <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link1" />
+        <geom name="link1_collision" pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link1" />
         <body name="link2" pos="0.020343 0.027237 0.07" quat="0.7071055 -0.7071081 0 0">
           <joint name="joint2" type="hinge" axis="0 0 1" limited="true" range="-0.2 3.14" damping="0.5" frictionloss="0"/>
           <inertial pos="-0.0646343092625248 0.0202916447981769 -0.0271551938501484" mass="1.9641" fullinertia="0.00073374 0.01255987 0.01281387 -0.00000043 0.00000851 0.00000128"/>
@@ -143,6 +145,15 @@
           <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="cnc2" />
           <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_pla_black_mat" type="mesh" mesh="pla2_black" />
           <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_seeed_green_mat" type="mesh" mesh="pla2_green" />
+          <!-- CNC "Upper Limit L/R" plates: the mechanical stop that rests link2 on link1 at joint2 = 0 (missing from the
+               SolidWorks export; cut from the vendor assembly STEP, 0.9 mm fit onto link2.STL). link1 and link2 meshes
+               overlap at the joint, so MuJoCo never collides them; the plates touch link1 only through the <pair>s below. -->
+          <geom name="upper_limit_left_visual" pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="upper_limit_left" />
+          <geom name="upper_limit_left_collision" pos="0 0 0" rgba="0 0 0 0" group="3" contype="0" conaffinity="0" type="mesh" mesh="upper_limit_left"
+                friction="1.0 0.02 0.002" solref="0.004 1" solimp="0.95 0.99 0.001" />
+          <geom name="upper_limit_right_visual" pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="upper_limit_right" />
+          <geom name="upper_limit_right_collision" pos="0 0 0" rgba="0 0 0 0" group="3" contype="0" conaffinity="0" type="mesh" mesh="upper_limit_right"
+                friction="1.0 0.02 0.002" solref="0.004 1" solimp="0.95 0.99 0.001" />
           <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link2" />
           <body name="link3" pos="-0.236 0 0">
             <joint name="joint3" type="hinge" axis="0 0 -1" limited="true" range="-0.2 3.14" damping="0.5" frictionloss="0"/>
@@ -304,6 +315,9 @@
          otherwise those internal seams friction-lock the opening stroke.  This
          matches the validated DM gripper collision model. -->
     <exclude body1="gripper_left" body2="gripper_right"/>
+    <!-- joint2 stop: the plates on link2 rest on link1 (explicit pairs bypass the parent/child filter) -->
+    <pair geom1="link1_collision" geom2="upper_limit_left_collision" condim="3" friction="1 1 0.02 0.002 0.002"/>
+    <pair geom1="link1_collision" geom2="upper_limit_right_collision" condim="3" friction="1 1 0.02 0.002 0.002"/>
   </contact>
   <actuator>
     <!-- 臂关节作动器使用 <motor>：由 Python 中的 POS_VEL 串级控制器驱动。

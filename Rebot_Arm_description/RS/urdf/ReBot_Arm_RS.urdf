@@ -193,6 +193,35 @@
           filename="../meshes/shared/link2.STL" />
       </geometry>
     </collision>
+      <!-- CNC "Upper Limit L/R" plates (hardware/reBot_B601_RS/Metal_Parts/2-Upper-Limit_*.stp). They are the
+         mechanical stop that rests link2 on link1 when the arm is folded at joint2 = 0; the SolidWorks export
+         left them out. Meshes cut from the full assembly STEP, already in this link's frame. -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/shared/upper_limit_left.STL" />
+      </geometry>
+      <material name="rs_anodized_silver" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/shared/upper_limit_left.STL" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/shared/upper_limit_right.STL" />
+      </geometry>
+      <material name="rs_anodized_silver" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/shared/upper_limit_right.STL" />
+      </geometry>
+    </collision>
   </link>
   <joint
     name="joint2"
