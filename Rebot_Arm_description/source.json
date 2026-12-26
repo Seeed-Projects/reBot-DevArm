@@ -483,7 +483,7 @@
     },
     {
       "path": "DM/mjcf/rebotarm_b601_colored.xml",
-      "sha256": "1ab5652c61ca7f7f7feed34be6d5afcbc91ad2f812c238fed00b6b3a9ddaf63d",
+      "sha256": "f1375fa357490a0b86ca33f4eaa6ba9d71cd59bd278072c688e5793a652aa1bd",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_mujoco/models/rebotarm_b601_colored.xml",
@@ -501,7 +501,7 @@
     },
     {
       "path": "DM/mjcf/rebotarm_b601_stl.xml",
-      "sha256": "cb03448542611ff154655b97bd5bb4fcc24bcfd972fcfca9d642cd1c38c8a92f",
+      "sha256": "d71cd1b8929d6983ee7aa8ec874d4447319d87ddcb8e01d2d938a7fa0195edc6",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_mujoco/models/rebotarm_b601_stl.xml",

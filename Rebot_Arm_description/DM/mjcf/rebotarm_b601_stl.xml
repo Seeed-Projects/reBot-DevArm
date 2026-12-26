@@ -103,14 +103,14 @@
                   <geom name="link6_visual" type="mesh" mesh="link6_mesh" material="link_mat"/>
 
                   <body name="end_link" pos="0 0 0.15539" quat="0.0000327579 0.7071080791 -0.0000327581 0.7071054818">
-                    <inertial pos="-0.0737654296 -0.0000095081 0.0000070433" mass="0.5" diaginertia="0.00037354 0.00015830 0.00045353"/>
+                    <inertial pos="-0.07492123603 6.860139348e-06 -7.681169284e-06" mass="0.3882" fullinertia="0.0003063529736 0.0001137940927 0.0003737621931 -1.563473381e-07 5.140357628e-07 -1.025394223e-06"/>
                     <geom name="gripper_base_visual" type="mesh" mesh="gripper_base_mesh" material="gripper_mat"/>
                     <geom name="gripper_palm_collision" type="box" pos="-0.090 0 0" size="0.018 0.090 0.034" rgba="0.18 0.22 0.21 0.12" contype="1" conaffinity="1" condim="6" mass="0.02" friction="1.2 0.10 0.02" solref="0.003 1" solimp="0.98 0.995 0.0005"/>
                     <site name="tcp" pos="-0.105 0 0" size="0.008" rgba="1 0.34 0.16 1"/>
 
                     <body name="finger_left_link" pos="0 0 0">
                       <joint name="finger_left" type="slide" axis="0 1 0" range="0 0.05"/>
-                      <inertial pos="0 0 0" mass="0.03" diaginertia="0.00001 0.00001 0.00001"/>
+                      <inertial pos="-0.06977348246 0.008873565107 0.003629107093" mass="0.0559" fullinertia="2.840092016e-05 2.038803338e-05 3.431763831e-05 -3.744740801e-06 3.109543825e-06 4.00238964e-06"/>
                       <geom name="finger_left_visual" type="mesh" mesh="finger_left_mesh" material="gripper_mat"/>
                       <geom name="finger_left_collision" type="box" pos="-0.105 0.014 0" size="0.045 0.007 0.020" rgba="0.18 0.22 0.21 0.20" contype="1" conaffinity="1" condim="6" mass="0.01" friction="6.0 0.25 0.04" solref="0.003 1" solimp="0.98 0.995 0.0005"/>
                       <geom name="finger_left_rear_collision" type="box" pos="-0.030 0.014 0" size="0.030 0.007 0.020" rgba="0.18 0.22 0.21 0.12" contype="1" conaffinity="1" condim="6" mass="0.006" friction="6.0 0.25 0.04" solref="0.003 1" solimp="0.98 0.995 0.0005"/>
@@ -118,7 +118,7 @@
 
                     <body name="finger_right_link" pos="0 0 0">
                       <joint name="finger_right" type="slide" axis="0 1 0" range="-0.05 0"/>
-                      <inertial pos="0 0 0" mass="0.03" diaginertia="0.00001 0.00001 0.00001"/>
+                      <inertial pos="-0.06973082816 -0.009006251259 -0.003512765964" mass="0.0559" fullinertia="2.842436227e-05 2.037253503e-05 3.419509349e-05 3.736926924e-06 -3.102547418e-06 4.071671987e-06"/>
                       <geom name="finger_right_visual" type="mesh" mesh="finger_right_mesh" material="gripper_mat"/>
                       <geom name="finger_right_collision" type="box" pos="-0.105 -0.014 0" size="0.045 0.007 0.020" rgba="0.18 0.22 0.21 0.20" contype="1" conaffinity="1" condim="6" mass="0.01" friction="6.0 0.25 0.04" solref="0.003 1" solimp="0.98 0.995 0.0005"/>
                       <geom name="finger_right_rear_collision" type="box" pos="-0.030 -0.014 0" size="0.030 0.007 0.020" rgba="0.18 0.22 0.21 0.12" contype="1" conaffinity="1" condim="6" mass="0.006" friction="6.0 0.25 0.04" solref="0.003 1" solimp="0.98 0.995 0.0005"/>
