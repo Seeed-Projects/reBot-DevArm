@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 V2 = "data-collection-camera-mount-v2"
 BOX = ROOT / "data-collection-environment/box.usdz"
 TALL_MOUNTS = {"mount-1", "mount-2", "mount-3", "mount-4"}
+# These V2 tabletop brackets use assembly illustrations instead of studio renders.
+EXCLUDED_DEFAULT_SOURCES = {"v2-d405-top-mount", "v2-gemini336-top-mount"}
 # Convert Y-up geometry to Z-up without flipping the winding.
 Y_UP_TO_Z_UP = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]])
 
@@ -244,6 +246,7 @@ def main():
         for folder in ("b601-camera-mounts", "data-collection-camera-mounts")
         for source in sorted((ROOT / folder).glob("**/*"))
         if source.suffix.lower() in {".step", ".stp"}
+        and source.stem not in EXCLUDED_DEFAULT_SOURCES
         and preview_target(source).parent == ROOT / "images"
     ] + [BOX]
     for source in sources:
