@@ -175,7 +175,7 @@
                   <geom name="link6_matte_black_visual" type="mesh" mesh="link6_matte_black_mesh" material="matte_black_mat"/>
 
                   <body name="end_link" pos="0 0 0.15539" quat="0.0000327579 0.7071080791 -0.0000327581 0.7071054818">
-                    <inertial pos="-0.0737654296 -0.0000095081 0.0000070433" mass="0.5" diaginertia="0.00037354 0.00015830 0.00045353"/>
+                    <inertial pos="-0.07492123603 6.860139348e-06 -7.681169284e-06" mass="0.3882" fullinertia="0.0003063529736 0.0001137940927 0.0003737621931 -1.563473381e-07 5.140357628e-07 -1.025394223e-06"/>
                     <geom name="gripper_base_hardware_black_visual" type="mesh" mesh="gripper_base_hardware_black_mesh" material="gripper_hardware_black_mat"/>
                     <geom name="gripper_base_metal_visual" type="mesh" mesh="gripper_base_metal_mesh" material="gripper_base_metal_mat"/>
                     <geom name="gripper_base_seeed_yellow_visual" type="mesh" mesh="gripper_base_seeed_yellow_mesh" material="gripper_seeed_yellow_mat"/>
@@ -184,7 +184,7 @@
 
                     <body name="finger_left_link" pos="0 0 0">
                       <joint name="finger_left" type="slide" axis="0 1 0" range="0 0.05"/>
-                      <inertial pos="0 0 0" mass="0.03" diaginertia="0.00001 0.00001 0.00001"/>
+                      <inertial pos="-0.06977348246 0.008873565107 0.003629107093" mass="0.0559" fullinertia="2.840092016e-05 2.038803338e-05 3.431763831e-05 -3.744740801e-06 3.109543825e-06 4.00238964e-06"/>
                       <geom name="finger_left_body_visual" type="mesh" mesh="finger_left_body_mesh" material="gripper_finger_black_mat"/>
                       <geom name="finger_left_carriage_visual" type="mesh" mesh="finger_left_carriage_mesh" material="gripper_carriage_grey_mat"/>
                       <geom name="finger_left_travel_stop_visual" type="mesh" mesh="finger_left_travel_stop_mesh" material="gripper_seeed_yellow_mat"/>
@@ -198,7 +198,7 @@
 
                     <body name="finger_right_link" pos="0 0 0">
                       <joint name="finger_right" type="slide" axis="0 1 0" range="-0.05 0"/>
-                      <inertial pos="0 0 0" mass="0.03" diaginertia="0.00001 0.00001 0.00001"/>
+                      <inertial pos="-0.06973082816 -0.009006251259 -0.003512765964" mass="0.0559" fullinertia="2.842436227e-05 2.037253503e-05 3.419509349e-05 3.736926924e-06 -3.102547418e-06 4.071671987e-06"/>
                       <geom name="finger_right_body_visual" type="mesh" mesh="finger_right_body_mesh" material="gripper_finger_black_mat"/>
                       <geom name="finger_right_carriage_visual" type="mesh" mesh="finger_right_carriage_mesh" material="gripper_carriage_grey_mat"/>
                       <geom name="finger_right_travel_stop_visual" type="mesh" mesh="finger_right_travel_stop_mesh" material="gripper_seeed_yellow_mat"/>

@@ -46,6 +46,34 @@ def verify_rs_inertials(arm):
             raise ValueError(f'Invalid RS MJCF finger range: {name}')
 
 
+def verify_dm_inertials(arm):
+    urdf = ET.parse(arm / 'urdf/ReBot_Arm_DM.urdf')
+    for filename in ('rebotarm_b601_colored.xml', 'rebotarm_b601_stl.xml'):
+        mjcf = ET.parse(arm / 'mjcf' / filename)
+        for name in ('end_link', 'finger_left_link', 'finger_right_link'):
+            link = urdf.find(f'link[@name="{name}"]')
+            expected = link.find('inertial')
+            actual = mjcf.find(f'.//body[@name="{name}"]/inertial')
+            if actual is None:
+                raise ValueError(f'Missing DM MJCF inertial: {filename}: {name}')
+            tensor = expected.find('inertia').attrib
+            expected_values = [
+                float(expected.find('mass').attrib['value']),
+                *map(float, expected.find('origin').attrib['xyz'].split()),
+                *(float(tensor[key]) for key in ('ixx', 'iyy', 'izz', 'ixy', 'ixz', 'iyz')),
+            ]
+            values = [float(actual.attrib['mass']), *map(float, actual.attrib['pos'].split())]
+            if 'fullinertia' in actual.attrib:
+                values.extend(map(float, actual.attrib['fullinertia'].split()))
+            else:
+                values.extend([*map(float, actual.attrib['diaginertia'].split()), 0.0, 0.0, 0.0])
+            if len(values) != len(expected_values) or not all(
+                math.isclose(a, b, rel_tol=0.0, abs_tol=1e-8)
+                for a, b in zip(expected_values, values)
+            ):
+                raise ValueError(f'DM URDF and MJCF inertials differ: {filename}: {name}')
+
+
 def verify(description, simulate=False):
     manifest = json.loads((description / 'source.json').read_text())
     for entry in manifest['files']:
@@ -83,6 +111,7 @@ def verify(description, simulate=False):
                     contained(base, (model.parent / meshdir / mesh.attrib['file']).resolve().relative_to(base.resolve()))
             models.append(model)
     verify_rs_inertials(description / 'RS')
+    verify_dm_inertials(description / 'DM')
     if simulate:
         import mujoco
         import numpy as np
