@@ -1,0 +1,3487 @@
+{
+  "source": "reBot_B601_RS_v1.0_20260625.step",
+  "sha256": "40c2b7c134ea7471f79861abf537bd02ba2f5da4bd36f0526e1891cad5a1f771",
+  "instances": {
+    "01-BASE_ASM/Base_Purchase_Parts/7-HM4-70": 4,
+    "01-BASE_ASM/Base_Purchase_Parts/7-KM3-7": 8,
+    "01-BASE_ASM/Base_Purchase_Parts/6-THRUST-BEARING-OD78ID55H5": 1,
+    "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06": 1,
+    "01-BASE_ASM/Base_Purchase_Parts/9-SOCKET-XT30-2-2": 2,
+    "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2": 1,
+    "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1": 1,
+    "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE": 1,
+    "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM1-ROTOR-1": 1,
+    "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-CD": 2,
+    "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L": 1,
+    "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R": 1,
+    "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16": 12,
+    "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-8": 6,
+    "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-XT30_2_2-V1": 4,
+    "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-30": 8,
+    "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-KM3-7": 24,
+    "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-KA3-12": 14,
+    "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-8": 8,
+    "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-M-RS06": 2,
+    "03-RS-LINK-2_ASM/Link2_Purchase_Parts/6-BEARING-F6803ZZ-OD26ID17H5": 1,
+    "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-DOWN-DL": 1,
+    "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-SPACE-UP": 1,
+    "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-DOWN-DR": 1,
+    "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-COVER": 1,
+    "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1": 2,
+    "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2": 2,
+    "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-Upper-Limit_L": 1,
+    "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-Upper-Limit_R": 1,
+    "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3": 2,
+    "04-RS-LINK-3_ASM/Link3_Purchase_Parts/7-HM4-16": 6,
+    "04-RS-LINK-3_ASM/Link3_Purchase_Parts/7-HM3-8": 12,
+    "04-RS-LINK-3_ASM/Link3_Purchase_Parts/7-KA3-12": 20,
+    "04-RS-LINK-3_ASM/Link3_Purchase_Parts/7-KM3-7": 16,
+    "04-RS-LINK-3_ASM/Link3_Purchase_Parts/6-BEARING-F6803ZZ-OD26ID17H5": 1,
+    "04-RS-LINK-3_ASM/Link3_Purchase_Parts/9-M-RS00": 1,
+    "04-RS-LINK-3_ASM/Link3_Purchase_Parts/9-XT30_2_2-V1": 2,
+    "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-CD": 4,
+    "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-SPACE-UP-2": 1,
+    "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-SPACE-M4-STATOR": 1,
+    "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP": 1,
+    "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-RSM3-ROTATOR-R": 1,
+    "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-RSM3-ROTATOR-L": 1,
+    "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L": 1,
+    "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R": 1,
+    "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-HANDLE": 1,
+    "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-SPACE-UP": 1,
+    "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-UP-DL": 1,
+    "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-UP-DR": 1,
+    "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-COVER": 1,
+    "05-RS-LINK-4_ASM/Link4_Purchase_Parts/7-KM3-7": 10,
+    "05-RS-LINK-4_ASM/Link4_Purchase_Parts/7-HM3-8": 10,
+    "05-RS-LINK-4_ASM/Link4_Purchase_Parts/2-CD": 2,
+    "05-RS-LINK-4_ASM/Link4_Purchase_Parts/9-XT30_2_2-V1": 2,
+    "05-RS-LINK-4_ASM/Link4_Purchase_Parts/9-M-RS00": 1,
+    "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR": 1,
+    "05-RS-LINK-4_ASM/Link4_Metal_Parts/1-O-CLIP": 1,
+    "06-RS-LINK-5_ASM/Link5_Purchase_Parts/7-HM3-8": 15,
+    "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00": 1,
+    "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-XT30_2_2-V1": 2,
+    "06-RS-LINK-5_ASM/Link5_3D_Printed_Parts/1-STOPPER-1": 1,
+    "06-RS-LINK-5_ASM/Link5_Metal_Parts/2-RSM6-RORATOR-2": 1,
+    "06-RS-LINK-5_ASM/Link5_Metal_Parts/2-RSM6-RORATOR-1": 1,
+    "06-RS-LINK-5_ASM/Link5_Metal_Parts/1-O-CLIP": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-XT30_2_2-V1": 2,
+    "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SILICONE-L30W9H2": 4,
+    "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-RAIL-170": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SLIDER": 2,
+    "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-M-RS00": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/5-GEAR-1M16C": 1,
+    "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP": 2,
+    "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX": 2,
+    "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-M7-ROTOR": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-M6-ROTOR": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-M7-STATOR": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/1-O-CLIP": 1,
+    "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M": 2,
+    "2-LINK-4_5-R": 1,
+    "2-LINK-4_5-L": 1
+  },
+  "visuals": [
+    {
+      "link": "base_link",
+      "mesh": "step_base_link_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 22432,
+      "solids": {
+        "01-BASE_ASM/Base_Purchase_Parts/6-THRUST-BEARING-OD78ID55H5": 26
+      }
+    },
+    {
+      "link": "base_link",
+      "mesh": "step_base_link_base_black",
+      "material": "rs_base_black",
+      "triangles": 41226,
+      "solids": {
+        "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2": 1,
+        "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1": 1,
+        "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE": 1
+      }
+    },
+    {
+      "link": "base_link",
+      "mesh": "step_base_link_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 4744,
+      "solids": {
+        "01-BASE_ASM/Base_Purchase_Parts/7-HM4-70": 4,
+        "01-BASE_ASM/Base_Purchase_Parts/7-KM3-7": 8
+      }
+    },
+    {
+      "link": "base_link",
+      "mesh": "step_base_link_motor_black",
+      "material": "rs_motor_black",
+      "triangles": 49448,
+      "solids": {
+        "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06": 2,
+        "01-BASE_ASM/Base_Purchase_Parts/9-SOCKET-XT30-2-2": 2
+      }
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "step_gripper_end_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 6864,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-RAIL-170": 1,
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1": 1
+      }
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "step_gripper_end_motor_black",
+      "material": "rs_motor_black",
+      "triangles": 128430,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-XT30_2_2-V1": 4,
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-M-RS00": 1,
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/1-O-CLIP": 1
+      }
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "step_gripper_end_seeed_green",
+      "material": "rs_seeed_green",
+      "triangles": 2144,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2": 1
+      }
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "step_gripper_left_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 4044,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M": 1
+      }
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "step_gripper_left_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 13074,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SLIDER": 4
+      }
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "step_gripper_left_mount_graphite",
+      "material": "rs_mount_graphite",
+      "triangles": 3284,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SLIDER": 1,
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX": 1
+      }
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "step_gripper_left_pla_black",
+      "material": "rs_pla_black",
+      "triangles": 2650,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP": 1
+      }
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "step_gripper_left_wordmark_black",
+      "material": "rs_wordmark_black",
+      "triangles": 312,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SILICONE-L30W9H2": 2
+      }
+    },
+    {
+      "link": "gripper_pinion",
+      "mesh": "step_gripper_pinion_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 3856,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/5-GEAR-1M16C": 1
+      }
+    },
+    {
+      "link": "gripper_pinion",
+      "mesh": "step_gripper_pinion_motor_black",
+      "material": "rs_motor_black",
+      "triangles": 3536,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-M7-ROTOR": 1
+      }
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "step_gripper_right_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 4044,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M": 1
+      }
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "step_gripper_right_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 13074,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SLIDER": 4
+      }
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "step_gripper_right_mount_graphite",
+      "material": "rs_mount_graphite",
+      "triangles": 3284,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SLIDER": 1,
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX": 1
+      }
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "step_gripper_right_pla_black",
+      "material": "rs_pla_black",
+      "triangles": 2650,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP": 1
+      }
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "step_gripper_right_wordmark_black",
+      "material": "rs_wordmark_black",
+      "triangles": 312,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SILICONE-L30W9H2": 2
+      }
+    },
+    {
+      "link": "link1",
+      "mesh": "step_link1_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 21874,
+      "solids": {
+        "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM1-ROTOR-1": 4,
+        "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L": 5,
+        "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R": 2
+      }
+    },
+    {
+      "link": "link1",
+      "mesh": "step_link1_cd_silver",
+      "material": "rs_cd_silver",
+      "triangles": 44292,
+      "solids": {
+        "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-CD": 4
+      }
+    },
+    {
+      "link": "link1",
+      "mesh": "step_link1_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 6660,
+      "solids": {
+        "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16": 12,
+        "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-8": 6
+      }
+    },
+    {
+      "link": "link2",
+      "mesh": "step_link2_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 35174,
+      "solids": {
+        "03-RS-LINK-2_ASM/Link2_Purchase_Parts/6-BEARING-F6803ZZ-OD26ID17H5": 1,
+        "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-Upper-Limit_L": 1,
+        "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-Upper-Limit_R": 1,
+        "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3": 2
+      }
+    },
+    {
+      "link": "link2",
+      "mesh": "step_link2_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 24252,
+      "solids": {
+        "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-30": 8,
+        "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-KM3-7": 24,
+        "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-KA3-12": 14,
+        "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-8": 8
+      }
+    },
+    {
+      "link": "link2",
+      "mesh": "step_link2_motor_black",
+      "material": "rs_motor_black",
+      "triangles": 144748,
+      "solids": {
+        "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-XT30_2_2-V1": 8,
+        "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-M-RS06": 4,
+        "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1": 2,
+        "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2": 2
+      }
+    },
+    {
+      "link": "link2",
+      "mesh": "step_link2_pla_black",
+      "material": "rs_pla_black",
+      "triangles": 5040,
+      "solids": {
+        "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-DOWN-DL": 1,
+        "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-SPACE-UP": 1,
+        "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-DOWN-DR": 1
+      }
+    },
+    {
+      "link": "link2",
+      "mesh": "step_link2_seeed_green",
+      "material": "rs_seeed_green",
+      "triangles": 17176,
+      "solids": {
+        "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-DOWN-DL": 7,
+        "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-DOWN-DR": 7,
+        "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-COVER": 1
+      }
+    },
+    {
+      "link": "link3",
+      "mesh": "step_link3_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 50248,
+      "solids": {
+        "04-RS-LINK-3_ASM/Link3_Purchase_Parts/6-BEARING-F6803ZZ-OD26ID17H5": 1,
+        "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-SPACE-UP-2": 1,
+        "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-RSM3-ROTATOR-R": 3,
+        "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-RSM3-ROTATOR-L": 6,
+        "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L": 1,
+        "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R": 1
+      }
+    },
+    {
+      "link": "link3",
+      "mesh": "step_link3_cd_silver",
+      "material": "rs_cd_silver",
+      "triangles": 88584,
+      "solids": {
+        "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-CD": 8
+      }
+    },
+    {
+      "link": "link3",
+      "mesh": "step_link3_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 25388,
+      "solids": {
+        "04-RS-LINK-3_ASM/Link3_Purchase_Parts/7-HM4-16": 6,
+        "04-RS-LINK-3_ASM/Link3_Purchase_Parts/7-HM3-8": 12,
+        "04-RS-LINK-3_ASM/Link3_Purchase_Parts/7-KA3-12": 20,
+        "04-RS-LINK-3_ASM/Link3_Purchase_Parts/7-KM3-7": 16
+      }
+    },
+    {
+      "link": "link3",
+      "mesh": "step_link3_motor_black",
+      "material": "rs_motor_black",
+      "triangles": 132429,
+      "solids": {
+        "04-RS-LINK-3_ASM/Link3_Purchase_Parts/9-M-RS00": 1,
+        "04-RS-LINK-3_ASM/Link3_Purchase_Parts/9-XT30_2_2-V1": 4,
+        "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-SPACE-M4-STATOR": 1,
+        "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP": 1
+      }
+    },
+    {
+      "link": "link3",
+      "mesh": "step_link3_pla_black",
+      "material": "rs_pla_black",
+      "triangles": 8648,
+      "solids": {
+        "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-HANDLE": 1,
+        "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-SPACE-UP": 1,
+        "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-UP-DL": 1,
+        "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-UP-DR": 1
+      }
+    },
+    {
+      "link": "link3",
+      "mesh": "step_link3_seeed_green",
+      "material": "rs_seeed_green",
+      "triangles": 15820,
+      "solids": {
+        "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-UP-DL": 7,
+        "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-UP-DR": 7,
+        "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-COVER": 1
+      }
+    },
+    {
+      "link": "link4",
+      "mesh": "step_link4_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 16402,
+      "solids": {
+        "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR": 1,
+        "2-LINK-4_5-R": 2,
+        "2-LINK-4_5-L": 5
+      }
+    },
+    {
+      "link": "link4",
+      "mesh": "step_link4_cd_silver",
+      "material": "rs_cd_silver",
+      "triangles": 44292,
+      "solids": {
+        "05-RS-LINK-4_ASM/Link4_Purchase_Parts/2-CD": 4
+      }
+    },
+    {
+      "link": "link4",
+      "mesh": "step_link4_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 7780,
+      "solids": {
+        "05-RS-LINK-4_ASM/Link4_Purchase_Parts/7-KM3-7": 10,
+        "05-RS-LINK-4_ASM/Link4_Purchase_Parts/7-HM3-8": 10
+      }
+    },
+    {
+      "link": "link4",
+      "mesh": "step_link4_motor_black",
+      "material": "rs_motor_black",
+      "triangles": 128430,
+      "solids": {
+        "05-RS-LINK-4_ASM/Link4_Purchase_Parts/9-XT30_2_2-V1": 4,
+        "05-RS-LINK-4_ASM/Link4_Purchase_Parts/9-M-RS00": 1,
+        "05-RS-LINK-4_ASM/Link4_Metal_Parts/1-O-CLIP": 1
+      }
+    },
+    {
+      "link": "link5",
+      "mesh": "step_link5_anodized_silver",
+      "material": "rs_anodized_silver",
+      "triangles": 7256,
+      "solids": {
+        "06-RS-LINK-5_ASM/Link5_Metal_Parts/2-RSM6-RORATOR-2": 1,
+        "06-RS-LINK-5_ASM/Link5_Metal_Parts/2-RSM6-RORATOR-1": 4
+      }
+    },
+    {
+      "link": "link5",
+      "mesh": "step_link5_fastener_steel",
+      "material": "rs_fastener_steel",
+      "triangles": 5550,
+      "solids": {
+        "06-RS-LINK-5_ASM/Link5_Purchase_Parts/7-HM3-8": 15
+      }
+    },
+    {
+      "link": "link5",
+      "mesh": "step_link5_motor_black",
+      "material": "rs_motor_black",
+      "triangles": 128430,
+      "solids": {
+        "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00": 1,
+        "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-XT30_2_2-V1": 4,
+        "06-RS-LINK-5_ASM/Link5_Metal_Parts/1-O-CLIP": 1
+      }
+    },
+    {
+      "link": "link5",
+      "mesh": "step_link5_seeed_green",
+      "material": "rs_seeed_green",
+      "triangles": 2460,
+      "solids": {
+        "06-RS-LINK-5_ASM/Link5_3D_Printed_Parts/1-STOPPER-1": 1
+      }
+    },
+    {
+      "link": "link6",
+      "mesh": "step_link6_motor_black",
+      "material": "rs_motor_black",
+      "triangles": 35364,
+      "solids": {
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-M6-ROTOR": 1,
+        "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-M7-STATOR": 1
+      }
+    }
+  ],
+  "contacts": [
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 1012
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_0_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 54
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_1_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 52
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_2_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_3_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 40
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_4_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 62
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_5_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 52
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_6_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 64
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_7_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 42
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_8_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 44
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_9_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_10_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 50
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_11_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 60
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_12_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 50
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_13_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 52
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_14_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 54
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_15_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 52
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_16_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 44
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_17_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 58
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_18_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 60
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_19_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 52
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_20_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 50
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_21_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 56
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_22_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 58
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_23_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 36
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_m_rs06_1_rim_24_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-M-RS06",
+      "triangles": 56
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_socket_xt30_2_2_1_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-SOCKET-XT30-2-2",
+      "triangles": 166
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_9_socket_xt30_2_2_2_collision",
+      "source": "01-BASE_ASM/Base_Purchase_Parts/9-SOCKET-XT30-2-2",
+      "triangles": 166
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 60
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_1_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_2_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 82
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_3_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 80
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_4_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 52
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_5_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 62
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_6_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 76
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_7_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 84
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_8_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_9_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 54
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_10_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_11_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 75
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_12_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 78
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_13_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 60
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_14_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 58
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_15_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 89
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_16_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 68
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_17_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 40
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_18_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 50
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_19_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 32
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_20_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 70
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_21_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 80
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_22_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 60
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_23_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 58
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_24_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 88
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_25_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 80
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_26_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_27_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 58
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_28_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 44
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_29_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 76
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_30_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_31_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 58
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_32_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 60
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_33_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_34_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 82
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_35_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 41
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 34
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_1_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 88
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_2_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 58
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_3_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 62
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_4_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 78
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_5_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 44
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_6_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 42
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_7_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 76
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_8_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 56
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_9_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 60
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_10_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_11_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 34
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_12_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 38
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_13_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 86
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_14_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 54
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_15_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 64
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_16_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 76
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_17_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 38
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_18_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 30
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_19_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_20_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 58
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_21_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 68
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_22_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 76
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_2_rsm1_stator_2_1_lip_23_collision",
+      "source": "01-BASE_ASM/Base_Metal_Parts/2-RSM1-STATOR-2",
+      "triangles": 30
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_0_bottom_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 92
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_0_top_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 92
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_0_pad_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 500
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_0_rib0_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_0_rib1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_1_bottom_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 92
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_1_top_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 92
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_1_pad_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 486
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_1_rib0_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_0_1_rib1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_0_bottom_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 92
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_0_top_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 92
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_0_pad_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 854
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_0_rib0_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_0_rib1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 48
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_1_bottom_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 92
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_1_top_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 92
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_1_pad_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 854
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_1_rib0_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 56
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_2_1_rib1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 56
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 892
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_tab_0_0_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 208
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_tab_0_1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 208
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_tab_1_0_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 112
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_rsm1_stator_1_1_tab_1_1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-RSM1-STATOR-1",
+      "triangles": 110
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_base_plate_1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE",
+      "triangles": 28
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_base_plate_1_left_0_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE",
+      "triangles": 172
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_base_plate_1_left_1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE",
+      "triangles": 172
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_base_plate_1_left_2_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE",
+      "triangles": 172
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_base_plate_1_right_0_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE",
+      "triangles": 172
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_base_plate_1_right_1_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE",
+      "triangles": 172
+    },
+    {
+      "link": "base_link",
+      "mesh": "base_link_1_base_plate_1_right_2_collision",
+      "source": "01-BASE_ASM/Base_3D_Printed_Parts/1-BASE-PLATE",
+      "triangles": 172
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_socket_lower_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 712
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_socket_lower_plug_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 554
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_socket_upper_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 712
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_socket_upper_plug_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 554
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_rail_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-RAIL-170",
+      "triangles": 20
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_motor_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/9-M-RS00",
+      "triangles": 610
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_0_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 20
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_1_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 16
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_2_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 36
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_2_back_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 12
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_3_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 172
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_4_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 36
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_4_back_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 12
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_5_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 16
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_cover_6_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-RAIL-BASE-2",
+      "triangles": 20
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_0_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 84
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_1_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 12
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_2_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 12
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_3_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 36
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_4_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 156
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_5_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 36
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_6_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 12
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_7_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 12
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_base_8_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RAIL-BASE-1",
+      "triangles": 84
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_collar_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/1-O-CLIP",
+      "triangles": 380
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_collar_lower_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/1-O-CLIP",
+      "triangles": 196
+    },
+    {
+      "link": "gripper_end",
+      "mesh": "gripper_end_collar_upper_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/1-O-CLIP",
+      "triangles": 196
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_front_lip_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 108
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_front_back_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 42
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_front_lower_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 60
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_front_upper_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 86
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_front_pad_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SILICONE-L30W9H2",
+      "triangles": 156
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rear_lip_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 34
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rear_back_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 16
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rear_lower_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 24
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rear_upper_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 26
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rear_pad_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SILICONE-L30W9H2",
+      "triangles": 156
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_heel_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 94
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_slider_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SLIDER",
+      "triangles": 60
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_plate_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX",
+      "triangles": 94
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_plate_lower_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX",
+      "triangles": 50
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_plate_upper_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX",
+      "triangles": 56
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_back_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 88
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_0_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 72
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_1_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_2_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_3_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_4_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_5_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_6_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_7_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_8_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_9_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_10_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_11_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_12_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_13_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_14_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_15_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_16_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_17_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_18_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_19_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_20_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_21_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_22_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_23_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_24_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_25_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_left",
+      "mesh": "gripper_left_rack_26_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_front_lip_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 108
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_front_back_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 42
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_front_lower_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 86
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_front_upper_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 60
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_front_pad_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SILICONE-L30W9H2",
+      "triangles": 156
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rear_lip_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 36
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rear_back_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 16
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rear_lower_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 26
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rear_upper_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 26
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rear_pad_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SILICONE-L30W9H2",
+      "triangles": 156
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_heel_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_3D_Printed_Parts/1-CLIP",
+      "triangles": 96
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_slider_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Purchase_Parts/6-SLIDER",
+      "triangles": 60
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_plate_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX",
+      "triangles": 94
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_plate_lower_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX",
+      "triangles": 54
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_plate_upper_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-SLIDER-FIX",
+      "triangles": 52
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_back_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 88
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_0_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_1_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_2_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_3_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_4_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_5_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_6_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_7_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_8_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_9_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_10_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_11_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_12_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_13_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_14_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_15_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_16_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_17_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_18_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_19_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_20_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_21_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_22_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_23_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_24_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_25_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 68
+    },
+    {
+      "link": "gripper_right",
+      "mesh": "gripper_right_rack_26_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-RACK-1M",
+      "triangles": 72
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm1_rotor_1_1_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM1-ROTOR-1",
+      "triangles": 116
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm1_rotor_1_1_shoulder_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM1-ROTOR-1",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm1_rotor_1_1_key_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM1-ROTOR-1",
+      "triangles": 252
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm1_rotor_1_1_end_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM1-ROTOR-1",
+      "triangles": 384
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm1_rotor_1_1_feet_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM1-ROTOR-1",
+      "triangles": 182
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_cd_1_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-CD",
+      "triangles": 716
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_cd_2_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-CD",
+      "triangles": 716
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 442
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_foot_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 54
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_ledge_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 58
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_web_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 28
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_toe_0_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 28
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_toe_1_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 24
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_toe_2_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 24
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_toe_3_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 28
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_l_1_boss_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-L",
+      "triangles": 468
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 440
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_foot_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 52
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_ledge_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 60
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_web_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 36
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_toe_0_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 32
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_toe_1_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 24
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_toe_2_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 24
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_toe_3_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 30
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_2_rsm_rotor_r_1_boss_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Metal_Parts/2-RSM-ROTOR-R",
+      "triangles": 462
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_1_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_8_1_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-8",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_8_2_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-8",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_8_3_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-8",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_2_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_3_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_4_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_5_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_6_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_7_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_8_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_9_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_8_4_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-8",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_8_5_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-8",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_10_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_8_6_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-8",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_11_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link1",
+      "mesh": "link1_7_hm4_16_12_collision",
+      "source": "02-RS-LINK-1_ASM/Link1_Purchase_Parts/7-HM4-16",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_xt30_2_2_v1_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 874
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_7_hm3_30_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-30",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_7_hm3_30_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-30",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_7_hm3_30_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-30",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_7_hm3_30_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-30",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_7_hm3_8_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_xt30_2_2_v1_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 902
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_xt30_2_2_v1_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 902
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_xt30_2_2_v1_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 712
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_xt30_2_2_v1_4_end_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 554
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_7_hm3_8_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_7_hm3_8_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_7_hm3_8_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_m_rs06_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-M-RS06",
+      "triangles": 1098
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_m_rs06_2_end_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-M-RS06",
+      "triangles": 470
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_m_rs06_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-M-RS06",
+      "triangles": 272
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_m_rs06_2_left_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-M-RS06",
+      "triangles": 496
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_9_m_rs06_2_right_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Purchase_Parts/9-M-RS06",
+      "triangles": 548
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_1_down_dl_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-DOWN-DL",
+      "triangles": 254
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_1_space_up_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-SPACE-UP",
+      "triangles": 316
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_1_down_dr_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-DOWN-DR",
+      "triangles": 254
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_1_cover_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_3D_Printed_Parts/1-COVER",
+      "triangles": 754
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 60
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 64
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 70
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 66
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 104
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_5_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 68
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_6_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 64
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_7_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 108
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_8_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 72
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_9_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 66
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_10_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 70
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_11_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 60
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_12_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 60
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_13_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 62
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_14_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 70
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_15_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 70
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_16_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 100
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_17_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 82
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_18_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 76
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_19_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 110
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_20_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 64
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_21_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 74
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_22_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 64
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_1_23_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 60
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_1_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-1",
+      "triangles": 548
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 540
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 76
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 104
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 70
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 66
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 116
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_5_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 64
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_6_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 64
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_7_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 124
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_8_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_9_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_10_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 104
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_11_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_12_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_13_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 104
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_14_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 68
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_15_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_16_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 112
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_17_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 90
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_18_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 94
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_19_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 110
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_20_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 70
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_21_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 74
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_22_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 96
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_rsm2_stator_2_2_23_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-RSM2-STATOR-2",
+      "triangles": 76
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_upper_limit_l_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-Upper-Limit_L",
+      "triangles": 358
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_upper_limit_r_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-Upper-Limit_R",
+      "triangles": 358
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 20
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 92
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 36
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 92
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 20
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_5_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 260
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_0_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 30
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 48
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 50
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 54
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 68
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_5_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 60
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_6_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 52
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_7_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 60
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_8_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 58
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_9_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 54
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_10_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 26
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_1_rim_11_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 28
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 20
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 92
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 36
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 92
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 20
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_5_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 260
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_0_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 28
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_1_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 26
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_2_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 54
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_3_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 58
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_4_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 60
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_5_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 52
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_6_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 60
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_7_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 68
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_8_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 54
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_9_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 50
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_10_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 48
+    },
+    {
+      "link": "link2",
+      "mesh": "link2_2_link_2_3_2_rim_11_collision",
+      "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
+      "triangles": 30
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_9_m_rs00_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Purchase_Parts/9-M-RS00",
+      "triangles": 610
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_9_xt30_2_2_v1_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 874
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_9_xt30_2_2_v1_2_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 712
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_9_xt30_2_2_v1_2_end_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 546
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_cd_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-CD",
+      "triangles": 716
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_cd_2_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-CD",
+      "triangles": 716
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_cd_3_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-CD",
+      "triangles": 716
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_cd_4_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-CD",
+      "triangles": 716
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_space_up_2_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-SPACE-UP-2",
+      "triangles": 380
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_space_m4_stator_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-SPACE-M4-STATOR",
+      "triangles": 500
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 364
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_left_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 204
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_left_shoulder_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 28
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_left_fillet_0_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 32
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_left_fillet_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 32
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_right_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 204
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_right_shoulder_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 28
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_right_fillet_0_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 32
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_o_clip_1_right_fillet_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/1-O-CLIP",
+      "triangles": 32
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_rsm3_rotator_r_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-RSM3-ROTATOR-R",
+      "triangles": 590
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_rsm3_rotator_l_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-RSM3-ROTATOR-L",
+      "triangles": 524
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_l_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L",
+      "triangles": 300
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_l_1_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L",
+      "triangles": 20
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_l_1_2_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L",
+      "triangles": 92
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_l_1_3_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L",
+      "triangles": 40
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_l_1_4_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L",
+      "triangles": 96
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_l_1_5_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L",
+      "triangles": 78
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_l_1_6_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-L",
+      "triangles": 134
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_r_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R",
+      "triangles": 300
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_r_1_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R",
+      "triangles": 20
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_r_1_2_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R",
+      "triangles": 92
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_r_1_3_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R",
+      "triangles": 40
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_r_1_4_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R",
+      "triangles": 96
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_r_1_5_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R",
+      "triangles": 78
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_2_link_3_4_r_1_6_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_Metal_Parts/2-LINK-3_4-R",
+      "triangles": 134
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_handle_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-HANDLE",
+      "triangles": 324
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_space_up_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-SPACE-UP",
+      "triangles": 316
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_up_dl_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-UP-DL",
+      "triangles": 288
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_up_dr_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-UP-DR",
+      "triangles": 288
+    },
+    {
+      "link": "link3",
+      "mesh": "link3_1_cover_1_collision",
+      "source": "04-RS-LINK-3_ASM/Link3_3D_Printed_Parts/1-COVER",
+      "triangles": 754
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_cd_1_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Purchase_Parts/2-CD",
+      "triangles": 716
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_cd_2_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Purchase_Parts/2-CD",
+      "triangles": 716
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_9_xt30_2_2_v1_1_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 710
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_9_xt30_2_2_v1_1_end_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 550
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_9_xt30_2_2_v1_2_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 874
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_9_m_rs00_1_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Purchase_Parts/9-M-RS00",
+      "triangles": 610
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 34
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_web_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 52
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_1_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 58
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_2_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 32
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_3_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 22
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_4_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 30
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_5_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 20
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_6_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 32
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_7_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 36
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_8_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 38
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_9_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 28
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_10_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 28
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_11_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 34
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_12_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 34
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_13_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 28
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_14_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 28
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_15_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 38
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_16_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 36
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_17_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 32
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_18_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 20
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_19_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 28
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_20_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 22
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_21_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 36
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_22_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 56
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_23_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 34
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_rsm5_stator_1_23_web_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/2-RSM5-STATOR",
+      "triangles": 48
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_1_o_clip_1_collision",
+      "source": "05-RS-LINK-4_ASM/Link4_Metal_Parts/1-O-CLIP",
+      "triangles": 460
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_link_4_5_r_1_collision",
+      "source": "2-LINK-4_5-R",
+      "triangles": 420
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_link_4_5_r_1_flange_collision",
+      "source": "2-LINK-4_5-R",
+      "triangles": 144
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_link_4_5_r_1_hub_collision",
+      "source": "2-LINK-4_5-R",
+      "triangles": 442
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_link_4_5_l_1_collision",
+      "source": "2-LINK-4_5-L",
+      "triangles": 394
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_link_4_5_l_1_flange_collision",
+      "source": "2-LINK-4_5-L",
+      "triangles": 142
+    },
+    {
+      "link": "link4",
+      "mesh": "link4_2_link_4_5_l_1_hub_collision",
+      "source": "2-LINK-4_5-L",
+      "triangles": 470
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_7_hm3_8_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_7_hm3_8_2_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_7_hm3_8_3_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_7_hm3_8_4_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_7_hm3_8_5_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_7_hm3_8_6_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/7-HM3-8",
+      "triangles": 276
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 540
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_hub_0_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 54
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_end_0_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 72
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_hub_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 48
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_end_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 64
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_hub_2_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 42
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_end_2_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 64
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_hub_3_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 54
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_end_3_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 74
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_hub_4_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 46
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_end_4_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 62
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_hub_5_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 48
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_m_rs00_1_end_5_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-M-RS00",
+      "triangles": 66
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_xt30_2_2_v1_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 874
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_9_xt30_2_2_v1_2_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Purchase_Parts/9-XT30_2_2-V1",
+      "triangles": 874
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_1_stopper_1_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_3D_Printed_Parts/1-STOPPER-1",
+      "triangles": 1156
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_2_rsm6_rorator_2_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Metal_Parts/2-RSM6-RORATOR-2",
+      "triangles": 316
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_2_rsm6_rorator_1_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Metal_Parts/2-RSM6-RORATOR-1",
+      "triangles": 480
+    },
+    {
+      "link": "link5",
+      "mesh": "link5_1_o_clip_1_collision",
+      "source": "06-RS-LINK-5_ASM/Link5_Metal_Parts/1-O-CLIP",
+      "triangles": 460
+    },
+    {
+      "link": "link6",
+      "mesh": "link6_2_m6_rotor_1_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-M6-ROTOR",
+      "triangles": 598
+    },
+    {
+      "link": "link6",
+      "mesh": "link6_2_m7_stator_1_collision",
+      "source": "07-RS-GRIPPER_ASM/Gripper_Metal_Parts/2-M7-STATOR",
+      "triangles": 760
+    }
+  ],
+  "pinion": {
+    "teeth": 16,
+    "pitch_mm": 3.324841,
+    "axis": [
+      -1,
+      0,
+      0
+    ],
+    "origin": [
+      -0.09071,
+      0.0,
+      0.0
+    ],
+    "phase_rad": -0.163314318,
+    "rad_per_m": 118.110641345
+  }
+}

@@ -9,9 +9,9 @@
 
 `Rebot_Arm_description/` collects the URDF, MJCF and STL resources currently used by the B601-RS and B601-DM, together with 32×32 UVC, D405, D435i and Gemini 2 wrist camera assemblies, for reuse in Web applications, RViz, ROS 2, MuJoCo, and other robotics projects.
 
-This directory uses relative paths and includes the meshes required for model rendering, URDF collision geometry, and detailed MuJoCo gripper collisions. When copying it, keep each complete model directory intact instead of flattening all STL files into a single directory.
+[B601-RS model and examples](RS/README.md) · [B601-DM model](DM/README.md) · [Standalone cameras](Camera/README.md)
 
-> This is a model package organized for distribution and reuse. It is not the only runtime directory read automatically by the current applications. See [Sources and synchronization](#sources-and-synchronization) for the ROS 2 and MuJoCo runtime resource locations in the RS and DM projects.
+Each directory can be copied independently. Keep the relative paths within the selected package. Applications must explicitly select the new model. See [Sources and synchronization](#sources-and-synchronization).
 
 ## Directory structure
 
@@ -19,7 +19,7 @@ This directory uses relative paths and includes the meshes required for model re
 Rebot_Arm_description/
 ├── README.md
 ├── README_zh.md
-├── source.json               # pinned MJCF provenance and file hashes
+├── source.json               # origin and SHA-256 digests of distributed resources
 ├── tools/
 │   ├── verify_models.py      # reference, hash and optional MuJoCo checks
 │   └── rviz_urdf_compat.py  # ROS 2 Jazzy RViz multi-material compatibility helper
@@ -33,15 +33,19 @@ Rebot_Arm_description/
 │   ├── licenses/
 │   └── scripts/              # offline URDF regeneration
 ├── RS/
-│   ├── README.md
-│   ├── README_zh.md
-│   ├── mjcf/                 # arm XML, scene XML and source notices
-│   ├── urdf/
-│   │   └── ReBot_Arm_RS.urdf
-│   └── meshes/
-│       ├── visual/             # 54 meshes: arm and wrist-camera visuals
-│       ├── shared/             # 10 meshes: shared by RS URDF rendering and collision
-│       └── mujoco_collision/   # 10 meshes: detailed RS MuJoCo gripper collisions
+│   ├── README.md / README_zh.md
+│   ├── urdf/                 # ReBot_Arm_RS.urdf and original SolidWorks CSV
+│   ├── mjcf/                 # arm, scene and wrist XML fragments
+│   ├── config/               # joints, inertias, STEP manifest and camera configuration
+│   ├── meshes/
+│   │   ├── visual/           # 42 assembly-based colour meshes
+│   │   └── collision/        # hull XML for the arm, gripper and cameras
+│   ├── cameras/              # four wrist assemblies and 32 STL files
+│   ├── tools/                # export, loading and collision checks
+│   ├── tests/                # joint, grasp, camera and export regressions
+│   ├── images/
+│   ├── THIRD_PARTY_MODELS.md
+│   └── licenses/
 └── DM/
     ├── README.md
     ├── README_zh.md
@@ -55,18 +59,11 @@ Rebot_Arm_description/
         └── mujoco_collision/   # 6 meshes: DM MuJoCo finger collisions only
 ```
 
-Wrist camera resources, mounting poses and MuJoCo assembly screenshots are documented in the bilingual [`Camera/README.md`](Camera/README.md). 32×32 UVC, D405, D435i and Gemini 2 camera bodies, brackets, meshes and assembly URDFs are shared by B601-RS and B601-DM. Each assembly uses an empty `gripper_end` root reference frame; RS can attach it to the link of the same name, while DM uses `end_link` and requires a fixed mounting transform to align the reference frames. Copy the complete `Camera/` directory when reusing an assembly.
+The standalone [Camera/](Camera/README.md) package contains mounting poses, Xacros and assembly notes. The RS [cameras/](RS/cameras/README.md) directory supplies the meshes and transforms required by the current MJCF. Copying the RS directory alone is sufficient.
 
 ## Mesh categories
 
-| Directory | Purpose | Effect of changes |
-| --- | --- | --- |
-| `visual/` | Appearance, colors, and structural details only | Affects Web/RViz/MuJoCo appearance and should not change physical contact |
-| `collision/` | URDF collision detection only | Affects MoveIt, collision detection, and simulations that use URDF collision geometry |
-| `shared/` | Serves both purposes for that model | Both rendering and collision behavior must be checked before making changes |
-| `mujoco_collision/` | Detailed MuJoCo gripper contact meshes | Affects gripping, penetration, friction, and grasp stability |
-
-Files are categorized by how they are actually used in each model, not by whether the parts are geometrically identical. The same STL may therefore be in `mujoco_collision/` for RS and in `shared/` for DM.
+RS [visual/](RS/meshes/visual/) meshes are shared by URDF and MuJoCo, with 40 of them also providing URDF collision surfaces. MuJoCo loads separate convex hulls from XML in [collision/](RS/meshes/collision/). DM retains the `visual/`, `collision/`, `shared/` and `mujoco_collision/` categories.
 
 ## RS and DM comparison
 
@@ -75,23 +72,13 @@ The current RS URDF uses measured masses and centers of mass. The model totals 6
 | Item | B601-RS | B601-DM |
 | --- | --- | --- |
 | Main URDF | `RS/urdf/ReBot_Arm_RS.urdf` | `DM/urdf/ReBot_Arm_DM.urdf` |
-| Arm body | RS-specific links, CNC parts, motors, and PLA meshes | DM-specific links and material-separated meshes |
-| Physical gripper structure | Identical to DM | Identical to RS |
-| URDF gripper appearance | Two larger `PLA + CNC` visual parts per side | Four material parts per side: black finger, gray carriage, yellow travel stop, and metal rack |
-| Detailed MuJoCo gripper collisions | All 10 STL files are used only by MuJoCo | The same 10 STL files: 6 are MuJoCo-only and 4 are also used for URDF rendering |
-| URDF collision strategy | 10 complete meshes used for both rendering and collision in `shared/` | 10 independent complete collision meshes in `collision/` |
-| Left/right naming | Due to the RS MJCF local-coordinate convention, RS left maps to the DM right file and vice versa | Uses the original DM left/right names |
+| Arm | Official STEP assembly finishes, black base plate and eight silver trim discs | DM links and material-separated meshes |
+| Gripper | RS racks, two slides, silicone pads and a passive pinion | DM fingers, carriages, travel stops and racks |
+| URDF collision | 40 detailed surfaces. The enclosed rotor and pinion are visual only | 10 separate full-part collision meshes |
+| MuJoCo gripper collision | 113 convex hulls from the RS assembly | Six finger sections and four shared carriage and travel-stop meshes |
+| Wrist cameras | Four switchable assemblies with D405 as the default | Attach a standalone assembly using the end-link reference frame |
 
-### Why RS has 10 `mujoco_collision` meshes while DM has 6 + 4
-
-Both models use the same set of 10 detailed gripper-collision STL files. Their contents have been verified individually:
-
-- Six finger segments: `front`, `mid`, and `rear` for each side.
-- Four carriage and travel-stop parts: `carriage_grey` and `travel_stop_yellow` for each side.
-
-For RS, none of these 10 files participate in the URDF appearance, so they all live in `RS/meshes/mujoco_collision/`.
-
-For DM, the four carriage and travel-stop parts are also visible URDF models and therefore live in `DM/meshes/shared/`. The remaining six finger segments are used only by MuJoCo and live in `DM/meshes/mujoco_collision/`. This is a usage-category difference, not a geometry difference.
+J1 passes through the base hole-pattern centre on RS. J2–J6 align with the STEP motor axes. The J2 and J3 lower limits are 0 rad. Recheck tasks saved in the previous base frame. See [Joint frames and limits](RS/README.md#joint-frames-and-limits). Use each model’s own geometry, link names and local frames.
 
 ## URDF path conventions
 
@@ -114,7 +101,7 @@ Therefore:
 
 Place the complete `RS/` or `DM/` directory somewhere accessible to the static server, then load the corresponding `urdf/ReBot_Arm_*.urdf`. The server must also serve the adjacent `meshes/` directory.
 
-For rendering, the URDF automatically loads meshes referenced from `visual/` and `shared/`. Do not overlay the DM material-separated parts directly onto the RS `PLA + CNC` visual parts, as this can cause z-fighting, excessive brightness, and duplicate surfaces.
+Load the meshes referenced by the URDF `visual` elements. The RS `pinion_joint` mimics `gripper_joint1`. A viewer without native mimic support can use the multiplier and offset on the `mimic` element to compute the angle.
 
 ### ROS 2 / RViz / MoveIt
 
@@ -174,11 +161,11 @@ Install `tools/rviz_urdf_compat.py` together with the ROS package, and make sure
 
 ### MuJoCo
 
-Each arm directory includes ready-to-load MJCF XML and all referenced meshes. Copy the complete `RS/` or `DM/` directory, preserving `mjcf/` next to `meshes/`. A ROS installation or DigitalTwin checkout is not required to load these models.
+Open any entry point below in MuJoCo. Copy the complete `RS/` or `DM/` package, preserving the relative paths to XML, meshes and cameras.
 
 | Arm | MJCF file | Purpose |
 | --- | --- | --- |
-| RS | [rs_arm.xml](RS/mjcf/rs_arm.xml) | Arm, gripper and switchable wrist-camera visuals |
+| RS | [rs_arm.xml](RS/mjcf/rs_arm.xml) | Six axes, rack-and-pinion gripper, wrist cameras and contact hulls |
 | RS | [rs_grasp_scene.xml](RS/mjcf/rs_grasp_scene.xml) | Includes `rs_arm.xml`; adds grasp objects and an overhead camera |
 | DM | [rebotarm_b601_colored.xml](DM/mjcf/rebotarm_b601_colored.xml) | Default colored model and grasp scene |
 | DM | [rebotarm_b601_stl.xml](DM/mjcf/rebotarm_b601_stl.xml) | Existing single-material STL model |
@@ -195,9 +182,9 @@ data = mujoco.MjData(model)
 mujoco.mj_step(model, data)
 ```
 
-RS wrist-camera variant names, geometry groups and optical poses are recorded in [wrist_cameras.json](RS/mjcf/wrist_cameras.json). Selecting a variant is application behavior; loading the XML alone uses the D405 default. Camera geometry is visual-only, and the simulation FOV is not a physical-device calibration.
+RS [wrist_cameras.json](RS/config/wrist_cameras.json) records visuals, collision geometry and optical poses. Use the [switching helper](RS/tools/wrist_cameras.py) to change the active camera. D405 is active by default. Hidden variants do not collide. Update the model and camera configuration together.
 
-The archived XML changes mesh reference paths only. Joint, actuator, inertia, contact, camera and scene definitions are preserved. RS left/right finger mappings remain unchanged. Keep all segmented gripper meshes rather than substituting a single convex hull.
+The `rack_pinion` equality drives the gear during physics simulation. When setting `qpos` directly, synchronize both slides and the gear as shown in the [RS example](RS/README.md#quick-start).
 
 Validate paths and pinned file hashes from the repository root:
 
@@ -207,39 +194,32 @@ python3 Rebot_Arm_description/tools/verify_models.py
 python3 Rebot_Arm_description/tools/verify_models.py --mujoco
 ```
 
-The migration was checked with MuJoCo 3.10.0: all six models loaded, their compiled model arrays matched the source models, and 200 simulation steps produced matching states. This is a loading and regression check, not a new grasping-performance evaluation.
+The standard check covers hashes, URDF meshes, nested MJCF includes, masses, inertia tensors, joint limits and gripper coupling. With `--mujoco` it also loads all six entry points, steps each model 200 times and checks that the states remain finite.
 
 ## Modification and synchronization rules
 
-1. **Changing colors only:** Prefer changing the URDF `<material>` or the renderer's roughness/metalness. Do not alter collision STL files.
-2. **Changing visual geometry:** Check appearance in Web, RViz, and MuJoCo. Do not assume visual changes are automatically reflected in the collision model.
-3. **Changing URDF collisions:** Revalidate MoveIt self-collision, the full joint range, and contact near the end effector.
-4. **Changing detailed gripper collisions:** RS and DM share the same geometry. Update both versions and revalidate grasping, closing, and release.
-5. **Changing finger names or coordinates:** Check the reversed RS left/right mapping and the MJCF `pos/quat` values. Renaming a file alone is not sufficient.
-6. **Before release:** Confirm that every URDF reference exists, the XML parses successfully, and filename casing is correct on Linux.
+1. Edit [rs_model.json](RS/config/rs_model.json) to adjust RS joints, inertia or finishes. Export URDF and MJCF from this shared configuration.
+2. After changing joint frames or the home assembly, rebuild link-local geometry and collisions from STEP. See [Updating and checking the package](RS/README.md#updating-and-checking-the-package).
+3. After gripper or camera changes, check travel, contact, grasp and release, camera switching and optical frames.
+4. Before distributing, check filename case, provenance and hashes, then run the verification commands above for both arms.
 
 ## Sources and synchronization
 
-The current runtime source files are located at:
+RS is synchronized with [ReBot_Arm_DigitalTwin_RS](https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_RS). Both use the same model entry points. The standalone tools and tests run without ROS. The corresponding runtime directories are listed below.
 
 ```text
 # RS
-rebotarm_ros2_RS/src/rebotarm_bringup/description/
-rebotarm_ros2_RS/src/rebotarm_mujoco_rs/models/
+Rebot_Arm_description/RS/
 
 # DM (in the DM repository)
 reBotArm_ros2_DM/src/rebotarm_bringup/description/
 reBotArm_ros2_DM/src/rebotarm_mujoco/models/
 ```
 
-`Rebot_Arm_description/` is a self-contained copy organized for reuse. When the runtime source models change, review and synchronize the corresponding URDF, MJCF and STL files here, then rerun reference-integrity and simulation checks.
-
-
-Pinned source commits and SHA-256 hashes for the archived MJCF and referenced resources are in [`source.json`](source.json). Existing DigitalTwin projects and their runtime model paths are unchanged; this migration does not make them automatically consume this package. The source notices in [`RS/mjcf/THIRD_PARTY_MODELS.md`](RS/mjcf/THIRD_PARTY_MODELS.md), its `licenses/` directory and [`DM/mjcf/SOURCE_LICENSE.txt`](DM/mjcf/SOURCE_LICENSE.txt) are retained. The RS source README reports no upstream license at its recorded original-model revision; archiving preserves that provenance and does not assign it a new license. Camera provenance remains in [`Camera/source.json`](Camera/source.json).
+[source.json](source.json) records upstream revisions and SHA-256 digests of distributed resources. [rs_step.json](RS/config/rs_step.json) records STEP occurrences and the assembly checksum. Keep the [third-party notices](RS/THIRD_PARTY_MODELS.md) and [licenses](RS/licenses/) with the model. Updating this package leaves already installed application assets unchanged.
 
 ## Choosing a model
 
 - For the B601-RS appearance, ROS model, or RS project integration, use the complete `RS/` directory.
 - For the B601-DM material-separated parts, ROS model, or DM project integration, use the complete `DM/` directory.
-- To reuse only the MuJoCo gripper collisions, either model's geometry can be used, but all 10 parts and the correct left/right coordinate mapping must be retained.
-- If you are unsure which files you need, copy the complete model directory. The categories primarily support understanding and maintenance; users do not need to select the files manually.
+- For a camera-only installation, copy `Camera/`. For gripper reuse, use the matching arm’s joint definitions and collision geometry.
