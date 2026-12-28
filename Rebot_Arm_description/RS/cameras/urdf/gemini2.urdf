@@ -13,8 +13,8 @@
       <geometry>
         <mesh filename="../meshes/gemini2/base_link.STL" />
       </geometry>
-      <material name="">
-        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      <material name="camera_graphite">
+        <color rgba="0.26 0.27 0.3 1" />
       </material>
     </visual>
     <collision>
@@ -23,6 +23,72 @@
         <mesh filename="../meshes/gemini2/base_link.STL" />
       </geometry>
     </collision>
+    <visual>
+      <origin xyz="0.00519 -0.025 0" rpy="1.5707963267948966 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="../meshes/details/gemini2_mask.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_mask">
+        <color rgba="0.05 0.054 0.066 1" />
+        <texture filename="../textures/mask.png" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00519 -0.025 0" rpy="1.5707963267948966 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="../meshes/details/gemini2_barrel.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_barrel">
+        <color rgba="0.13 0.14 0.16 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00519 -0.025 0" rpy="1.5707963267948966 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="../meshes/details/gemini2_trim.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_trim">
+        <color rgba="0.32 0.35 0.38 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00519 -0.025 0" rpy="1.5707963267948966 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="../meshes/details/gemini2_pupil.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_pupil">
+        <color rgba="0.018 0.026 0.041 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00519 -0.025 0" rpy="1.5707963267948966 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="../meshes/details/gemini2_glass.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_glass">
+        <color rgba="0.09 0.2 0.28 1" />
+        <texture filename="../textures/glass.png" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00519 -0.025 0" rpy="1.5707963267948966 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="../meshes/details/gemini2_projector.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_projector">
+        <color rgba="0.19 0.34 0.3 1" />
+        <texture filename="../textures/projector.png" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.00519 -0.025 0" rpy="1.5707963267948966 0 1.5707963267948966" />
+      <geometry>
+        <mesh filename="../meshes/details/gemini2_silver.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_silver">
+        <color rgba="0.78 0.8 0.82 1" />
+      </material>
+    </visual>
   </link>
   <link name="camera_botter_screw_frame">
     <inertial>
@@ -114,15 +180,6 @@
       <mass value="0.000139779411914196" />
       <inertia ixx="6.11273726117097E-10" ixy="3.95051289663905E-14" ixz="1.55845266007242E-13" iyy="6.11076547268852E-10" iyz="2.25440284353371E-14" izz="6.69129408711142E-10" />
     </inertial>
-    <visual>
-      <origin rpy="0 0 0" xyz="0 0 0" />
-      <geometry>
-        <mesh filename="../meshes/gemini2/camera_color_frame.STL" />
-      </geometry>
-      <material name="">
-        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
-      </material>
-    </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0" />
       <geometry>
@@ -261,7 +318,34 @@
         <mesh filename="../meshes/mounts/D435_Gemini2_Mount.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="camera_mount_black">
-        <color rgba="0.035 0.035 0.04 1" />
+        <color rgba="0.15 0.155 0.165 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/details/d435i_mount_black.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_mount_black">
+        <color rgba="0.15 0.155 0.165 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/details/d435i_mount_fastener.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_fastener">
+        <color rgba="0.53 0.55 0.57 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/details/d435i_mount_drive.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_drive">
+        <color rgba="0.085 0.09 0.1 1" />
       </material>
     </visual>
   </link>

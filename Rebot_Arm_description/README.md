@@ -7,7 +7,7 @@
   </strong>
 </p>
 
-`Rebot_Arm_description/` collects the URDF, MJCF and STL resources currently used by the B601-RS and B601-DM, together with 32×32 UVC, D405, D435i and Gemini 2 wrist camera assemblies, for reuse in Web applications, RViz, ROS 2, MuJoCo, and other robotics projects.
+`Rebot_Arm_description/` collects the URDF, MJCF and STL resources currently used by the B601-RS and B601-DM, together with 32×32 UVC (ET-S231), D405, D435i and Gemini 2 wrist camera assemblies, for reuse in Web applications, RViz, ROS 2, MuJoCo, and other robotics projects.
 
 [B601-RS model and examples](RS/README.md) · [B601-DM model](DM/README.md) · [Standalone cameras](Camera/README.md)
 
@@ -28,6 +28,7 @@ Rebot_Arm_description/
 │   ├── images/               # MuJoCo screenshots
 │   ├── urdf/                 # UVC32 / D405 / D435i / Gemini 2 camera assembly URDFs
 │   ├── meshes/               # bracket and camera STL / Collada meshes
+│   ├── textures/             # optical surfaces and ET-S231 board artwork
 │   ├── source/               # upstream assembly and vendor Xacros
 │   ├── source.json           # source revisions and file hashes
 │   ├── licenses/
@@ -40,7 +41,7 @@ Rebot_Arm_description/
 │   ├── meshes/
 │   │   ├── visual/           # 42 assembly-based colour meshes
 │   │   └── collision/        # hull XML for the arm, gripper and cameras
-│   ├── cameras/              # four wrist assemblies and 32 STL files
+│   ├── cameras/              # four wrist assemblies, STL/OBJ meshes and textures
 │   ├── tools/                # export, loading and collision checks
 │   ├── tests/                # joint, grasp, camera and export regressions
 │   ├── images/
@@ -194,7 +195,7 @@ python3 Rebot_Arm_description/tools/verify_models.py
 python3 Rebot_Arm_description/tools/verify_models.py --mujoco
 ```
 
-The standard check covers hashes, URDF meshes, nested MJCF includes, masses, inertia tensors, joint limits and gripper coupling. With `--mujoco` it also loads all six entry points, steps each model 200 times and checks that the states remain finite.
+The standard check covers hashes, URDF meshes, nested MJCF includes, textures, masses, inertia tensors, joint limits and gripper coupling. It also compares the four standalone camera assemblies and their previews with the copies in RS. With `--mujoco` it also loads all six entry points, steps each model 200 times and checks that the states remain finite.
 
 ## Modification and synchronization rules
 

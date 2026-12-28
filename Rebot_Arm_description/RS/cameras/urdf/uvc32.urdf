@@ -8,7 +8,25 @@
         <mesh filename="../meshes/mounts/UVC32_mount.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="camera_mount_black">
-        <color rgba="0.035 0.035 0.04 1" />
+        <color rgba="0.15 0.155 0.165 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_mount_fastener.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_fastener">
+        <color rgba="0.53 0.55 0.57 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_mount_drive.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_drive">
+        <color rgba="0.085 0.09 0.1 1" />
       </material>
     </visual>
   </link>
@@ -22,24 +40,107 @@
       <geometry>
         <mesh filename="../meshes/uvc32/board.stl" scale="0.001 0.001 0.001" />
       </geometry>
-      <material name="camera_link_uvc32_1">
-        <color rgba="0.06 0.32 0.14 1" />
+      <material name="camera_board">
+        <color rgba="0.1 0.105 0.12 1" />
+        <texture filename="../textures/board.png" />
       </material>
     </visual>
     <visual>
       <geometry>
         <mesh filename="../meshes/uvc32/lens.stl" scale="0.001 0.001 0.001" />
       </geometry>
-      <material name="camera_link_uvc32_2">
-        <color rgba="0.035 0.035 0.04 1" />
+      <material name="camera_barrel">
+        <color rgba="0.13 0.14 0.16 1" />
       </material>
     </visual>
     <visual>
       <geometry>
         <mesh filename="../meshes/uvc32/glass.stl" scale="0.001 0.001 0.001" />
       </geometry>
-      <material name="camera_link_uvc32_3">
-        <color rgba="0.04 0.14 0.22 1" />
+      <material name="camera_barrel">
+        <color rgba="0.13 0.14 0.16 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_gold.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_gold">
+        <color rgba="0.77 0.55 0.36 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_fastener.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_fastener">
+        <color rgba="0.53 0.55 0.57 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_drive.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_drive">
+        <color rgba="0.085 0.09 0.1 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_barrel.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_barrel">
+        <color rgba="0.13 0.14 0.16 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_trim.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_trim">
+        <color rgba="0.32 0.35 0.38 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_pupil.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_pupil">
+        <color rgba="0.018 0.026 0.041 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_glass.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_glass">
+        <color rgba="0.09 0.2 0.28 1" />
+        <texture filename="../textures/glass.png" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_silver.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_silver">
+        <color rgba="0.78 0.8 0.82 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.141592653589793" />
+      <geometry>
+        <mesh filename="../meshes/details/uvc32_ceramic.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="camera_ceramic">
+        <color rgba="0.83 0.81 0.72 1" />
       </material>
     </visual>
   </link>

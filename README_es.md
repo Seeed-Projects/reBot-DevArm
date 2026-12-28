@@ -223,12 +223,12 @@ Diseñado para aplicaciones de IA corpórea de sobremesa, equilibrando carga út
 
 Estos soportes de cámara de muñeca son comunes a **B601-RS y B601-DM**. Consulta el [catálogo completo de soportes y recursos de recopilación de datos (en inglés)](hardware/camera-mounts/README.md) para ver los modelos, las vistas previas y las descargas.
 
-| UVC 32×32 | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
+| UVC 32×32 · ET-S231 | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
 | :--- | :--- | :--- | :--- |
-| <img src="./Rebot_Arm_description/Camera/images/uvc32-mujoco.png" height="100" alt="32×32 UVC MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/d435i-mujoco.png" height="100" alt="RealSense D435i MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/d405-mujoco.png" height="100" alt="RealSense D405 MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/gemini2-mujoco.png" height="100" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly"> |
+| [<img src="./Rebot_Arm_description/Camera/images/uvc32-mujoco.png" width="190" alt="ET-S231 32×32 UVC MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/uvc32-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d435i-mujoco.png" width="190" alt="RealSense D435i MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d435i-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d405-mujoco.png" width="190" alt="RealSense D405 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d405-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/gemini2-mujoco.png" width="190" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/gemini2-mujoco.png) |
 | [STEP](hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | [STEP](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | [STEP](hardware/camera-mounts/b601-camera-mounts/D405_305_Mount.step) · [notas de diseño](https://github.com/bowenszhu/rebot-b601-rs-d405-wrist-mount/tree/v1.0.0) | [STEP](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) |
 
-Las vistas muestran los conjuntos UVC32, D435i, D405 y Gemini 2 en el B601-RS; los soportes son compartidos con el B601-DM. [URDF e instrucciones de montaje](Rebot_Arm_description/Camera/README.md). UVC32 usa el CAD oficial del soporte con una placa de cámara esquemática.
+Cada imagen muestra el montaje en el B601-RS y un primer plano de la cámara. UVC32 combina el soporte oficial con un modelo de la placa ET-S231. [URDF e instrucciones de montaje](Rebot_Arm_description/Camera/README.md) · [Comparativa de las cuatro cámaras](Rebot_Arm_description/Camera/images/wrist-camera-comparison.png)
 
 ### Compatible con el Leader Arm
 
@@ -260,7 +260,7 @@ Las vistas muestran los conjuntos UVC32, D435i, D405 y Gemini 2 en el B601-RS; l
 | **Micrófono** | Matriz de micrófonos | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-100070894-respeaker-flex-xvf3800-circular-4-with-xiao-esp32s3_1_.jpg" alt="reSpeaker Flex XVF3800" width="120"> | **reSpeaker Flex XVF3800 Circular-4 with XIAO ESP32S3** | [Seeed Studio](https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Circular-4-with-XIAO-ESP32S3-p-6739.html) |
 | **Micrófono** | Matriz de micrófonos | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-respeaker-xvf3800-4-mic-array.jpg" alt="reSpeaker XMOS XVF3800" width="120"> | **reSpeaker XMOS XVF3800** | [Seeed Studio](https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html) |
 | **Controlador** | Controlador de borde | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/1/110110147.jpg" alt="reComputer J3011" width="120"> | **reComputer J3011-Orin Nano 8GB** | [Seeed Studio](https://www.seeedstudio.com/reComputer-J3011-p-5590.html) |
-| **Controlador** | Controlador de borde | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/i/m/image-kit-3.png" alt="Jetson AGX Thor" width="120"> | **NVIDIA Jetson AGX Thor Developer Kit** | [Seeed Studio](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-Developer-Kit-p-9965.html) |
+| **Controlador** | Controlador de borde | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/i/m/image-kit-3.png" alt="Jetson AGX Thor" width="120"> | **NVIDIA Jetson AGX Thor Developer Kit** | [Seeed Studio](https://www.seeedstudio.com/NVIDIAr-Jetson-AGX-Thortm-Developer-Kit-Bundle.html) |
 
 ## 🎓 Ecosistema de robótica integral
 

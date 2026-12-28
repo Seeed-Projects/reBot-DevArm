@@ -196,7 +196,11 @@
     }
   ],
   "uvc32": {
-    "body": "generic 32x32 mm schematic; not a vendor camera model",
+    "body": "ET-S231 V1.0 visual reference, 32 mm PCB without breakaway rails",
+    "reference": "https://www.seeedstudio.com/ET-S231-120-USB-Camera-p-6683.html",
+    "drawing": "https://media-cdn.seeedstudio.com/media/wysiwyg/111-photo/S231.hard.png",
+    "board_hole_diameter_mm": 2.2,
+    "bracket_pilot_diameter_mm": 1.9,
     "board_size_mm": [
       32,
       32,
@@ -209,7 +213,7 @@
     "mount_xyz": [
       -0.0940591902018456,
       -0.00025356928883057825,
-      0.029971822207282752
+      0.02997182220728275
     ],
     "mount_rpy": [
       1.5827,
@@ -222,7 +226,7 @@
       -0.0274030491
     ],
     "camera_rpy": [
-      -0.6014558556803211,
+      -0.601455855680321,
       0.0,
       3.141592653589793
     ],
@@ -242,7 +246,7 @@
       0.8245127025920548
     ],
     "cadquery_version": "2.5.2",
-    "optical_frame": "nominal lens-front origin; simulation FOV is not calibrated"
+    "optical_frame": "original nominal 9.9 mm datum; simulation FOV is not calibrated"
   },
   "generated_assets": [
     {
@@ -253,7 +257,7 @@
     {
       "file": "meshes/uvc32/board.stl",
       "bytes": 102284,
-      "sha256": "c1939b6787dc7ca0f65717363a73312d24831edb2c22fab652697a79d3d70da2"
+      "sha256": "3c0e395bb15f255589f4a9278a84d11243f5eb586c3637bef548523d23b5c343"
     },
     {
       "file": "meshes/uvc32/lens.stl",
@@ -267,14 +271,14 @@
     },
     {
       "file": "source/uvc32_description/urdf/rebotarm_rs_with_uvc32.urdf.xacro",
-      "bytes": 2313,
-      "sha256": "eb58a339b376605aebfeb96856522fae5a062122cafbd693e8404abf3ff31f20"
+      "bytes": 2316,
+      "sha256": "4582d7ecbc50fb1e26f4c67a5c42d77c4a80f08b950d403ba8c283df105dea39"
     }
   ],
   "imported_from": {
     "repository": "https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-    "commit": "ed0d28b8d9bfe5c6cc1619810a13d0e5358b1c3e",
-    "path": "reBotArm_simulator-RS/public/models/wrist-cameras",
-    "date": "2026-10-09"
+    "commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+    "path": "Rebot_Arm_description/RS/cameras",
+    "date": "2026-12-28"
   }
 }

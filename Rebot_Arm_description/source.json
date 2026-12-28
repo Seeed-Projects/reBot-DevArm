@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Source revisions and SHA-256 hashes for the distributed RS and DM models. The RS snapshot includes the STEP-aligned joints and J3 clamp fillets.",
+  "description": "Source revisions and SHA-256 hashes for the distributed RS and DM models. The RS snapshot includes the STEP-aligned joints, J3 clamp fillets, corrected link2 side plate and four textured wrist cameras.",
   "retrieved": "2026-10-23",
   "base_repository": "Seeed-Projects/reBot-DevArm",
   "base_commit": "198711e167e01c3ec6f81220d2b8b9acb08c8751",
@@ -8,9 +8,9 @@
   "sources": {
     "RS": {
       "repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
-      "snapshot_date": "2026-12-27",
-      "snapshot_sha256": "e5b774fd30643fba29b00cae27d84962759fff46151a6cf52daff0b30c25e26e",
+      "commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "snapshot_date": "2026-12-28",
+      "snapshot_sha256": "c3c1fd02a0be48d240a1abb7808078c2a74e042e952ad392188c2810fe9fd8ff",
       "snapshot_format": "SHA-256 of sorted RS file records in UTF-8: sha256, two spaces, path, LF.",
       "step": {
         "path": "hardware/reBot_B601_RS/reBot_B601_RS_v1.0_20260625.step",
@@ -529,54 +529,72 @@
     },
     {
       "path": "RS/THIRD_PARTY_MODELS.md",
-      "sha256": "1a67494d571ac6e43e0f8adfe4f9719e181ad7641394cf8a340e7e4553d4254d",
+      "sha256": "1b4269fc57af36b5af177e08ed3617179cc97fca6d5d944a1ee3e6e7a542c258",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/THIRD_PARTY_MODELS.md",
-      "source_sha256": "afa8f871fd1154f2a32a6cc7161896f8ff0377afb2977cfc1d00ddfb056f5960",
+      "source_sha256": "3da611aa4478ee2d77cab9ffe681dd59ab3893bddc92c28e1dc676013037f025",
       "transformation": "adapted assembly attribution and links for the standalone package"
     },
     {
       "path": "RS/cameras/images/d405-mujoco.png",
-      "sha256": "19d9001fb3045d00948c0cc18aabd95098bc7363cb11b2bc55cf7d25c43db1a2",
+      "sha256": "7d0ed87ca9d8076dc54298d916280bc7a48db5ad21acfd0ff610048febb4a57b",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/images/d405-mujoco.png",
-      "source_sha256": "19d9001fb3045d00948c0cc18aabd95098bc7363cb11b2bc55cf7d25c43db1a2",
+      "source_sha256": "7d0ed87ca9d8076dc54298d916280bc7a48db5ad21acfd0ff610048febb4a57b",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/images/d435i-mujoco.png",
-      "sha256": "282f07a298e6ac719b3fdbd9f4915e7e8fc91a4786a657d7a14e7e350252829b",
+      "sha256": "110b3562bae8c2efbe085d9e5cbecb66998d62c01dad8879b4d9a6cb3ac6b792",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/images/d435i-mujoco.png",
-      "source_sha256": "282f07a298e6ac719b3fdbd9f4915e7e8fc91a4786a657d7a14e7e350252829b",
+      "source_sha256": "110b3562bae8c2efbe085d9e5cbecb66998d62c01dad8879b4d9a6cb3ac6b792",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/images/gemini2-mujoco.png",
-      "sha256": "16460c2f364d125b675c4c3ec10d53739e4591fc8044dfeb85ca528393a2d321",
+      "sha256": "6eea6e198184915d3719db48d2ecefca61e2a5ef80927c0caa43d4130d3415b7",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/images/gemini2-mujoco.png",
-      "source_sha256": "16460c2f364d125b675c4c3ec10d53739e4591fc8044dfeb85ca528393a2d321",
+      "source_sha256": "6eea6e198184915d3719db48d2ecefca61e2a5ef80927c0caa43d4130d3415b7",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/images/uvc32-mujoco.png",
-      "sha256": "1fc27d2ca4fb1267663fada76a13174e7e3e8f8475f86b501d8c7a8b2f754f97",
+      "sha256": "896971531ce968173792bf046e2504afdbad6c92590820417e59436dc670ef0d",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/images/uvc32-mujoco.png",
-      "source_sha256": "1fc27d2ca4fb1267663fada76a13174e7e3e8f8475f86b501d8c7a8b2f754f97",
+      "source_sha256": "896971531ce968173792bf046e2504afdbad6c92590820417e59436dc670ef0d",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/images/wrist-camera-comparison.png",
+      "sha256": "1ba8ef9e071fe0dabd53d108164e46be21bb761ed6193d086a6be7a08cbdff7a",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/images/wrist-camera-comparison.png",
+      "source_sha256": "1ba8ef9e071fe0dabd53d108164e46be21bb761ed6193d086a6be7a08cbdff7a",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/images/wrist-mounts.png",
+      "sha256": "0787f3ab556b5b64e97864a026fc9a352c93af8c73203a6ba3de21ff2d175d8d",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/images/wrist-mounts.png",
+      "source_sha256": "0787f3ab556b5b64e97864a026fc9a352c93af8c73203a6ba3de21ff2d175d8d",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_00.stl",
       "sha256": "da4499aaf39b8aea472c69c7a8a44eb4208dc54412b72c66b6523f490acfbbfc",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_00.stl",
       "source_sha256": "da4499aaf39b8aea472c69c7a8a44eb4208dc54412b72c66b6523f490acfbbfc",
       "transformation": "unchanged"
@@ -585,7 +603,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_01.stl",
       "sha256": "fcc0c9d7ea5f20e11f1276fffa4dc6f550f17f49ec221a8170a9ba2bfde07036",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_01.stl",
       "source_sha256": "fcc0c9d7ea5f20e11f1276fffa4dc6f550f17f49ec221a8170a9ba2bfde07036",
       "transformation": "unchanged"
@@ -594,7 +612,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_02.stl",
       "sha256": "5e85e9006a7540970f1287e4ef33fb2a29de1f4769b15caadbe6db2e6f0d37d5",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_02.stl",
       "source_sha256": "5e85e9006a7540970f1287e4ef33fb2a29de1f4769b15caadbe6db2e6f0d37d5",
       "transformation": "unchanged"
@@ -603,7 +621,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_03.stl",
       "sha256": "e17b560d9a1b2412d48a19492fdd93690f90605460b60026a59b298386d8e929",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_03.stl",
       "source_sha256": "e17b560d9a1b2412d48a19492fdd93690f90605460b60026a59b298386d8e929",
       "transformation": "unchanged"
@@ -612,7 +630,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_04.stl",
       "sha256": "84fb1d62ce9e3efe641df7344eda42e1ea77e8519bb703206d791469c5e2b276",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_04.stl",
       "source_sha256": "84fb1d62ce9e3efe641df7344eda42e1ea77e8519bb703206d791469c5e2b276",
       "transformation": "unchanged"
@@ -621,7 +639,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_05.stl",
       "sha256": "65c91a6b567e6331514b0a61847008c486b8d50fa550d827bd242952f3619042",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_05.stl",
       "source_sha256": "65c91a6b567e6331514b0a61847008c486b8d50fa550d827bd242952f3619042",
       "transformation": "unchanged"
@@ -630,7 +648,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_06.stl",
       "sha256": "47584ed431f8368cc7dbd28e277c5a387e3661ccf7449a4486a78cb909d30fdc",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_06.stl",
       "source_sha256": "47584ed431f8368cc7dbd28e277c5a387e3661ccf7449a4486a78cb909d30fdc",
       "transformation": "unchanged"
@@ -639,7 +657,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_07.stl",
       "sha256": "b52188e7ecd8d30b5a077a79fe80f4ee9d02445b021a20f83b3be3c934742679",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_07.stl",
       "source_sha256": "b52188e7ecd8d30b5a077a79fe80f4ee9d02445b021a20f83b3be3c934742679",
       "transformation": "unchanged"
@@ -648,7 +666,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_08.stl",
       "sha256": "3212b6eafcbb14d15b428188422821a453eaf431dde804b7864ddb546829b602",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_08.stl",
       "source_sha256": "3212b6eafcbb14d15b428188422821a453eaf431dde804b7864ddb546829b602",
       "transformation": "unchanged"
@@ -657,7 +675,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_09.stl",
       "sha256": "37ab66d9743b4e11089010dfa447289a036be5b6c0ea7eb9fceaa377c67fc3cc",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_09.stl",
       "source_sha256": "37ab66d9743b4e11089010dfa447289a036be5b6c0ea7eb9fceaa377c67fc3cc",
       "transformation": "unchanged"
@@ -666,7 +684,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_10.stl",
       "sha256": "af465683e6b58e9ac745d257a063ab4b6c87d08b9e9508756c82167b62f5c190",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_10.stl",
       "source_sha256": "af465683e6b58e9ac745d257a063ab4b6c87d08b9e9508756c82167b62f5c190",
       "transformation": "unchanged"
@@ -675,7 +693,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_11.stl",
       "sha256": "684e55583f56fa94cfc7917ed39f4e3847edaa8e51c833afd72d4b30feec601c",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_11.stl",
       "source_sha256": "684e55583f56fa94cfc7917ed39f4e3847edaa8e51c833afd72d4b30feec601c",
       "transformation": "unchanged"
@@ -684,7 +702,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_12.stl",
       "sha256": "533855c271271c0ee914d60e62eb0de676bd15576b967d077caa699a231a2f77",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_12.stl",
       "source_sha256": "533855c271271c0ee914d60e62eb0de676bd15576b967d077caa699a231a2f77",
       "transformation": "unchanged"
@@ -693,7 +711,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_13.stl",
       "sha256": "f91ccf852cd1863bb321402e180a7db1695532fe46b215f4cb226a8e84b744da",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_13.stl",
       "source_sha256": "f91ccf852cd1863bb321402e180a7db1695532fe46b215f4cb226a8e84b744da",
       "transformation": "unchanged"
@@ -702,7 +720,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_14.stl",
       "sha256": "45d176e24045b8b9d5b8ba6c1f6ef032186095afe800fb235eeb853626afdfad",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_14.stl",
       "source_sha256": "45d176e24045b8b9d5b8ba6c1f6ef032186095afe800fb235eeb853626afdfad",
       "transformation": "unchanged"
@@ -711,7 +729,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_15.stl",
       "sha256": "88ad4004473951e35871bdf14f0338112cc32b1eaf8a9eecf0fa554d2f854e8f",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_15.stl",
       "source_sha256": "88ad4004473951e35871bdf14f0338112cc32b1eaf8a9eecf0fa554d2f854e8f",
       "transformation": "unchanged"
@@ -720,7 +738,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_16.stl",
       "sha256": "218439f4ecc04d903e67eea9b4273446b0a23b222b5e07d635567a167f7a545f",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_16.stl",
       "source_sha256": "218439f4ecc04d903e67eea9b4273446b0a23b222b5e07d635567a167f7a545f",
       "transformation": "unchanged"
@@ -729,7 +747,7 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_17.stl",
       "sha256": "52135323946e94b3fa4d70e3012ef2d437efa755bd36fc85a2cb61801b5f00b8",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_17.stl",
       "source_sha256": "52135323946e94b3fa4d70e3012ef2d437efa755bd36fc85a2cb61801b5f00b8",
       "transformation": "unchanged"
@@ -738,16 +756,331 @@
       "path": "RS/cameras/meshes/d435i/wrist_d435i_body_18.stl",
       "sha256": "ee4c3d382bbc75a9081514277e9b470b4debe751456f2d3727a7175da21adfb3",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/d435i/wrist_d435i_body_18.stl",
       "source_sha256": "ee4c3d382bbc75a9081514277e9b470b4debe751456f2d3727a7175da21adfb3",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d405_barrel.stl",
+      "sha256": "8e61042cc02e24a07c6cc6126172d7719c1d6931d674f9b923f913feb8a8a542",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d405_barrel.stl",
+      "source_sha256": "8e61042cc02e24a07c6cc6126172d7719c1d6931d674f9b923f913feb8a8a542",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d405_glass.stl",
+      "sha256": "db29ea58b0d3871d1eece99a105965fc6255f3a73f9e97e8b5bb87ba4128fe9f",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d405_glass.stl",
+      "source_sha256": "db29ea58b0d3871d1eece99a105965fc6255f3a73f9e97e8b5bb87ba4128fe9f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d405_mask.stl",
+      "sha256": "a2aebad4039fbed09f5382e55a4837ec0a883e7b9c35f1ea375ee8600eff177d",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d405_mask.stl",
+      "source_sha256": "a2aebad4039fbed09f5382e55a4837ec0a883e7b9c35f1ea375ee8600eff177d",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d405_mount_black.stl",
+      "sha256": "11ff68edd9de4c5648685ee15590eed044ac33befe188dd7e7fd24009e591d0a",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d405_mount_black.stl",
+      "source_sha256": "11ff68edd9de4c5648685ee15590eed044ac33befe188dd7e7fd24009e591d0a",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d405_mount_drive.stl",
+      "sha256": "d30f418dd64056faac058fd5b96aa7c9cbd4124458dbdff500a3a944c856f55f",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d405_mount_drive.stl",
+      "source_sha256": "d30f418dd64056faac058fd5b96aa7c9cbd4124458dbdff500a3a944c856f55f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d405_mount_fastener.stl",
+      "sha256": "8a84df2c6274aeb588892addb265d2f66eb8d051347f65221a10808322665def",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d405_mount_fastener.stl",
+      "source_sha256": "8a84df2c6274aeb588892addb265d2f66eb8d051347f65221a10808322665def",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d405_pupil.stl",
+      "sha256": "0cdf27ce1a64ce1a36028091b19b97480b9dc6319fb1cc4535848db4b04f2764",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d405_pupil.stl",
+      "source_sha256": "0cdf27ce1a64ce1a36028091b19b97480b9dc6319fb1cc4535848db4b04f2764",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d405_trim.stl",
+      "sha256": "e134c04ed0f15cfa1ac0aae24ab778f9ebd2837d4ec00a790560f2c07d8b8040",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d405_trim.stl",
+      "source_sha256": "e134c04ed0f15cfa1ac0aae24ab778f9ebd2837d4ec00a790560f2c07d8b8040",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_barrel.stl",
+      "sha256": "a901e49b5b955a72684eb40b6ee1ac433a09e28dd2a8dd3fb6a8ff46fea7fd8a",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_barrel.stl",
+      "source_sha256": "a901e49b5b955a72684eb40b6ee1ac433a09e28dd2a8dd3fb6a8ff46fea7fd8a",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_glass.stl",
+      "sha256": "679bec0fd4248ac97a5798846123858da124eccca7b78caded4ee2bd87634a9f",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_glass.stl",
+      "source_sha256": "679bec0fd4248ac97a5798846123858da124eccca7b78caded4ee2bd87634a9f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_mask.stl",
+      "sha256": "ba3143b612ebaddf8b1ccf7a8b5c51e1098fd0e1ecd5429d06f3d4acb535d67b",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_mask.stl",
+      "source_sha256": "ba3143b612ebaddf8b1ccf7a8b5c51e1098fd0e1ecd5429d06f3d4acb535d67b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_mount_black.stl",
+      "sha256": "9ce07a31275d1d5d051f8e542638dc147004ad84e58c7e1dd185daf25f25ae67",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_mount_black.stl",
+      "source_sha256": "9ce07a31275d1d5d051f8e542638dc147004ad84e58c7e1dd185daf25f25ae67",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_mount_drive.stl",
+      "sha256": "c1ac5f9d0b73b27600b7abaead5c289de6f7b06326198e9e5fe62673a13c9459",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_mount_drive.stl",
+      "source_sha256": "c1ac5f9d0b73b27600b7abaead5c289de6f7b06326198e9e5fe62673a13c9459",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_mount_fastener.stl",
+      "sha256": "1b651d6aa156b5987c5c821506d0747b51f1dda579b90fe875b87bdfac95ab0b",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_mount_fastener.stl",
+      "source_sha256": "1b651d6aa156b5987c5c821506d0747b51f1dda579b90fe875b87bdfac95ab0b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_projector.stl",
+      "sha256": "b19442291e864ae7211c0ae667ab0c849c48c63805af94a113698824ec3aa3d5",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_projector.stl",
+      "source_sha256": "b19442291e864ae7211c0ae667ab0c849c48c63805af94a113698824ec3aa3d5",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_pupil.stl",
+      "sha256": "fb22f8db97ac27f00f6d993a16f4ab31b51de1543736d01c03836b449a6aa920",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_pupil.stl",
+      "source_sha256": "fb22f8db97ac27f00f6d993a16f4ab31b51de1543736d01c03836b449a6aa920",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/d435i_trim.stl",
+      "sha256": "78c1a929c79a759e73f6de0bb92e0c5cfa193cfa7e57022fc799295517bff3cd",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/d435i_trim.stl",
+      "source_sha256": "78c1a929c79a759e73f6de0bb92e0c5cfa193cfa7e57022fc799295517bff3cd",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/gemini2_barrel.stl",
+      "sha256": "aeb4ca43c0102644fd24788dd2ae867cff0e3a82671494adc0cd3044b83b0b9b",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/gemini2_barrel.stl",
+      "source_sha256": "aeb4ca43c0102644fd24788dd2ae867cff0e3a82671494adc0cd3044b83b0b9b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/gemini2_glass.stl",
+      "sha256": "f253bfd8555a6c9d1339fb193cdbc77a15831ac4910a0a453636fe475c8d040f",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/gemini2_glass.stl",
+      "source_sha256": "f253bfd8555a6c9d1339fb193cdbc77a15831ac4910a0a453636fe475c8d040f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/gemini2_mask.stl",
+      "sha256": "8f06337d7cec4d994a62ad30ee3b8b42c543221ebd63a9dea69d9fc071d50851",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/gemini2_mask.stl",
+      "source_sha256": "8f06337d7cec4d994a62ad30ee3b8b42c543221ebd63a9dea69d9fc071d50851",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/gemini2_projector.stl",
+      "sha256": "a9b0f599f3b658c88aab2a375059d6a431982dc014c8341b3b9ee0903728c930",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/gemini2_projector.stl",
+      "source_sha256": "a9b0f599f3b658c88aab2a375059d6a431982dc014c8341b3b9ee0903728c930",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/gemini2_pupil.stl",
+      "sha256": "f2d40717074cd78b523e7f928aee5e3c06883881bd1deac58b0f810bbc8271fe",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/gemini2_pupil.stl",
+      "source_sha256": "f2d40717074cd78b523e7f928aee5e3c06883881bd1deac58b0f810bbc8271fe",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/gemini2_silver.stl",
+      "sha256": "9850f48900527db4962c28bf66a4e45584b35e064742c82a2dea34d8f5551f62",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/gemini2_silver.stl",
+      "source_sha256": "9850f48900527db4962c28bf66a4e45584b35e064742c82a2dea34d8f5551f62",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/gemini2_trim.stl",
+      "sha256": "1c566b25fb7e0eebd838ce267cc68c8ea9e80568204f1f2181514fac23c3d507",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/gemini2_trim.stl",
+      "source_sha256": "1c566b25fb7e0eebd838ce267cc68c8ea9e80568204f1f2181514fac23c3d507",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_barrel.stl",
+      "sha256": "8d91ff9f5c14ff829e13840ba763ab6c8ee1d4499cdef0f518352f0ee73a5719",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_barrel.stl",
+      "source_sha256": "8d91ff9f5c14ff829e13840ba763ab6c8ee1d4499cdef0f518352f0ee73a5719",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_ceramic.stl",
+      "sha256": "c99a397d71d36bf63b187fcbd02d31d41ca15e5040679c464ce354072870407f",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_ceramic.stl",
+      "source_sha256": "c99a397d71d36bf63b187fcbd02d31d41ca15e5040679c464ce354072870407f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_drive.stl",
+      "sha256": "9e56f183ed53766fd01c27b567a219cdba682c216c6665798f33cdff13feb136",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_drive.stl",
+      "source_sha256": "9e56f183ed53766fd01c27b567a219cdba682c216c6665798f33cdff13feb136",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_fastener.stl",
+      "sha256": "55c92f4ebaf55cc055b1b15fff1704dae236fac24b7d1c93a34f0f71d884801e",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_fastener.stl",
+      "source_sha256": "55c92f4ebaf55cc055b1b15fff1704dae236fac24b7d1c93a34f0f71d884801e",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_glass.stl",
+      "sha256": "a69694aa36b32621e7f622d9086fcb78a1d3c351d4a2e1c138ae6cc99de94a0b",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_glass.stl",
+      "source_sha256": "a69694aa36b32621e7f622d9086fcb78a1d3c351d4a2e1c138ae6cc99de94a0b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_gold.stl",
+      "sha256": "6a179cb934e3424d526a1027bfec7d68e67e1f729b9085bf3a742485f27af704",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_gold.stl",
+      "source_sha256": "6a179cb934e3424d526a1027bfec7d68e67e1f729b9085bf3a742485f27af704",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_mount_drive.stl",
+      "sha256": "84940acfdccab65721217b47dcb7bbd4bdcbef2e262c03198d9ea49fda17c694",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_mount_drive.stl",
+      "source_sha256": "84940acfdccab65721217b47dcb7bbd4bdcbef2e262c03198d9ea49fda17c694",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_mount_fastener.stl",
+      "sha256": "49dbecdb5e51d3197b29648829df517c6014043f5177a96bc7066feb2f6f2bee",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_mount_fastener.stl",
+      "source_sha256": "49dbecdb5e51d3197b29648829df517c6014043f5177a96bc7066feb2f6f2bee",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_pupil.stl",
+      "sha256": "a524f86fd91e0f2633412c5b5b6ddbd605c72a207772c3561e445340b06a71ff",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_pupil.stl",
+      "source_sha256": "a524f86fd91e0f2633412c5b5b6ddbd605c72a207772c3561e445340b06a71ff",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_silver.stl",
+      "sha256": "d5b8bcaac6008e02674e425c80d28d0d390219988eae46b256da045b8b9c4f2f",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_silver.stl",
+      "source_sha256": "d5b8bcaac6008e02674e425c80d28d0d390219988eae46b256da045b8b9c4f2f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/details/uvc32_trim.stl",
+      "sha256": "50746279d263fefb1d7e441e8dc6ce99c7ffa2e59902c55b1039a2a56a18a742",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/details/uvc32_trim.stl",
+      "source_sha256": "50746279d263fefb1d7e441e8dc6ce99c7ffa2e59902c55b1039a2a56a18a742",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/meshes/gemini2/base_link.STL",
       "sha256": "574379850b84e67e7e2b5def236e35270e4f5d3f1bcf029589969fd9ba468fdd",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/gemini2/base_link.STL",
       "source_sha256": "574379850b84e67e7e2b5def236e35270e4f5d3f1bcf029589969fd9ba468fdd",
       "transformation": "unchanged"
@@ -756,7 +1089,7 @@
       "path": "RS/cameras/meshes/gemini2/camera_botter_screw_frame.STL",
       "sha256": "6231bcb2df96553131a896d6f21fe4d1ba90e6df7e31ed2605cb70d5d0a76100",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/gemini2/camera_botter_screw_frame.STL",
       "source_sha256": "6231bcb2df96553131a896d6f21fe4d1ba90e6df7e31ed2605cb70d5d0a76100",
       "transformation": "unchanged"
@@ -765,7 +1098,7 @@
       "path": "RS/cameras/meshes/gemini2/camera_color_frame.STL",
       "sha256": "32b60b7c2c6c64e624f8510b0c48763ac858c6610211e66b53dd20d3a6ba6f83",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/gemini2/camera_color_frame.STL",
       "source_sha256": "32b60b7c2c6c64e624f8510b0c48763ac858c6610211e66b53dd20d3a6ba6f83",
       "transformation": "unchanged"
@@ -774,7 +1107,7 @@
       "path": "RS/cameras/meshes/gemini2/camera_depth_frame.STL",
       "sha256": "26319407e13d7ef04d26238dcb0f679c8c7b8507e5a11fdc20b25b31dc15e0df",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/gemini2/camera_depth_frame.STL",
       "source_sha256": "26319407e13d7ef04d26238dcb0f679c8c7b8507e5a11fdc20b25b31dc15e0df",
       "transformation": "unchanged"
@@ -783,7 +1116,7 @@
       "path": "RS/cameras/meshes/gemini2/camera_infra1_frame.STL",
       "sha256": "750bcf7eaeb14ef43121c5c4fc87640daf5cb1150c81de2e052a5f9f4878f55e",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/gemini2/camera_infra1_frame.STL",
       "source_sha256": "750bcf7eaeb14ef43121c5c4fc87640daf5cb1150c81de2e052a5f9f4878f55e",
       "transformation": "unchanged"
@@ -792,7 +1125,7 @@
       "path": "RS/cameras/meshes/gemini2/camera_infra1_optical_frame.STL",
       "sha256": "342c0b4881c8b2886c37260ddb730f75c5259f311ef1fc60ec9b1728948ecd03",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/gemini2/camera_infra1_optical_frame.STL",
       "source_sha256": "342c0b4881c8b2886c37260ddb730f75c5259f311ef1fc60ec9b1728948ecd03",
       "transformation": "unchanged"
@@ -801,7 +1134,7 @@
       "path": "RS/cameras/meshes/mounts/D405_305_Mount.stl",
       "sha256": "8f3b8ebbb55b1376c4d3341562ffde0bfc3ccf9dabdce2e233d8b5bd999ee276",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/mounts/D405_305_Mount.stl",
       "source_sha256": "8f3b8ebbb55b1376c4d3341562ffde0bfc3ccf9dabdce2e233d8b5bd999ee276",
       "transformation": "unchanged"
@@ -810,7 +1143,7 @@
       "path": "RS/cameras/meshes/mounts/D435_Gemini2_Mount.stl",
       "sha256": "ca73b5beb2879167285cda2284cb0e878737a69cde1298e54a5b6ee6c952b14e",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/mounts/D435_Gemini2_Mount.stl",
       "source_sha256": "ca73b5beb2879167285cda2284cb0e878737a69cde1298e54a5b6ee6c952b14e",
       "transformation": "unchanged"
@@ -819,7 +1152,7 @@
       "path": "RS/cameras/meshes/mounts/UVC32_mount.stl",
       "sha256": "4e093b5d6694cf8e2105e58b2b6ea027516ee9b4f556ee49ca2a77eb32d28080",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/mounts/UVC32_mount.stl",
       "source_sha256": "4e093b5d6694cf8e2105e58b2b6ea027516ee9b4f556ee49ca2a77eb32d28080",
       "transformation": "unchanged"
@@ -828,7 +1161,7 @@
       "path": "RS/cameras/meshes/realsense/d405.stl",
       "sha256": "a248f41149d12b28311829feecbe7a80cf1481fd05e0f5df2c4c7ecd556edd48",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/realsense/d405.stl",
       "source_sha256": "a248f41149d12b28311829feecbe7a80cf1481fd05e0f5df2c4c7ecd556edd48",
       "transformation": "unchanged"
@@ -837,25 +1170,115 @@
       "path": "RS/cameras/meshes/realsense/d435.dae",
       "sha256": "42f3b66f47a1f8f425a2e4dc07c1d9c283183167d8441f520a15623d98f9bf78",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/realsense/d435.dae",
       "source_sha256": "42f3b66f47a1f8f425a2e4dc07c1d9c283183167d8441f520a15623d98f9bf78",
       "transformation": "unchanged"
     },
     {
-      "path": "RS/cameras/meshes/uvc32/board.stl",
-      "sha256": "c1939b6787dc7ca0f65717363a73312d24831edb2c22fab652697a79d3d70da2",
+      "path": "RS/cameras/meshes/textured/board.obj",
+      "sha256": "3eb0d7f5f91da17e412a57bd366702e1c8efb2dc2d900a1e8af3811edbf0a8da",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/board.obj",
+      "source_sha256": "3eb0d7f5f91da17e412a57bd366702e1c8efb2dc2d900a1e8af3811edbf0a8da",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/d405_glass.obj",
+      "sha256": "c8f76e35e1057b4182534c742ef059c8f66963bb6184339127c9b50fc20c1464",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/d405_glass.obj",
+      "source_sha256": "c8f76e35e1057b4182534c742ef059c8f66963bb6184339127c9b50fc20c1464",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/d405_mask.obj",
+      "sha256": "54f3db561e93cc374a6be77c2aac3d1b1d5a77a25048b7690f6b92f507b23858",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/d405_mask.obj",
+      "source_sha256": "54f3db561e93cc374a6be77c2aac3d1b1d5a77a25048b7690f6b92f507b23858",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/d435i_glass.obj",
+      "sha256": "89bb7ed5283ead9e26766dd89d8f88b942b794938c18470bd9969f3e43ed59cc",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/d435i_glass.obj",
+      "source_sha256": "89bb7ed5283ead9e26766dd89d8f88b942b794938c18470bd9969f3e43ed59cc",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/d435i_mask.obj",
+      "sha256": "92310681e97ffec945f100728ea24bc5e20c6174595784a30ae2560aa8f2f866",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/d435i_mask.obj",
+      "source_sha256": "92310681e97ffec945f100728ea24bc5e20c6174595784a30ae2560aa8f2f866",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/d435i_projector.obj",
+      "sha256": "8a6254fa050a81616c8a23e43e8fb715fbf4d60860d73ea8d20d62b66a674eb4",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/d435i_projector.obj",
+      "source_sha256": "8a6254fa050a81616c8a23e43e8fb715fbf4d60860d73ea8d20d62b66a674eb4",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/gemini2_glass.obj",
+      "sha256": "baa746471f0d07b8e4531b8f4c05f1ecfd0fdc97ffcfea0061f162c05fc961c8",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/gemini2_glass.obj",
+      "source_sha256": "baa746471f0d07b8e4531b8f4c05f1ecfd0fdc97ffcfea0061f162c05fc961c8",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/gemini2_mask.obj",
+      "sha256": "beeddafbfbf5f1c8dc3e518d607a6316dd2ca93a5e6b73ccf6cdeb10de816366",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/gemini2_mask.obj",
+      "source_sha256": "beeddafbfbf5f1c8dc3e518d607a6316dd2ca93a5e6b73ccf6cdeb10de816366",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/gemini2_projector.obj",
+      "sha256": "66e0dd7e1295118c35da319d9c2bc673479f5f9be410e08bed1870c94dab1574",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/gemini2_projector.obj",
+      "source_sha256": "66e0dd7e1295118c35da319d9c2bc673479f5f9be410e08bed1870c94dab1574",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/textured/uvc32_glass.obj",
+      "sha256": "f2f990662a31546dd1421d0086ee228ff042aa482e3e55a13b6049499141b94b",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/meshes/textured/uvc32_glass.obj",
+      "source_sha256": "f2f990662a31546dd1421d0086ee228ff042aa482e3e55a13b6049499141b94b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/meshes/uvc32/board.stl",
+      "sha256": "3c0e395bb15f255589f4a9278a84d11243f5eb586c3637bef548523d23b5c343",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/uvc32/board.stl",
-      "source_sha256": "c1939b6787dc7ca0f65717363a73312d24831edb2c22fab652697a79d3d70da2",
+      "source_sha256": "3c0e395bb15f255589f4a9278a84d11243f5eb586c3637bef548523d23b5c343",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/meshes/uvc32/glass.stl",
       "sha256": "4ace8e26956070a7300dc6c9f83416ce0f61bace4a686e9d86b4b1ba44d887b7",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/uvc32/glass.stl",
       "source_sha256": "4ace8e26956070a7300dc6c9f83416ce0f61bace4a686e9d86b4b1ba44d887b7",
       "transformation": "unchanged"
@@ -864,25 +1287,25 @@
       "path": "RS/cameras/meshes/uvc32/lens.stl",
       "sha256": "5a9f3104a41163acabaf19a5e55eb4a15b9986e199dddbf6491c07712e23a76b",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/meshes/uvc32/lens.stl",
       "source_sha256": "5a9f3104a41163acabaf19a5e55eb4a15b9986e199dddbf6491c07712e23a76b",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/source.json",
-      "sha256": "8e09dccbf8c58b11c06d98b4909bb4e599ee5448baad30944ba94ac7db2f6c44",
+      "sha256": "b3f6bc24cfcfbb7d36ab408b219513e6a5121dc04178b5f2ddc28e9c5c7ff7a5",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source.json",
-      "source_sha256": "8e09dccbf8c58b11c06d98b4909bb4e599ee5448baad30944ba94ac7db2f6c44",
+      "source_sha256": "b3f6bc24cfcfbb7d36ab408b219513e6a5121dc04178b5f2ddc28e9c5c7ff7a5",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/source/orbbec_description/urdf/gemini_2.urdf.xacro",
       "sha256": "baad2ad5b0c8fa2aa6dc36cc251e87f75d61c6a4f2682a2e8392a16f8801c179",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/orbbec_description/urdf/gemini_2.urdf.xacro",
       "source_sha256": "baad2ad5b0c8fa2aa6dc36cc251e87f75d61c6a4f2682a2e8392a16f8801c179",
       "transformation": "unchanged"
@@ -891,7 +1314,7 @@
       "path": "RS/cameras/source/realsense2_description/urdf/_d405.urdf.xacro",
       "sha256": "81118e87388c06e4cf1b3dc8b114096de21c1b235bd283dafad84d2bd97aebb1",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/realsense2_description/urdf/_d405.urdf.xacro",
       "source_sha256": "81118e87388c06e4cf1b3dc8b114096de21c1b235bd283dafad84d2bd97aebb1",
       "transformation": "unchanged"
@@ -900,7 +1323,7 @@
       "path": "RS/cameras/source/realsense2_description/urdf/_d435.urdf.xacro",
       "sha256": "ae3f57e8d38b3a6d5cc9de059e4afe545e4b895717d638b75d2ad0642cfb7f1b",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/realsense2_description/urdf/_d435.urdf.xacro",
       "source_sha256": "ae3f57e8d38b3a6d5cc9de059e4afe545e4b895717d638b75d2ad0642cfb7f1b",
       "transformation": "unchanged"
@@ -909,7 +1332,7 @@
       "path": "RS/cameras/source/realsense2_description/urdf/_d435i.urdf.xacro",
       "sha256": "eda8f0dcf1ca6fb88179cfc8415942dc98b71de9ba50bbeb5cb60d9f09b86602",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/realsense2_description/urdf/_d435i.urdf.xacro",
       "source_sha256": "eda8f0dcf1ca6fb88179cfc8415942dc98b71de9ba50bbeb5cb60d9f09b86602",
       "transformation": "unchanged"
@@ -918,7 +1341,7 @@
       "path": "RS/cameras/source/realsense2_description/urdf/_d435i_imu_modules.urdf.xacro",
       "sha256": "adde35b74c532d160a9346be2802d832a3d54967a54f81d994a70be1a71a6bda",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/realsense2_description/urdf/_d435i_imu_modules.urdf.xacro",
       "source_sha256": "adde35b74c532d160a9346be2802d832a3d54967a54f81d994a70be1a71a6bda",
       "transformation": "unchanged"
@@ -927,7 +1350,7 @@
       "path": "RS/cameras/source/realsense2_description/urdf/_materials.urdf.xacro",
       "sha256": "cd8a4b4ab488b57855318e68226329a80310ee45e3aa489dd75222f2c607d005",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/realsense2_description/urdf/_materials.urdf.xacro",
       "source_sha256": "cd8a4b4ab488b57855318e68226329a80310ee45e3aa489dd75222f2c607d005",
       "transformation": "unchanged"
@@ -936,7 +1359,7 @@
       "path": "RS/cameras/source/realsense2_description/urdf/_usb_plug.urdf.xacro",
       "sha256": "22531ecdc0b09aa3ab4408641432617b000618933e98dc2f488ac31b88c8ad79",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/realsense2_description/urdf/_usb_plug.urdf.xacro",
       "source_sha256": "22531ecdc0b09aa3ab4408641432617b000618933e98dc2f488ac31b88c8ad79",
       "transformation": "unchanged"
@@ -945,7 +1368,7 @@
       "path": "RS/cameras/source/rebot_visual_grasp/description/urdf/rebotarm_rs_with_d405.urdf.xacro",
       "sha256": "1962e3330a77dfb09c2bd359c70c740b10652d6e7f1448e0b5e278de936278db",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/rebot_visual_grasp/description/urdf/rebotarm_rs_with_d405.urdf.xacro",
       "source_sha256": "1962e3330a77dfb09c2bd359c70c740b10652d6e7f1448e0b5e278de936278db",
       "transformation": "unchanged"
@@ -954,7 +1377,7 @@
       "path": "RS/cameras/source/rebot_visual_grasp/description/urdf/rebotarm_rs_with_d435i.urdf.xacro",
       "sha256": "7a66b1bb053c8184991e2fd45d8b1885176bd34430d1b4453ce590736c7a5191",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/rebot_visual_grasp/description/urdf/rebotarm_rs_with_d435i.urdf.xacro",
       "source_sha256": "7a66b1bb053c8184991e2fd45d8b1885176bd34430d1b4453ce590736c7a5191",
       "transformation": "unchanged"
@@ -963,7 +1386,7 @@
       "path": "RS/cameras/source/rebot_visual_grasp/description/urdf/rebotarm_rs_with_gemini2.urdf.xacro",
       "sha256": "12f19eace2df050c1401f01d988038c27d47f039aeda86cf8410567963104529",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/rebot_visual_grasp/description/urdf/rebotarm_rs_with_gemini2.urdf.xacro",
       "source_sha256": "12f19eace2df050c1401f01d988038c27d47f039aeda86cf8410567963104529",
       "transformation": "unchanged"
@@ -972,7 +1395,7 @@
       "path": "RS/cameras/source/seeed_projects/hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step",
       "sha256": "bf300894ec5678f647ac60cc5871c1126f692145e106bb4ca3c14920d6293b68",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/seeed_projects/hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step",
       "source_sha256": "bf300894ec5678f647ac60cc5871c1126f692145e106bb4ca3c14920d6293b68",
       "transformation": "unchanged"
@@ -981,82 +1404,118 @@
       "path": "RS/cameras/source/seeed_projects/hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step",
       "sha256": "d1df135e36b90db9bd0c0a724b80d72166e42bfc56e510939958d21b5d65b8bf",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/seeed_projects/hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step",
       "source_sha256": "d1df135e36b90db9bd0c0a724b80d72166e42bfc56e510939958d21b5d65b8bf",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/source/uvc32_description/urdf/rebotarm_rs_with_uvc32.urdf.xacro",
-      "sha256": "eb58a339b376605aebfeb96856522fae5a062122cafbd693e8404abf3ff31f20",
+      "sha256": "4582d7ecbc50fb1e26f4c67a5c42d77c4a80f08b950d403ba8c283df105dea39",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/source/uvc32_description/urdf/rebotarm_rs_with_uvc32.urdf.xacro",
-      "source_sha256": "eb58a339b376605aebfeb96856522fae5a062122cafbd693e8404abf3ff31f20",
+      "source_sha256": "4582d7ecbc50fb1e26f4c67a5c42d77c4a80f08b950d403ba8c283df105dea39",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/textures/board.png",
+      "sha256": "4ff50b3b865b8e92a74f826de02b5fe1f4a0d51a62e8352a617f214ea5c893af",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/textures/board.png",
+      "source_sha256": "4ff50b3b865b8e92a74f826de02b5fe1f4a0d51a62e8352a617f214ea5c893af",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/textures/glass.png",
+      "sha256": "f38aa8eaf07c86ad857327d93d48f4e00368ae430eebc5af64dc41142cfad109",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/textures/glass.png",
+      "source_sha256": "f38aa8eaf07c86ad857327d93d48f4e00368ae430eebc5af64dc41142cfad109",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/textures/mask.png",
+      "sha256": "b9416bb1da50e5cd42273acdc5c7cb768590061f3ce96819bb88cca0a3fbb011",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/textures/mask.png",
+      "source_sha256": "b9416bb1da50e5cd42273acdc5c7cb768590061f3ce96819bb88cca0a3fbb011",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "RS/cameras/textures/projector.png",
+      "sha256": "1573501eed668325875d234cafdb60c5624593e5593ec55190044801914236af",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
+      "source_path": "Rebot_Arm_description/RS/cameras/textures/projector.png",
+      "source_sha256": "1573501eed668325875d234cafdb60c5624593e5593ec55190044801914236af",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/urdf/d405.urdf",
-      "sha256": "d8c0dccf389b66ed01915b072a8982d6c9236539fb2bf8be494375c5d9ff8cf8",
+      "sha256": "30d7064882dca636984aab4d822180356b5106c560890b77e5d7fd2ad1d27ef4",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/urdf/d405.urdf",
-      "source_sha256": "d8c0dccf389b66ed01915b072a8982d6c9236539fb2bf8be494375c5d9ff8cf8",
+      "source_sha256": "30d7064882dca636984aab4d822180356b5106c560890b77e5d7fd2ad1d27ef4",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/urdf/d435i.urdf",
-      "sha256": "2c94a386c2c32678452126d395e9b99c14a73673e92c4cb9fc4d33946766a1cf",
+      "sha256": "0e71d198be36ed7ce0ede44a3e383b99c78aa3bf76b4e1e6961029f2201d5d42",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/urdf/d435i.urdf",
-      "source_sha256": "2c94a386c2c32678452126d395e9b99c14a73673e92c4cb9fc4d33946766a1cf",
+      "source_sha256": "0e71d198be36ed7ce0ede44a3e383b99c78aa3bf76b4e1e6961029f2201d5d42",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/urdf/gemini2.urdf",
-      "sha256": "5921a83c276b595d128849469d72cd4a9e0d0a1debe6a2f6a5b49098f83201f7",
+      "sha256": "17215c517301b9d3cd680def748009dfa581999dcefb21fedfbdb9d2c2050cbd",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/urdf/gemini2.urdf",
-      "source_sha256": "5921a83c276b595d128849469d72cd4a9e0d0a1debe6a2f6a5b49098f83201f7",
+      "source_sha256": "17215c517301b9d3cd680def748009dfa581999dcefb21fedfbdb9d2c2050cbd",
       "transformation": "unchanged"
     },
     {
       "path": "RS/cameras/urdf/uvc32.urdf",
-      "sha256": "301d4f46615165ae6c8ff2b39afa2445f2e84806cb44ddd178f62bc777dc83ed",
+      "sha256": "7abe53874ad8ea6ab04ce321790df2a9f11496b13f9c5323d5cbfcea3ce76af2",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/cameras/urdf/uvc32.urdf",
-      "source_sha256": "301d4f46615165ae6c8ff2b39afa2445f2e84806cb44ddd178f62bc777dc83ed",
+      "source_sha256": "7abe53874ad8ea6ab04ce321790df2a9f11496b13f9c5323d5cbfcea3ce76af2",
       "transformation": "unchanged"
     },
     {
       "path": "RS/config/rs_model.json",
       "sha256": "4a21e02de864a87e3a064504b30b780943a655f6e4000f78686ac40b01a1265c",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/config/rs_model.json",
       "source_sha256": "4a21e02de864a87e3a064504b30b780943a655f6e4000f78686ac40b01a1265c",
       "transformation": "unchanged"
     },
     {
       "path": "RS/config/rs_step.json",
-      "sha256": "f87d26bef77d572909c29bb8b3b80b29104908a829fd28bf596289c75007f5be",
+      "sha256": "b0e58f1455f9b877089473686c8a5cf432d39fd12dc429a2672df8c69aa730b3",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/config/rs_step.json",
       "source_sha256": "f87d26bef77d572909c29bb8b3b80b29104908a829fd28bf596289c75007f5be",
-      "transformation": "unchanged"
+      "transformation": "updated link2 contact triangle counts for the corrected negative-Z side plate"
     },
     {
       "path": "RS/config/wrist_cameras.json",
-      "sha256": "1b0e95b63313701b7eb3ac6228fe12195ed5c3dc74f9c1355c42c57aa1129d6d",
+      "sha256": "b8d6c7680adba6742f6ab8bf0765dcdaf00e974a2d9239bc67116a324dd52bc5",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/config/wrist_cameras.json",
-      "source_sha256": "1b0e95b63313701b7eb3ac6228fe12195ed5c3dc74f9c1355c42c57aa1129d6d",
-      "transformation": "unchanged"
+      "source_sha256": "2e0ecb98fc66abaac1323bc4d5472611ddbac29395241266e3977a168c82a05b",
+      "transformation": "regenerated optical quaternions from the camera URDFs on Linux (floating-point rounding)"
     },
     {
       "path": "RS/licenses/Apache-2.0.txt",
@@ -1087,27 +1546,27 @@
     },
     {
       "path": "RS/meshes/collision/arm.xml",
-      "sha256": "81220efaadd212ea3e40d9815fbb2dc17fcb724f9fea977290d2ed362083320a",
+      "sha256": "1b3545c83be88a9c3acf3b565f101dcdf11c5d30e2eedf37b0cf5e6fe172d839",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/collision/arm.xml",
       "source_sha256": "81220efaadd212ea3e40d9815fbb2dc17fcb724f9fea977290d2ed362083320a",
-      "transformation": "unchanged"
+      "transformation": "rebuilt the negative-Z link2 plate contact hulls after correcting its assembly orientation"
     },
     {
       "path": "RS/meshes/collision/cameras.xml",
-      "sha256": "a1db94b92841093b8b2d7ec866892d495aca6126d61f71af927eeb0a9223b4b7",
+      "sha256": "bb8dc8bfa11e6830590c86da431cf10b993adce02b77aff0d9f607b092f8ef5a",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/collision/cameras.xml",
-      "source_sha256": "a1db94b92841093b8b2d7ec866892d495aca6126d61f71af927eeb0a9223b4b7",
-      "transformation": "unchanged"
+      "source_sha256": "c572c8430059c26ada2bef514a37f973d01a1b7b9e2292fb0e0cf300b5fc68df",
+      "transformation": "regenerated camera convex hulls on Linux (identical vertex sets, platform-dependent triangle order)"
     },
     {
       "path": "RS/meshes/collision/gripper.xml",
       "sha256": "2ff819a00d22ea1c3b24c74e6e820c044b05870f404ebbba60b607c09a2ad73a",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/collision/gripper.xml",
       "source_sha256": "2ff819a00d22ea1c3b24c74e6e820c044b05870f404ebbba60b607c09a2ad73a",
       "transformation": "unchanged"
@@ -1116,7 +1575,7 @@
       "path": "RS/meshes/visual/step_base_link_anodized_silver.stl",
       "sha256": "f39ed369bb737c3a5fce8407870f8bc23504e7e7caa0089ec0bff1b8d0df709e",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_base_link_anodized_silver.stl",
       "source_sha256": "f39ed369bb737c3a5fce8407870f8bc23504e7e7caa0089ec0bff1b8d0df709e",
       "transformation": "unchanged"
@@ -1125,7 +1584,7 @@
       "path": "RS/meshes/visual/step_base_link_base_black.stl",
       "sha256": "8989f15ba4febbe052b64892b950575b5a3c290a5df83851fd3c712bb28a7ff4",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_base_link_base_black.stl",
       "source_sha256": "8989f15ba4febbe052b64892b950575b5a3c290a5df83851fd3c712bb28a7ff4",
       "transformation": "unchanged"
@@ -1134,7 +1593,7 @@
       "path": "RS/meshes/visual/step_base_link_fastener_steel.stl",
       "sha256": "6c78b21c4ca566514756573019546ec7b3369ea61c97234301bbdced18725c6a",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_base_link_fastener_steel.stl",
       "source_sha256": "6c78b21c4ca566514756573019546ec7b3369ea61c97234301bbdced18725c6a",
       "transformation": "unchanged"
@@ -1143,7 +1602,7 @@
       "path": "RS/meshes/visual/step_base_link_motor_black.stl",
       "sha256": "bef910badfbca8ede6ae69f63168a5d1d5b519322c0b9e47bb4a2a9a6383f540",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_base_link_motor_black.stl",
       "source_sha256": "bef910badfbca8ede6ae69f63168a5d1d5b519322c0b9e47bb4a2a9a6383f540",
       "transformation": "unchanged"
@@ -1152,7 +1611,7 @@
       "path": "RS/meshes/visual/step_gripper_end_anodized_silver.stl",
       "sha256": "d02281bc6e50302dccc59130860c30c005e24807383df813c21f5582ac8a0f6c",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_end_anodized_silver.stl",
       "source_sha256": "d02281bc6e50302dccc59130860c30c005e24807383df813c21f5582ac8a0f6c",
       "transformation": "unchanged"
@@ -1161,7 +1620,7 @@
       "path": "RS/meshes/visual/step_gripper_end_motor_black.stl",
       "sha256": "09e38b116934e77a6ea93dd8dc898e60f11f76bf11acd52f9b8e78dc98b41efb",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_end_motor_black.stl",
       "source_sha256": "09e38b116934e77a6ea93dd8dc898e60f11f76bf11acd52f9b8e78dc98b41efb",
       "transformation": "unchanged"
@@ -1170,7 +1629,7 @@
       "path": "RS/meshes/visual/step_gripper_end_seeed_green.stl",
       "sha256": "05ea05f02d8a380faea5b06dfb671bda58f52121dcea2ec44c84f62d54b5bd4e",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_end_seeed_green.stl",
       "source_sha256": "05ea05f02d8a380faea5b06dfb671bda58f52121dcea2ec44c84f62d54b5bd4e",
       "transformation": "unchanged"
@@ -1179,7 +1638,7 @@
       "path": "RS/meshes/visual/step_gripper_left_anodized_silver.stl",
       "sha256": "995b961829632d9d4eaac56fec6ed2aa4040f67417849d2ac0c6d4ff74975609",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_left_anodized_silver.stl",
       "source_sha256": "995b961829632d9d4eaac56fec6ed2aa4040f67417849d2ac0c6d4ff74975609",
       "transformation": "unchanged"
@@ -1188,7 +1647,7 @@
       "path": "RS/meshes/visual/step_gripper_left_fastener_steel.stl",
       "sha256": "b68d1ba88e77bb85282766193e7954ce4661c7d10a7965527350287d05a8da9a",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_left_fastener_steel.stl",
       "source_sha256": "b68d1ba88e77bb85282766193e7954ce4661c7d10a7965527350287d05a8da9a",
       "transformation": "unchanged"
@@ -1197,7 +1656,7 @@
       "path": "RS/meshes/visual/step_gripper_left_mount_graphite.stl",
       "sha256": "b7d902604e7332c190148869e02ce1b5d2e202f25594cce2aa2f8a417739fddc",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_left_mount_graphite.stl",
       "source_sha256": "b7d902604e7332c190148869e02ce1b5d2e202f25594cce2aa2f8a417739fddc",
       "transformation": "unchanged"
@@ -1206,7 +1665,7 @@
       "path": "RS/meshes/visual/step_gripper_left_pla_black.stl",
       "sha256": "a9b31ec6327c050308cf08fd8424b3e804d50d3a5c498a0a8e32914c7aca28c6",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_left_pla_black.stl",
       "source_sha256": "a9b31ec6327c050308cf08fd8424b3e804d50d3a5c498a0a8e32914c7aca28c6",
       "transformation": "unchanged"
@@ -1215,7 +1674,7 @@
       "path": "RS/meshes/visual/step_gripper_left_wordmark_black.stl",
       "sha256": "59ac887577e02e660e6940afc5e2bad97e70a43fe3b03a15fd33f4bf4f30ff1f",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_left_wordmark_black.stl",
       "source_sha256": "59ac887577e02e660e6940afc5e2bad97e70a43fe3b03a15fd33f4bf4f30ff1f",
       "transformation": "unchanged"
@@ -1224,7 +1683,7 @@
       "path": "RS/meshes/visual/step_gripper_pinion_fastener_steel.stl",
       "sha256": "7155583089eeea7fd6b7333b9588d489b11ef15b8ede4c89a83c11cf0e6bf365",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_pinion_fastener_steel.stl",
       "source_sha256": "7155583089eeea7fd6b7333b9588d489b11ef15b8ede4c89a83c11cf0e6bf365",
       "transformation": "unchanged"
@@ -1233,7 +1692,7 @@
       "path": "RS/meshes/visual/step_gripper_pinion_motor_black.stl",
       "sha256": "b9ba629890d969f386ddf79ec6b3370c1068c8006b49a80cb8ae2717822e365c",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_pinion_motor_black.stl",
       "source_sha256": "b9ba629890d969f386ddf79ec6b3370c1068c8006b49a80cb8ae2717822e365c",
       "transformation": "unchanged"
@@ -1242,7 +1701,7 @@
       "path": "RS/meshes/visual/step_gripper_right_anodized_silver.stl",
       "sha256": "c695521e172e6be7e30506ccc2d00dee1f09392f00a6598393df663389babfd5",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_right_anodized_silver.stl",
       "source_sha256": "c695521e172e6be7e30506ccc2d00dee1f09392f00a6598393df663389babfd5",
       "transformation": "unchanged"
@@ -1251,7 +1710,7 @@
       "path": "RS/meshes/visual/step_gripper_right_fastener_steel.stl",
       "sha256": "b146009f77d71906fcc3b0a2e475fb8de24dcd8b48522c7ab74122fecd92b26e",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_right_fastener_steel.stl",
       "source_sha256": "b146009f77d71906fcc3b0a2e475fb8de24dcd8b48522c7ab74122fecd92b26e",
       "transformation": "unchanged"
@@ -1260,7 +1719,7 @@
       "path": "RS/meshes/visual/step_gripper_right_mount_graphite.stl",
       "sha256": "58f74fc02b8bd5d0625f42d2bda989ae7c5f894fbb854b52181c2bfc1e77ab14",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_right_mount_graphite.stl",
       "source_sha256": "58f74fc02b8bd5d0625f42d2bda989ae7c5f894fbb854b52181c2bfc1e77ab14",
       "transformation": "unchanged"
@@ -1269,7 +1728,7 @@
       "path": "RS/meshes/visual/step_gripper_right_pla_black.stl",
       "sha256": "316167c29407d5f2d6752f6a02b560544ac2943bc0b28fa20b8b8bfd114eb06c",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_right_pla_black.stl",
       "source_sha256": "316167c29407d5f2d6752f6a02b560544ac2943bc0b28fa20b8b8bfd114eb06c",
       "transformation": "unchanged"
@@ -1278,7 +1737,7 @@
       "path": "RS/meshes/visual/step_gripper_right_wordmark_black.stl",
       "sha256": "1a0e5acb2b3a48b6549760df33b5fac4de4065f3fcff859f9f238fcc7165f1f7",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_right_wordmark_black.stl",
       "source_sha256": "1a0e5acb2b3a48b6549760df33b5fac4de4065f3fcff859f9f238fcc7165f1f7",
       "transformation": "unchanged"
@@ -1287,7 +1746,7 @@
       "path": "RS/meshes/visual/step_link1_anodized_silver.stl",
       "sha256": "37d659f3596188fae4d20187280452064e07b2a35f065ef39c000d203e48a0ef",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link1_anodized_silver.stl",
       "source_sha256": "37d659f3596188fae4d20187280452064e07b2a35f065ef39c000d203e48a0ef",
       "transformation": "unchanged"
@@ -1296,7 +1755,7 @@
       "path": "RS/meshes/visual/step_link1_cd_silver.stl",
       "sha256": "82581476970050ab61312ec75832ed79ab97f2fc29a4007ff4e5a01cfb19f1d7",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link1_cd_silver.stl",
       "source_sha256": "82581476970050ab61312ec75832ed79ab97f2fc29a4007ff4e5a01cfb19f1d7",
       "transformation": "unchanged"
@@ -1305,25 +1764,25 @@
       "path": "RS/meshes/visual/step_link1_fastener_steel.stl",
       "sha256": "390857f2fe61bce44a8120e939350c6b9842d4279b75a0175d39f8d49645e085",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link1_fastener_steel.stl",
       "source_sha256": "390857f2fe61bce44a8120e939350c6b9842d4279b75a0175d39f8d49645e085",
       "transformation": "unchanged"
     },
     {
       "path": "RS/meshes/visual/step_link2_anodized_silver.stl",
-      "sha256": "7bb731bd74d19fb3ff7e2bf27e0b31b73168bcd20363ceadb8ef486e8e4dfcf3",
+      "sha256": "ed5607064bac466779a4caff6a870fdf822c86bc03f1b402906d8f83480e8327",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link2_anodized_silver.stl",
       "source_sha256": "7bb731bd74d19fb3ff7e2bf27e0b31b73168bcd20363ceadb8ef486e8e4dfcf3",
-      "transformation": "unchanged"
+      "transformation": "rotated the negative-Z link2 plate by 180 degrees about the J2-J3 midpoint, preserving the opposite plate"
     },
     {
       "path": "RS/meshes/visual/step_link2_fastener_steel.stl",
       "sha256": "3b9711521337fa0249ee74eb1f91bb76322ba9fe35ff6a0c4a244079ed658c7a",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link2_fastener_steel.stl",
       "source_sha256": "3b9711521337fa0249ee74eb1f91bb76322ba9fe35ff6a0c4a244079ed658c7a",
       "transformation": "unchanged"
@@ -1332,7 +1791,7 @@
       "path": "RS/meshes/visual/step_link2_motor_black.stl",
       "sha256": "5b07181b875f2b8672cf8af2fbd75f08bbb3d96d0d8e3c0bb652f7f4fc7140bc",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link2_motor_black.stl",
       "source_sha256": "5b07181b875f2b8672cf8af2fbd75f08bbb3d96d0d8e3c0bb652f7f4fc7140bc",
       "transformation": "unchanged"
@@ -1341,7 +1800,7 @@
       "path": "RS/meshes/visual/step_link2_pla_black.stl",
       "sha256": "cebfe536069cb51256b676c3e8a12eb4bcc91bcf01992623375f21148ec56403",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link2_pla_black.stl",
       "source_sha256": "cebfe536069cb51256b676c3e8a12eb4bcc91bcf01992623375f21148ec56403",
       "transformation": "unchanged"
@@ -1350,7 +1809,7 @@
       "path": "RS/meshes/visual/step_link2_seeed_green.stl",
       "sha256": "93ad368c106da5c680616d3143f4c35e1185eb3207a7bcd9651ec5ce8d97ded7",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link2_seeed_green.stl",
       "source_sha256": "93ad368c106da5c680616d3143f4c35e1185eb3207a7bcd9651ec5ce8d97ded7",
       "transformation": "unchanged"
@@ -1359,7 +1818,7 @@
       "path": "RS/meshes/visual/step_link3_anodized_silver.stl",
       "sha256": "dfca10cd8b52486157baf237a34ccaea06d06a8d05924acd7247816ca17aaf88",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link3_anodized_silver.stl",
       "source_sha256": "dfca10cd8b52486157baf237a34ccaea06d06a8d05924acd7247816ca17aaf88",
       "transformation": "unchanged"
@@ -1368,7 +1827,7 @@
       "path": "RS/meshes/visual/step_link3_cd_silver.stl",
       "sha256": "b7dd44d662bc6a0ac6274231ac4f17ff70d720420b863d5fafda2faf6a9f2b38",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link3_cd_silver.stl",
       "source_sha256": "b7dd44d662bc6a0ac6274231ac4f17ff70d720420b863d5fafda2faf6a9f2b38",
       "transformation": "unchanged"
@@ -1377,7 +1836,7 @@
       "path": "RS/meshes/visual/step_link3_fastener_steel.stl",
       "sha256": "34349666711ba26fc9320268bb89af9bdd87a72c40dd3643f1ef211a326ca045",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link3_fastener_steel.stl",
       "source_sha256": "34349666711ba26fc9320268bb89af9bdd87a72c40dd3643f1ef211a326ca045",
       "transformation": "unchanged"
@@ -1386,7 +1845,7 @@
       "path": "RS/meshes/visual/step_link3_motor_black.stl",
       "sha256": "336b134890325038be1f9032c2f7ce68471f05b67045c442a8fd3f7e3483ee72",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link3_motor_black.stl",
       "source_sha256": "336b134890325038be1f9032c2f7ce68471f05b67045c442a8fd3f7e3483ee72",
       "transformation": "unchanged"
@@ -1395,7 +1854,7 @@
       "path": "RS/meshes/visual/step_link3_pla_black.stl",
       "sha256": "93f3e75abbefb571c1de3cd9c7f30e14257bd065aaa5c3e7e2eb04564b7b23e3",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link3_pla_black.stl",
       "source_sha256": "93f3e75abbefb571c1de3cd9c7f30e14257bd065aaa5c3e7e2eb04564b7b23e3",
       "transformation": "unchanged"
@@ -1404,7 +1863,7 @@
       "path": "RS/meshes/visual/step_link3_seeed_green.stl",
       "sha256": "b140c1a97e9b1d3866c23a569853008ddd00d2f55239e094de4c2274aca97dd7",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link3_seeed_green.stl",
       "source_sha256": "b140c1a97e9b1d3866c23a569853008ddd00d2f55239e094de4c2274aca97dd7",
       "transformation": "unchanged"
@@ -1413,7 +1872,7 @@
       "path": "RS/meshes/visual/step_link4_anodized_silver.stl",
       "sha256": "33e9c8ad1fa8f59bc84088710bde9accd1f226cf6d6204cc9c45368433643ae2",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link4_anodized_silver.stl",
       "source_sha256": "33e9c8ad1fa8f59bc84088710bde9accd1f226cf6d6204cc9c45368433643ae2",
       "transformation": "unchanged"
@@ -1422,7 +1881,7 @@
       "path": "RS/meshes/visual/step_link4_cd_silver.stl",
       "sha256": "d818fc5e855e6a44ce3f65643668a30a8bdd6511a810a3f4c500df6232e35e6f",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link4_cd_silver.stl",
       "source_sha256": "d818fc5e855e6a44ce3f65643668a30a8bdd6511a810a3f4c500df6232e35e6f",
       "transformation": "unchanged"
@@ -1431,7 +1890,7 @@
       "path": "RS/meshes/visual/step_link4_fastener_steel.stl",
       "sha256": "97b6caad72ca8debc45227bb4abac13e27d8de02f3b131add78055a5c92690e0",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link4_fastener_steel.stl",
       "source_sha256": "97b6caad72ca8debc45227bb4abac13e27d8de02f3b131add78055a5c92690e0",
       "transformation": "unchanged"
@@ -1440,7 +1899,7 @@
       "path": "RS/meshes/visual/step_link4_motor_black.stl",
       "sha256": "43ff630edac9252a3c18923d02743ae899cc7b95866d11459ad830d0073d2319",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link4_motor_black.stl",
       "source_sha256": "43ff630edac9252a3c18923d02743ae899cc7b95866d11459ad830d0073d2319",
       "transformation": "unchanged"
@@ -1449,7 +1908,7 @@
       "path": "RS/meshes/visual/step_link5_anodized_silver.stl",
       "sha256": "ebb3fb0b9e102090e7dfd77a449626adaedb80a5087c4940fc943bba6486f5ae",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link5_anodized_silver.stl",
       "source_sha256": "ebb3fb0b9e102090e7dfd77a449626adaedb80a5087c4940fc943bba6486f5ae",
       "transformation": "unchanged"
@@ -1458,7 +1917,7 @@
       "path": "RS/meshes/visual/step_link5_fastener_steel.stl",
       "sha256": "bad9a36581ed4ac729b4693dc71d5b203138dc698f9f173aae74e8ccd53b8295",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link5_fastener_steel.stl",
       "source_sha256": "bad9a36581ed4ac729b4693dc71d5b203138dc698f9f173aae74e8ccd53b8295",
       "transformation": "unchanged"
@@ -1467,7 +1926,7 @@
       "path": "RS/meshes/visual/step_link5_motor_black.stl",
       "sha256": "60b14203136d3ac19ef0b5ad095cf25d5567b282bfa0a409f9217dea4e6fb090",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link5_motor_black.stl",
       "source_sha256": "60b14203136d3ac19ef0b5ad095cf25d5567b282bfa0a409f9217dea4e6fb090",
       "transformation": "unchanged"
@@ -1476,7 +1935,7 @@
       "path": "RS/meshes/visual/step_link5_seeed_green.stl",
       "sha256": "17a747c15f49204bc3e2b439a0bdad8e0ba7a4c3d2596d090bd0f214eb7b8e8a",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link5_seeed_green.stl",
       "source_sha256": "17a747c15f49204bc3e2b439a0bdad8e0ba7a4c3d2596d090bd0f214eb7b8e8a",
       "transformation": "unchanged"
@@ -1485,7 +1944,7 @@
       "path": "RS/meshes/visual/step_link6_motor_black.stl",
       "sha256": "8dd7c11bcba477635ffe1bc9ea2513d64f8946d0d57125416ad76cd394d42bed",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_link6_motor_black.stl",
       "source_sha256": "8dd7c11bcba477635ffe1bc9ea2513d64f8946d0d57125416ad76cd394d42bed",
       "transformation": "unchanged"
@@ -1494,7 +1953,7 @@
       "path": "RS/mjcf/rs_arm.xml",
       "sha256": "0b7402a7f6f6f5bd2277fa6ab3b60c35b4a4a34ed848d55949df7177c927a31c",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/mjcf/rs_arm.xml",
       "source_sha256": "0b7402a7f6f6f5bd2277fa6ab3b60c35b4a4a34ed848d55949df7177c927a31c",
       "transformation": "unchanged"
@@ -1503,27 +1962,27 @@
       "path": "RS/mjcf/rs_grasp_scene.xml",
       "sha256": "3aca947e6bac8ee3e66a2a4976415190f2dc5daf402344daa326f4980db41279",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/mjcf/rs_grasp_scene.xml",
       "source_sha256": "3aca947e6bac8ee3e66a2a4976415190f2dc5daf402344daa326f4980db41279",
       "transformation": "unchanged"
     },
     {
       "path": "RS/mjcf/wrist/assets.xml",
-      "sha256": "e681fa28190e9414c889bb8f0afa8af476030fb8d9231b2403fdd3ca14540a93",
+      "sha256": "ee580d2ebfd7edace52e953563a480a4383ca48c6b30db95135eeb69dec97caa",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/mjcf/wrist/assets.xml",
-      "source_sha256": "e681fa28190e9414c889bb8f0afa8af476030fb8d9231b2403fdd3ca14540a93",
+      "source_sha256": "ee580d2ebfd7edace52e953563a480a4383ca48c6b30db95135eeb69dec97caa",
       "transformation": "unchanged"
     },
     {
       "path": "RS/mjcf/wrist/geoms.xml",
-      "sha256": "a904ac9cdc9853bc8f7b811f32f547071bf02999c4903c02e9535c7190db6241",
+      "sha256": "d1afb157b93f5b37b261eba6e38647232370fe0624f92727acfc0f1bc474b80e",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/mjcf/wrist/geoms.xml",
-      "source_sha256": "a904ac9cdc9853bc8f7b811f32f547071bf02999c4903c02e9535c7190db6241",
+      "source_sha256": "d1afb157b93f5b37b261eba6e38647232370fe0624f92727acfc0f1bc474b80e",
       "transformation": "unchanged"
     },
     {
@@ -1539,7 +1998,7 @@
       "path": "RS/urdf/ReBot_Arm_RS.urdf",
       "sha256": "d85bfa85adde142f526517dd8103f8ab302bbf82dc797ecde833d95bea367f60",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
-      "source_commit": "f5f272af573bc67c1805054e45bb198b14e6ed58",
+      "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/urdf/ReBot_Arm_RS.urdf",
       "source_sha256": "d85bfa85adde142f526517dd8103f8ab302bbf82dc797ecde833d95bea367f60",
       "transformation": "unchanged"

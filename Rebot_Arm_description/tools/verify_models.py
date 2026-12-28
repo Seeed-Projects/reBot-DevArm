@@ -119,6 +119,28 @@ def verify_rs_snapshot(description, manifest):
             raise ValueError(f'RS STEP differs from the source used to build the package: {path}')
 
 
+def camera_assembly(package, name):
+    """Compare assemblies by asset contents, including the aliased Gemini frame meshes."""
+    path = contained(package, f'urdf/{name}.urdf')
+    root = ET.parse(path).getroot()
+    for asset in root.findall('.//*[@filename]'):
+        file = contained(package, path.parent / asset.attrib['filename'])
+        asset.set('filename', hashlib.sha256(file.read_bytes()).hexdigest())
+    return ET.canonicalize(ET.tostring(root), strip_text=True)
+
+
+def verify_cameras(description):
+    standalone = description / 'Camera'
+    bundled = description / 'RS/cameras'
+    config = json.loads((description / 'RS/config/wrist_cameras.json').read_text(encoding='utf8'))
+    for name in config:
+        if camera_assembly(standalone, name) != camera_assembly(bundled, name):
+            raise ValueError(f'Standalone and RS wrist assemblies differ: {name}')
+        preview = f'images/{name}-mujoco.png'
+        if contained(standalone, preview).read_bytes() != contained(bundled, preview).read_bytes():
+            raise ValueError(f'Standalone and RS camera previews differ: {name}')
+
+
 def verify(description, simulate=False):
     manifest = json.loads((description / 'source.json').read_text(encoding='utf8'))
     for entry in manifest['files']:
@@ -131,6 +153,7 @@ def verify(description, simulate=False):
         if digest != entry['sha256']:
             raise ValueError(f"Hash mismatch: {entry['path']}; update provenance after an intentional change")
     verify_rs_snapshot(description, manifest)
+    verify_cameras(description)
     models = []
     for arm in ('RS', 'DM'):
         base = description / arm
@@ -157,6 +180,10 @@ def verify(description, simulate=False):
             for mesh in tree.iter('mesh'):
                 if mesh.get('file'):
                     contained(base, model.parent / meshdir / mesh.attrib['file'])
+            texturedir = compiler.get('texturedir', '') if compiler is not None else ''
+            for texture in tree.iter('texture'):
+                if texture.get('file'):
+                    contained(base, model.parent / texturedir / texture.attrib['file'])
             models.append(model)
     verify_rs_inertials(description / 'RS')
     if simulate:

@@ -223,12 +223,12 @@ reBot-DevArm 专为桌面级具身智能应用设计，兼顾负载能力与灵�
 
 这些腕部相机支架由 **B601-RS 和 B601-DM 通用**。全部模型、预览图及下载链接请查看[摄像头支架与数据采集资源目录](hardware/camera-mounts/README_zh.md)。
 
-| 32×32 UVC 相机 | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
+| UVC 32×32 · ET-S231 | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
 | :--- | :--- | :--- | :--- |
-| <img src="./Rebot_Arm_description/Camera/images/uvc32-mujoco.png" height="100" alt="32×32 UVC MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/d435i-mujoco.png" height="100" alt="RealSense D435i MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/d405-mujoco.png" height="100" alt="RealSense D405 MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/gemini2-mujoco.png" height="100" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly"> |
+| [<img src="./Rebot_Arm_description/Camera/images/uvc32-mujoco.png" width="190" alt="ET-S231 32×32 UVC MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/uvc32-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d435i-mujoco.png" width="190" alt="RealSense D435i MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d435i-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d405-mujoco.png" width="190" alt="RealSense D405 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d405-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/gemini2-mujoco.png" width="190" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/gemini2-mujoco.png) |
 | [STEP 模型文件](hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | [STEP 模型文件](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | [STEP 模型文件](hardware/camera-mounts/b601-camera-mounts/D405_305_Mount.step) · [设计说明](https://github.com/bowenszhu/rebot-b601-rs-d405-wrist-mount/tree/v1.0.0) | [STEP 模型文件](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) |
 
-预览图展示 B601-RS 上的 UVC32、D435i、D405 和 Gemini 2 装配，支架与 B601-DM 通用。[URDF 和装配说明](Rebot_Arm_description/Camera/README.md)。UVC32 使用官方支架 CAD 和相机板示意模型。
+每张图左侧为 B601-RS 腕部装配，右侧为相机特写。UVC32 采用官方支架，板卡按 ET-S231 建模。[URDF 和装配说明](Rebot_Arm_description/Camera/README.md) · [四款相机更新前后对比](Rebot_Arm_description/Camera/images/wrist-camera-comparison.png)
 
 ### 兼容主臂（Leader Arm）
 
@@ -260,7 +260,7 @@ reBot-DevArm 专为桌面级具身智能应用设计，兼顾负载能力与灵�
 | **麦克风** | 麦克风阵列 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-100070894-respeaker-flex-xvf3800-circular-4-with-xiao-esp32s3_1_.jpg" alt="reSpeaker Flex XVF3800" width="120"> | **reSpeaker Flex XVF3800 Circular-4 with XIAO ESP32S3** | [Seeed Studio](https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Circular-4-with-XIAO-ESP32S3-p-6739.html) |
 | **麦克风** | 麦克风阵列 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-respeaker-xvf3800-4-mic-array.jpg" alt="reSpeaker XMOS XVF3800" width="120"> | **reSpeaker XMOS XVF3800** | [Seeed Studio](https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html) |
 | **控制器** | 边缘控制器 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/1/110110147.jpg" alt="reComputer J3011" width="120"> | **reComputer J3011-Orin Nano 8GB** | [Seeed Studio](https://www.seeedstudio.com/reComputer-J3011-p-5590.html) |
-| **控制器** | 边缘控制器 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/i/m/image-kit-3.png" alt="Jetson AGX Thor" width="120"> | **NVIDIA Jetson AGX Thor Developer Kit** | [Seeed Studio](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-Developer-Kit-p-9965.html) |
+| **控制器** | 边缘控制器 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/i/m/image-kit-3.png" alt="Jetson AGX Thor" width="120"> | **NVIDIA Jetson AGX Thor Developer Kit** | [Seeed Studio](https://www.seeedstudio.com/NVIDIAr-Jetson-AGX-Thortm-Developer-Kit-Bundle.html) |
 
 ## 🎓 全栈机器人生态
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the UVC bracket from STEP and create a schematic 32 mm camera board.
+"""Derive the UVC bracket from STEP and the 32 mm PCB from the ET-S231 drawing.
 
 Developer dependencies: cadquery 2.5.2, numpy, scipy. No CAD dependency is
 required to load the generated URDFs or run either simulator.
@@ -87,10 +87,12 @@ def build():
     outputs = [ROOT / "meshes/mounts/UVC32_mount.stl"]
     write_stl(bracket.translate(tuple(-center)), outputs[0])
     board = cq.Workplane("XY").box(32, 32, 1.6, centered=(True, True, False))
+    # The 1.9 mm pilot holes in the printed part are smaller than the PCB's
+    # 2.2 mm M2 clearance holes. Use the inner pattern after tab removal.
     board = board.faces(">Z").workplane().pushPoints(
-        [tuple(point[:2]) for point in board_holes]).hole(1.9).val()
-    # Board thickness and lens dimensions are schematic simulation choices;
-    # the supplied STEP contains only the bracket, not a vendor camera body.
+        [tuple(point[:2]) for point in board_holes]).hole(2.2).val()
+    # Retain the original simulation lens core and optical datum. The visible
+    # M12 barrel, PCB population and cable connector are added separately.
     lens = cq.Workplane("XY").circle(4).extrude(8).translate((0, 0, 1.6)).val()
     glass = cq.Workplane("XY").circle(3.4).extrude(0.3).translate((0, 0, 9.6)).val()
     for name, shape in (("board", board), ("lens", lens), ("glass", glass)):
@@ -100,7 +102,7 @@ def build():
 
     robot = ET.Element("robot", {"xmlns:xacro": "http://www.ros.org/wiki/xacro",
                                 "name": "rebotarm_rs_uvc32"})
-    robot.append(ET.Comment("Official STEP bracket; generic board/lens are schematic, not calibrated."))
+    robot.append(ET.Comment("Official STEP bracket; ET-S231 board, nominal lens core, not calibrated."))
     ET.SubElement(robot, "link", name="gripper_end")
 
     def visual(link, uri, color):
@@ -117,10 +119,10 @@ def build():
         ET.SubElement(node, "origin", xyz=numbers(xyz), rpy=numbers(angles))
 
     mount = ET.SubElement(robot, "link", name="camera_mount_link")
-    visual(mount, "package://uvc32_description/meshes/mounts/UVC32_mount.stl", "0.7 0.73 0.75 1")
+    visual(mount, "package://uvc32_description/meshes/mounts/UVC32_mount.stl", "0.15 0.155 0.165 1")
     joint("gripper_to_mount", "gripper_end", "camera_mount_link", mount_xyz, rpy)
     camera = ET.SubElement(robot, "link", name="camera_link")
-    for name, color in (("board", "0.06 0.32 0.14 1"), ("lens", "0.035 0.035 0.04 1"),
+    for name, color in (("board", "0.1 0.105 0.12 1"), ("lens", "0.035 0.035 0.04 1"),
                         ("glass", "0.04 0.14 0.22 1")):
         visual(camera, f"package://uvc32_description/meshes/uvc32/{name}.stl", color)
     joint("mount_to_camera", "camera_mount_link", "camera_link", camera_xyz, camera_rpy)
@@ -131,24 +133,27 @@ def build():
     ET.indent(robot, space="  ")
     xacro = ROOT / "source/uvc32_description/urdf/rebotarm_rs_with_uvc32.urdf.xacro"
     xacro.parent.mkdir(parents=True, exist_ok=True)
-    xacro.write_text('<?xml version="1.0"?>\n' + ET.tostring(robot, encoding="unicode") + "\n")
+    xacro.write_bytes(b'<?xml version="1.0"?>\n' + ET.tostring(robot, encoding="utf8", xml_declaration=False) + b"\n")
     outputs.append(xacro)
 
     manifest_path = ROOT / "source.json"
-    manifest = json.loads(manifest_path.read_text())
-    manifest["uvc32"] = {"body": "generic 32x32 mm schematic; not a vendor camera model",
+    manifest = json.loads(manifest_path.read_text(encoding="utf8"))
+    manifest["uvc32"] = {"body": "ET-S231 V1.0 visual reference, 32 mm PCB without breakaway rails",
+                         "reference": "https://www.seeedstudio.com/ET-S231-120-USB-Camera-p-6683.html",
+                         "drawing": "https://media-cdn.seeedstudio.com/media/wysiwyg/111-photo/S231.hard.png",
+                         "board_hole_diameter_mm": 2.2, "bracket_pilot_diameter_mm": 1.9,
                          "board_size_mm": [32, 32, 1.6], "board_hole_pitch_mm": [28, 28],
                          "mount_xyz": mount_xyz.tolist(), "mount_rpy": rpy.tolist(),
                          "camera_xyz": camera_xyz.tolist(), "camera_rpy": camera_rpy.tolist(),
                          "cad_clamp_center_mm": center.tolist(),
                          "cad_board_contact_center_mm": board_center.tolist(),
                          "cad_plate_normal": forward.tolist(), "cadquery_version": cq.__version__,
-                         "optical_frame": "nominal lens-front origin; simulation FOV is not calibrated"}
-    manifest["generated_assets"] = [{"file": str(path.relative_to(ROOT)),
+                         "optical_frame": "original nominal 9.9 mm datum; simulation FOV is not calibrated"}
+    manifest["generated_assets"] = [{"file": path.relative_to(ROOT).as_posix(),
                                     "bytes": path.stat().st_size,
                                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
                                    for path in outputs]
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    manifest_path.write_bytes((json.dumps(manifest, indent=2) + "\n").encode())
     print(json.dumps(manifest["uvc32"], indent=2))
 
 

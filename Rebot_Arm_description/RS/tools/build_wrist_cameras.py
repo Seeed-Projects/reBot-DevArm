@@ -11,6 +11,7 @@ import collada
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from camera_visuals import FINISHES
 from mesh_pack import STL, binary_stl, include_xml, mesh_xml
 from rs_contacts import cut, hull, slab
 from rs_model import ROOT, json_bytes, sync_files
@@ -21,7 +22,7 @@ CAMERAS = {
     "d405": "RealSense D405",
     "d435i": "RealSense D435i",
     "gemini2": "Orbbec Gemini 2",
-    "uvc32": "32×32 UVC",
+    "uvc32": "UVC 32×32 · ET-S231",
 }
 
 
@@ -40,6 +41,32 @@ def pose(matrix):
 
 def numbers(values):
     return " ".join(f"{value:.12g}" for value in values)
+
+
+def textured_obj(path, kind):
+    """Keep STL triangles and give MuJoCo the same local UVs as the web viewer."""
+    stl = np.fromfile(path, dtype=STL, offset=84)
+    vertices, faces = np.unique(stl["points"].reshape(-1, 3), axis=0, return_inverse=True)
+    faces = faces.reshape(-1, 3)
+    coords = faces.copy()
+    xy = vertices[:, :2]
+    if kind in ("glass", "projector"):
+        # The apex of each crown marks its centre. Fit each lens separately.
+        axes = vertices[vertices[:, 2] == vertices[:, 2].max(), 0]
+        lens = np.abs(xy[:, :1] - axes).argmin(axis=1)
+        radii = np.array([np.max(np.abs(xy[lens == i, 1])) for i in range(len(axes))])
+        uv = .5 + (xy - np.column_stack((axes[lens], np.zeros(len(xy))))) / (2 * radii[lens, None])
+    else:
+        uv = (xy - xy.min(axis=0)) / np.ptp(xy, axis=0)
+        if kind == "board":
+            # Sample blank solder mask along the edges and on the rear.
+            coords[stl["normal"][:, 2] < .99] = len(uv)
+            uv = np.vstack((1 - uv, [.5, .5]))
+    lines = [f"v {numbers(p)}" for p in vertices]
+    lines.extend(f"vt {numbers(p)}" for p in uv)
+    for face, mapping in zip(faces + 1, coords + 1):
+        lines.append("f " + " ".join(f"{v}/{t}" for v, t in zip(face, mapping)))
+    return ("\n".join(lines) + "\n").encode("ascii")
 
 
 def clamp_pieces(layer, variant, lo, hi, width):
@@ -141,17 +168,35 @@ def build():
                     color_node = visual.find("material/color")
                     color = np.fromstring(color_node.get("rgba"), sep=" ") if color_node is not None else [0.7, 0.73, 0.75, 1]
                     pieces.append((src, color))
+                material_node = visual.find("material")
+                kind = material_node.get("name", "").removeprefix("camera_") if material_node is not None else ""
+                texture = visual.find("material/texture")
                 for piece_index, (path, color) in enumerate(pieces):
                     filename = path.relative_to(ROOT).as_posix()
                     mesh_name = path.stem if path.parent == D435 else f"wrist_{path.parent.name}_{path.stem}"
+                    tex_attr = ""
+                    if texture is not None:
+                        # STL has no UV channel. Preserve the original STL for
+                        # collision generation and export the textured visual.
+                        obj = SOURCE / "meshes/textured" / f"{path.stem}.obj"
+                        files[obj] = textured_obj(path, kind)
+                        filename = obj.relative_to(ROOT).as_posix()
+                        image = (urdf.parent / texture.get("filename")).resolve()
+                        tex_path = "../" + image.relative_to(ROOT).as_posix()
+                        tag = f'  <texture name="wrist_{kind}" type="2d" file="{tex_path}" />'
+                        if tag not in assets:
+                            assets.append(tag)
+                        tex_attr = f' texture="wrist_{kind}"'
                     asset = f'  <mesh name="{mesh_name}" file="{filename}" scale="{scale}" />'
                     if asset not in assets:
                         assets.append(asset)
                     name = f"wrist_{variant}_{link_name}_{index}_{piece_index}"
                     material = f"{name}_mat"
-                    rgba = [*color[:3], 1 if variant == "d405" else 0]
-                    assets.append(f'  <material name="{material}" rgba="{numbers(rgba)}" '
-                                  'specular="0.35" shininess="0.5" />')
+                    rgb, specular, shine = FINISHES.get(kind, (color[:3], .35, .5))
+                    tint = (1, 1, 1) if texture is not None else rgb
+                    rgba = [*tint, 1 if variant == "d405" else 0]
+                    assets.append(f'  <material name="{material}"{tex_attr} rgba="{numbers(rgba)}" '
+                                  f'specular="{specular}" shininess="{shine}" />')
                     location = pose(local)
                     geoms.append(f'  <geom name="{name}" type="mesh" mesh="{mesh_name}" '
                                  f'pos="{numbers(location["pos"])}" quat="{numbers(location["quat"])}" '
@@ -161,7 +206,7 @@ def build():
                     materials.append(material)
                     # Gemini's additional IR/optical frame markers are inside
                     # its casing. Include only the housing and the mount.
-                    if link_name in ("camera_mount_link", "camera_link"):
+                    if link_name in ("camera_mount_link", "camera_link") and path.parent.name != "details":
                         label = "mount" if link_name == "camera_mount_link" else "body"
                         if variant == "uvc32" and label == "body":
                             label = src.stem  # separate PCB, lens barrel and glass

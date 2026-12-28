@@ -9,7 +9,7 @@ from scipy.spatial.transform import Rotation
 from mesh_pack import binary_stl
 from rs_contacts import arm_pieces, hull
 from rs_gripper import finger_pieces, palm_pieces, transmission
-from rs_step import read_parts
+from rs_step import Part, read_parts
 
 
 @dataclass
@@ -105,8 +105,24 @@ def zero_frames(links):
     return frames
 
 
+def align_link2_plate(part):
+    """Seat the reversed negative-Z side plate in the v1.0 STEP assembly."""
+    if part.name != "2-LINK-2_3" or part.center[2] >= 0:
+        return part
+
+    # The J2 and J3 bores are at (-20, 145) and (216, 145) in STEP mm.
+    # Only flip the misplaced web: a corrected export already spans Y=130.5..170.5.
+    midpoint = np.array([98., 145., 0.])
+    points = np.concatenate(part.solids).reshape(-1, 3)
+    web_y = points[abs(points[:, 0] - midpoint[0]) < 33., 1]
+    if not web_y.size or not np.allclose([web_y.min(), web_y.max()], [119.5, 159.5], atol=.01):
+        return part
+    # A half-turn about STEP Z preserves the countersinks and triangle winding.
+    return Part(part.path, [2 * midpoint + solid * [-1, -1, 1] for solid in part.solids])
+
+
 def build_geometry(source, links):
-    parts = list(read_parts(source))
+    parts = [align_link2_plate(part) for part in read_parts(source)]
     frames = zero_frames(links)
     palm = frames["gripper_end"]
     pinion = transmission(parts, palm)
