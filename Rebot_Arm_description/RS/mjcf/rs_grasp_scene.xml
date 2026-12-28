@@ -1,26 +1,13 @@
 <mujoco model="rebot_rs_grasp_scene">
   <include file="rs_arm.xml"/>
-  <compiler angle="radian" meshdir="../meshes"/>
+  <compiler angle="radian" meshdir="../"/>
 
   <option timestep="0.001" iterations="100" solver="Newton" integrator="Euler"/>
-
-  <contact>
-    <exclude body1="world" body2="link1"/>
-    <exclude body1="base_link" body2="link1"/>
-    <exclude body1="link1" body2="link2"/>
-    <exclude body1="link2" body2="link3"/>
-    <exclude body1="link2" body2="link5"/>
-    <exclude body1="link3" body2="link4"/>
-    <exclude body1="link3" body2="link5"/>
-    <exclude body1="link4" body2="link5"/>
-    <exclude body1="link5" body2="link6"/>
-    <exclude body1="gripper_left" body2="gripper_right"/>
-  </contact>
 
   <statistic center="0.25 0 0.18" extent="0.62"/>
 
   <visual>
-    <headlight diffuse="0.68 0.68 0.68" ambient="0.35 0.35 0.35" specular="0.1 0.1 0.1"/>
+    <quality shadowsize="2048"/>
     <rgba haze="0.15 0.22 0.30 1"/>
     <global azimuth="125" elevation="-23"/>
   </visual>
@@ -40,7 +27,7 @@
   </asset>
 
   <worldbody>
-    <light pos="0.25 -0.15 1.3" dir="0.05 0.1 -1" directional="true"/>
+    <light pos="0.25 -0.15 1.3" dir="0.05 0.1 -1" directional="true" diffuse="0.25 0.25 0.25" specular="0.12 0.12 0.12"/>
     <camera name="overhead_rgb" mode="fixed" pos="0.34 0 0.78" xyaxes="1 0 0 0 1 0" fovy="48"/>
     <geom name="floor" type="plane" size="1 1 0.04" material="rs_ground" friction="1.2 0.01 0.001"/>
 

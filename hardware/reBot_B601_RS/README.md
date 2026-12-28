@@ -64,6 +64,12 @@ Long-term dragging of Wiring Harness 1 may abrade the motor connector and result
 | ---- | ---- | ---- | ---- | ---- | ---- |
 | Wiring Harness Clips for Two Sides of Motor 1 | <img src="./3D_Printed_Parts/images/RS_Motor1_wiring_harness_clip.jpg" width="80"> | `RS_Motor1_wiring_harness_clip.stp` | Bambu Lab Black ABS | 2 | 0.4 mm nozzle, 0.2 mm layer height, 30% infill |
 
+If you run the arm without the gripper, the connector that fed the gripper motor is left open: an XT30 (2+2) male with the 48 V bus on its two power pins. This blank plug is an all-plastic XT30 female. It pushes onto the male and covers the power pins, so they can't be touched or shorted while you handle the arm. There is no metal in it: the pins go into blind holes 1.5 mm deeper than they reach, and their spring holds the plug on, as it holds a real XT30. The two small CAN pins stay uncovered. Unplug or plug it only with the power off, like any XT30 on the arm.
+
+| Part Description | Image | File Name | Material | Qty | Remarks |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+| XT30 Blank Plug (covers an unused gripper connector) | <img src="./3D_Printed_Parts/images/XT30_blank_plug.png" width="80"> | [`XT30_blank_plug.step`](./3D_Printed_Parts/XT30_blank_plug.step) · [`XT30_blank_plug.stl`](./3D_Printed_Parts/XT30_blank_plug.stl) | PLA | 1 | 0.4 mm nozzle, 0.12 mm layer height, solid (100% infill), standing on its back face with the posts up, no supports. Ø2.20 mm bores for the Ø2.0 mm pins, tuned on a Bambu Lab P1S (it prints small holes about 0.2 mm under size). The slot takes a zip tie to keep the plug on the cable. 0.5 g. Contributed by [@TimSlendebroek](https://github.com/TimSlendebroek) |
+
 The B601 wrist camera mounts are shared by **B601-RS and B601-DM**. Models, previews, and downloads are maintained in the [shared camera mount catalog](../camera-mounts/README.md).
 
 ### 🧩 Printing Recommendations
@@ -199,7 +205,7 @@ Printed Parts BOM:
 | Step | Description | Image | Notes |
 |:---:|---|---|---|
 | 1-1 | Prepare the parts and printed components required for front shell assembly | <img src="./Assembly_Steps/powerstep_images/1-1.png" width="80"> | Check that all parts are present |
-| 1-2 | Wiring sequence instructions for each part; assemble according to the wiring sequence | <img src="./Assembly_Steps/powerstep_images/1-2(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-2(2).png" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-2(3).png" width="80"> | Connect strictly according to the wiring sequence |
+| 1-2 | Wiring sequence instructions for each part; assemble according to the wiring sequence | <img src="./Assembly_Steps/powerstep_images/1-2(1).jpg" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-2(2).jpg" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-2(3).jpg" width="80"> | Connect strictly according to the wiring sequence |
 | 1-3 | Install the XT60 connector | <img src="./Assembly_Steps/powerstep_images/1-3（1）.png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-3（2）.png" width="80"> | Secure with M3x8 304 countersunk cross-head screws and M3x2.5 hex nuts |
 | 1-4 | Install the 3-in-1 IEC socket | <img src="./Assembly_Steps/powerstep_images/1-4（1）.png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-4（2）.png" width="80"> | Secure the 3-in-1 IEC socket with M3x8 304 pan head cross-head screws |
 | 1-5 | Internal wiring of the front shell | <img src="./Assembly_Steps/powerstep_images/1-5（1）.png" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-5（2）.png" width="80"> | Check connections against the wiring diagram |

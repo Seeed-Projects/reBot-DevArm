@@ -10,14 +10,14 @@
 
 [![ハードウェアライセンス: CERN-OHL-W-2.0](https://img.shields.io/badge/License-CERN--OHL--W--2.0--Hardware-green.svg)](./LICENSE)
 [![ソフトウェアライセンス: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0--Software-pink.svg)](./LICENSE)
-[![ROS](https://img.shields.io/badge/ROS-Noetic%20%7C%20Humble-orange.svg)](#ロードマップ)
-[![LeRobot](https://img.shields.io/badge/Framework-LeRobot-yellow.svg)](#ロードマップ)
-[![Isaac Sim](https://img.shields.io/badge/Framework-Isaac%20Sim-yellow.svg)](#ロードマップ)
+[![ROS](https://img.shields.io/badge/ROS-Noetic%20%7C%20Humble-orange.svg)](#%EF%B8%8F-ロードマップ)
+[![LeRobot](https://img.shields.io/badge/Framework-LeRobot-yellow.svg)](#%EF%B8%8F-ロードマップ)
+[![Isaac Sim](https://img.shields.io/badge/Framework-Isaac%20Sim-yellow.svg)](#%EF%B8%8F-ロードマップ)
 [![商用](https://img.shields.io/badge/Commercial-Contact%20Us-red.svg)](mailto:yaohui.zhu@seeed.cc)
 
 **100% オープンソース · Embodied AI · ハードウェア + ソフトウェアのフルスタック**
 
-🌐 [ランディングページ](https://279070161-sketch.github.io/reBot/) · 📚 [チュートリアルセンター](https://wiki.seeedstudio.com/robotics_page/) · ▶ [オンラインデモ](https://seeed-projects.github.io/reBot_RS_Sim)
+🌐 [ランディングページ](https://279070161-sketch.github.io/reBot/) · 📚 [チュートリアルセンター](https://wiki.seeedstudio.com/robotics_page/) · ▶ [オンラインデモ](https://seeed-projects.github.io/reBot_RS_Sim) · 🤖 [新登場：双腕 reBot Arm T701](https://github.com/Seeed-Projects/reBot-Arm-T701)
 
 [![Discord](https://img.shields.io/discord/1409155673572249672?color=7289DA&label=Discord&logo=discord&logoColor=white)](https://discord.gg/AbGuqJhDpQ)
 [![ドキュメント](https://img.shields.io/badge/Documentation-%F0%9F%93%95-blue)](https://wiki.seeedstudio.com/robotics_page/)
@@ -30,17 +30,18 @@
 
 ## 📑 目次
 
-- [📖 はじめに](#はじめに)
-- [🛒 入手方法](#入手方法)
-- [🚀 オンライン体験](#オンライン体験)
-- [🗺️ ロードマップ](#ロードマップ)
-- [⚙️ ハードウェア仕様](#ハードウェア仕様)
-- [🌟 コミュニティ作品](#コミュニティ作品)
-- [🧹 オプションパーツ](#オプションパーツ)
-- [🎓 フルスタックエコシステム](#フルスタックエコシステム)
-- [🙌 謝辞と貢献者](#謝辞と貢献者)
-- [📄 ライセンス](#ライセンス)
-- [☎ お問い合わせ](#お問い合わせ)
+- [📖 はじめに](#-はじめに)
+- [🤖 双腕の新メンバー reBot Arm T701](#-双腕の新メンバー-rebot-arm-t701)
+- [🛒 入手方法](#-入手方法)
+- [🚀 オンライン体験](#-オンライン体験)
+- [🗺️ ロードマップ](#%EF%B8%8F-ロードマップ)
+- [⚙️ ハードウェア仕様](#%EF%B8%8F-ハードウェア仕様)
+- [🌟 コミュニティ作品](#-コミュニティ作品)
+- [🧹 オプションパーツ](#-オプションパーツ)
+- [🎓 フルスタックエコシステム](#-フルスタックエコシステム)
+- [🙌 謝辞と貢献者](#-謝辞と貢献者)
+- [📄 ライセンス](#-ライセンス)
+- [☎ お問い合わせ](#-お問い合わせ)
 
 ---
 
@@ -52,6 +53,20 @@
 - 🛠️ **ハードウェア設計図** —— 板金部品および 3D プリント部品のソースファイル
 - 🔩 **BOM リスト** —— すべてのネジの仕様や購入リンクに至るまで詳細に記載
 - 💻 **ソフトウェア & アルゴリズム** —— Python SDK、ROS1/2、Isaac Sim、LeRobot など
+
+## 🤖 双腕の新メンバー reBot Arm T701
+
+<p align="center">
+  <a href="https://github.com/Seeed-Projects/reBot-Arm-T701"><img src="https://raw.githubusercontent.com/Seeed-Projects/reBot-Arm-T701/main/media/T701_banner_beta.png" alt="reBot Arm T701 —— オープンソース双腕ロボットプラットフォーム" width="640"></a>
+</p>
+
+B601 の公開後、コミュニティから最も多く寄せられた質問は「腕を2本にできますか？」でした。**[reBot Arm T701](https://github.com/Seeed-Projects/reBot-Arm-T701)** がその答えです —— Physical AI、ロボット学習、実世界データ収集のためのオープンソース双腕プラットフォームで、B601 の「真のオープンソース」の理念を受け継いでいます。
+
+- 🦾 **1つの胴体に 7 自由度アーム 2 本 + グリッパー** —— 片手で支え、もう片方の手で操作
+- 📷 **ビジョン & コンピューティング対応** —— RealSense D405 手首カメラ、D435 ヘッドカメラ、Jetson Orin 用のマウントを用意
+- 🔓 **変わらないオープンソースの約束** —— CAD、BOM、SDK、チュートリアルを順次公開
+
+> 🧪 T701 は現在 **ベータプレビュー** 段階で、順次オープンソース化を進めています。⭐ **[T701 リポジトリを Star & Watch](https://github.com/Seeed-Projects/reBot-Arm-T701)** して、最新リリースをお見逃しなく。
 
 ## 🛒 入手方法
 
@@ -137,6 +152,8 @@
 
 ### reBot Arm B601-RS
 
+現行の RS URDF は実測した質量と重心を使用しています。モデル全体の質量は 6.5503 kg で、グリッパーの各指は 55.9 g、ストロークはそれぞれ 0～50 mm です。 [URDF ファイル](Rebot_Arm_description/RS/urdf/ReBot_Arm_RS.urdf)
+
 | 対応エコシステム | 状態 | 説明 | 関連ドキュメント |
 | :--- | :---: | :--- | :--- |
 | モーター基本使用 | ✅ 完了 | 基本的なモーション制御と API ラッパー化 | [Robstride](https://wiki.seeedstudio.com/cn/robstride_control/) |
@@ -148,7 +165,7 @@
 | Pinocchio 統合 | ✅ 完了 | 順運動学/逆運動学と重力補償を実現 | [Pinocchio ガイド](https://wiki.seeedstudio.com/rebot_arm_b601_rs_pinocchio_meshcat/) · [リポジトリ](https://github.com/Seeed-Projects/reBotArm_control_py) |
 | 深度カメラ統合 | ✅ 完了 | YOLO と深度カメラによるビジュアル把持デモ | [把持デモ](https://wiki.seeedstudio.com/rebot_arm_b601_rs_grasping_demo/) |
 | エンボディド・エージェント・アーキテクチャ | ✅ 完了 | 自然言語コマンド（例：「pick up the red block」）を受信し、把持計画を自動生成・実行 | [設計](https://wiki.seeedstudio.com/ja/wrc_demo_tutorial/) · [ソースコード](https://github.com/TheMoonAstronaut/wrc.git) |
-| Isaac Sim シミュレーション | ✅ 完了 | USD モデルのインポートとシミュレーション遠隔操作 | [Github リポジトリ](https://github.com/Seeed-Projects/reBot-Isaacsim) |
+| Isaac Sim シミュレーション | ✅ 完了 | USD モデルのインポートとシミュレーション遠隔操作 | [DLI コース](https://www.seeedstudio.com/sim-to-real-with-seeed-rebot-and-nvidia-isaac) · [リポジトリ](https://github.com/Seeed-Projects/reBot-Isaacsim) |
 | 最新アルゴリズムの段階的更新 | ⏳ 計画中 | 主流アルゴリズムを段階的に更新予定 | 継続中 |
 | 完全無料コースシリーズの提供 | ⏳ 計画中 | 完全無料のコースシリーズを順次提供予定 | 継続中 |
 
@@ -157,6 +174,8 @@
 | 対応エコシステム | 作者 | 説明 | リポジトリ |
 | :--- | :---: | :--- | :--- |
 | iPhone、HEBI Mobile I/O、Meta Quest によるテレオペレーション | [@ammarjmahmood](https://github.com/ammarjmahmood) | スマートフォンや Quest コントローラーを動かすとグリッパーが追従します。TidyBot++（CoRL 2024）の相対姿勢マッピングを採用：ネイティブ SwiftUI と ARKit の iPhone アプリ、HEBI Mobile I/O、Quest の WebXR パススルー、200 Hz MIT ドライバー、重力フィードフォワード、公式 RS URDF による逆運動学と安全インターロック。B601-RS と iPhone 16 Pro Max で検証済み。 | [rebot-phone-teleop](https://github.com/ammarjmahmood/rebot-phone-teleop) |
+| ハンドヘルド HMI、Zephyr RTOS / CAN / ROS 2 | [@xiayip](https://github.com/xiayip) | reBot Arm RS 向けのハンドヘルド端末。関節のリアルタイムテレメトリ、エンコーダによる位置制御、ダンピング／インピーダンスモード、手導きによる軌道記録・再生、Flash 永続保存、ROS 2 コントローラ切替要求に対応。 | [reBot_Arm_HMI](https://github.com/xiayip/reBot_Arm_HMI) · [動画デモ](https://www.bilibili.com/video/BV1MNnw6gEEe/) |
+| Windows での LeRobot v3 データ収集 | [@ken-ab](https://github.com/ken-ab) | PCAN-USB で接続した B601-RS で、ダイレクトティーチングやリーダー・フォロワー方式の遠隔操作による実演を記録。ローカルのブラウザで俯瞰映像と手首カメラの映像を関節角度とともにフレーム単位で確認できます。 | [Abai All In Lab](https://github.com/ken-ab/abai-all-in-embodied/tree/main/skills/abai-allin-lab/b601) |
 
 ## ⚙️ ハードウェア仕様
 
@@ -175,6 +194,8 @@
 
 ## 🌟 コミュニティ作品
 
+**コミュニティ作品は 61 件、今後も追加予定** —— 作品を共有してくださったすべてのビルダーに感謝します！🙌
+
 |  |  |  |  |  |
 | :---: | :---: | :---: | :---: | :---: |
 | <a href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1778618527713"><img src="/community/GEM-4.png" height="80" alt="GEM-4"></a><br><sub>[GEM-4 より](https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1778618527713)</sub> | <a href="https://x.com/Linyan_Fu/status/2056383947341525180"><img src="/community/from_Linyan.png" height="80" alt="Linyan Fu"></a><br><sub>[Linyan Fu より](https://x.com/Linyan_Fu/status/2056383947341525180) · [Apheth D Almeida](https://x.com/Apheth_DAlmeida/status/2053503164507476096)</sub> | <a href="https://x.com/DhruvDiddi/status/2046605015008383284"><img src="/community/from_Diddi.png" height="80" alt="Dhruv Diddi"></a><br><sub>[Dhruv Diddi より](https://x.com/DhruvDiddi/status/2046605015008383284)</sub> | <a href="https://x.com/ed0henderson/status/2055076839002095743"><img src="/community/from_Henderson.jpg" height="80" alt="Ed Henderson"></a><br><sub>[Ed Henderson より](https://x.com/ed0henderson/status/2055076839002095743)</sub> | <img src="/community/from_Sameer.png" height="80" alt="Sameer"><br><sub>Sameer</sub> |
@@ -185,6 +206,11 @@
 | <a href="https://www.youtube.com/watch?v=hZRDGHnXDnk"><img src="/community/Kamil_Buczynski_2.png" height="80" alt="Kamil Buczynski"></a><br><sub>[Kamil Buczynski より](https://www.youtube.com/watch?v=hZRDGHnXDnk)</sub> | <a href="https://gxchris95.github.io/BetaGo/"><img src="/community/BetaGo.jpg" height="80" alt="BetaGo"></a><br><sub>[BetaGo より](https://gxchris95.github.io/BetaGo/)</sub> | <a href="https://x.com/dimentary/status/2104094838035820607"><img src="/community/Dmytro_Hrybov.png" height="80" alt="Dmytro Hrybov"></a><br><sub>[Dmytro Hrybov より](https://x.com/dimentary/status/2104094838035820607)</sub> | <a href="https://x.com/aamarsbarr/status/2106242900426449204"><img src="/community/Ammar.png" height="80" alt="Ammar"></a><br><sub>[Ammar より](https://x.com/aamarsbarr/status/2106242900426449204)</sub> | <a href="https://x.com/KlausPetersen_X/status/2110514809318023386"><img src="/community/Klaus_Petersen.png" height="80" alt="Klaus Petersen"></a><br><sub>[Klaus Petersen より](https://x.com/KlausPetersen_X/status/2110514809318023386)</sub> |
 | <a href="https://dreamlabs.ai/playground/#sim"><img src="/community/dreamlabs.png" height="80" alt="dreamlabs"></a><br><sub>[dreamlabs より](https://dreamlabs.ai/playground/#sim)</sub> | <a href="https://www.bilibili.com/video/BV1MNnw6gEEe/"><img src="/community/追风少年Patrick.png" height="80" alt="追风少年Patrick"></a><br><sub>[追风少年Patrick より](https://www.bilibili.com/video/BV1MNnw6gEEe/)</sub> | <a href="https://www.bilibili.com/video/BV1zPnq6oEhm/"><img src="/community/虾烤实验室.png" height="80" alt="虾烤实验室"></a><br><sub>[虾烤实验室 より](https://www.bilibili.com/video/BV1zPnq6oEhm/)</sub> | <a href="https://www.bilibili.com/video/BV1YRnH6qE8B/"><img src="/community/Goat_wzz.png" height="80" alt="Goat_wzz"></a><br><sub>[Goat_wzz より](https://www.bilibili.com/video/BV1YRnH6qE8B/)</sub> | <a href="https://www.bilibili.com/video/BV1Tipb6DEn5/"><img src="/community/W_Love_D.png" height="80" alt="W_Love_D"></a><br><sub>[W_Love_D より](https://www.bilibili.com/video/BV1Tipb6DEn5/)</sub> |
 | <a href="https://www.bilibili.com/video/BV1EvJR6iEuZ/"><img src="/community/W_Love_D_1.png" height="80" alt="W_Love_D"></a><br><sub>[W_Love_D より](https://www.bilibili.com/video/BV1EvJR6iEuZ/)</sub> | <a href="https://x.com/yoshikai_man/status/2112946345548111958"><img src="/community/Yoshikai.png" height="80" alt="yoshikai_man"></a><br><sub>[yoshikai_man より](https://x.com/yoshikai_man/status/2112946345548111958)</sub> | <a href="https://x.com/Mikeintech/status/2112604823170281688"><img src="/community/Mike_In_Tech.png" height="80" alt="Mike In Tech"></a><br><sub>[Mike In Tech より](https://x.com/Mikeintech/status/2112604823170281688)</sub> | <a href="https://x.com/stisov16/status/2114267861518868538"><img src="/community/Amogh_Shrivastava.png" height="80" alt="Amogh Shrivastava"></a><br><sub>[Amogh Shrivastava より](https://x.com/stisov16/status/2114267861518868538)</sub> | <a href="https://x.com/akanekikuchi4/status/2078486766944928011"><img src="/community/菊地あかね.jpg" height="80" alt="菊地あかね"></a><br><sub>[菊地あかね より](https://x.com/akanekikuchi4/status/2078486766944928011)</sub> |
+| <a href="https://x.com/natsuku_lab/status/2130840667966283959"><img src="/community/natsuku_batchplan_weld.png" height="80" alt="Five reBot B601 arms tack-welding a bicycle frame, planned with batchplan"></a><br><sub>[natsuku](https://x.com/natsuku_lab/status/2130840667966283959)</sub> | <a href="https://www.youtube.com/watch?v=AGNG7WiC6ds"><img src="/community/Zimeng_Xiong.png" height="80" alt="Zimeng Xiong"></a><br><sub>[Zimeng Xiong より](https://www.youtube.com/watch?v=AGNG7WiC6ds)</sub> | <a href="https://www.douyin.com/video/7717295247450067689"><img src="/community/冬初.png" height="80" alt="冬初"></a><br><sub>[冬初 より](https://www.douyin.com/video/7717295247450067689)</sub> | <a href="https://www.youtube.com/watch?v=274x-BDJF5o"><img src="/community/WePlayRobot.jpg" height="80" alt="WePlayRobot"></a><br><sub>[WePlayRobot より](https://www.youtube.com/watch?v=274x-BDJF5o)</sub> | <a href="https://www.bilibili.com/video/BV1fwCVzhEfw/"><img src="/community/一气冲天的单调色.png" height="80" alt="一气冲天的单调色"></a><br><sub>[一气冲天的单调色 より](https://www.bilibili.com/video/BV1fwCVzhEfw/)</sub> |
+| <a href="https://x.com/HaashimRehan/status/2122011746949009811"><img src="/community/Haashim_Rehan.png" height="80" alt="Haashim Rehan"></a><br><sub>[Haashim Rehan より](https://x.com/HaashimRehan/status/2122011746949009811)</sub> | <a href="https://x.com/sumukhbett/status/2127431245365907894"><img src="/community/sumukh.png" height="80" alt="sumukh"></a><br><sub>[sumukh より](https://x.com/sumukhbett/status/2127431245365907894)</sub> | <a href="https://x.com/NVIDIARobotics/status/2122404831226687949"><img src="/community/Nvidia_Robotics.png" height="80" alt="Nvidia Robotics"></a><br><sub>[Nvidia Robotics より](https://x.com/NVIDIARobotics/status/2122404831226687949)</sub> | <a href="https://www.linkedin.com/posts/william-notaro_alienbazaar-robotics-ar-ugcPost-7512986390771712000-7ems/"><img src="/community/William_Notaro.png" height="80" alt="William Notaro"></a><br><sub>[William Notaro より](https://www.linkedin.com/posts/william-notaro_alienbazaar-robotics-ar-ugcPost-7512986390771712000-7ems/)</sub> | <a href="https://x.com/seeedstudio/status/2120797747779658188"><img src="/community/Seeedstudio.png" height="80" alt="Seeed Studio"></a><br><sub>[Seeed Studio より](https://x.com/seeedstudio/status/2120797747779658188)</sub> |
+| <a href="https://www.youtube.com/shorts/ChR43Hnf-O0"><img src="/community/KuphDev.png" height="80" alt="KuphDev"></a><br><sub>[KuphDev より](https://www.youtube.com/shorts/ChR43Hnf-O0)</sub> | <a href="https://x.com/KlausPetersen_X/status/2118470964187132163"><img src="/community/Klaus_Petersen_2.png" height="80" alt="Klaus Petersen"></a><br><sub>[Klaus Petersen より](https://x.com/KlausPetersen_X/status/2118470964187132163)</sub> | <a href="https://www.douyin.com/note/7696831750571605881"><img src="/community/LoBO.png" height="80" alt="LoBO"></a><br><sub>[LoBO より](https://www.douyin.com/note/7696831750571605881)</sub> | <a href="https://x.com/riensoup/status/2112082878591103390"><img src="/community/Ryan_Campbell.png" height="80" alt="Ryan Campbell"></a><br><sub>[Ryan Campbell より](https://x.com/riensoup/status/2112082878591103390)</sub> | <a href="https://www.youtube.com/watch?v=AedP_7rSauo"><img src="/community/Stefan.png" height="80" alt="Stefan"></a><br><sub>[Stefan より](https://www.youtube.com/watch?v=AedP_7rSauo)</sub> |
+| <a href="https://x.com/yoshikai_man/status/2112946345548111958"><img src="/community/Yoshikai_2.png" height="80" alt="yoshikai_man"></a><br><sub>[yoshikai_man より](https://x.com/yoshikai_man/status/2112946345548111958)</sub> | <a href="https://x.com/binghao_huang/status/2114805833796124870"><img src="/community/Binghao_Huang.png" height="80" alt="Binghao Huang"></a><br><sub>[Binghao Huang より](https://x.com/binghao_huang/status/2114805833796124870)</sub> | <a href="https://x.com/praneethsamine/status/2117447732176830940"><img src="/community/Praneeth_Samineni.png" height="80" alt="Praneeth Samineni"></a><br><sub>[Praneeth Samineni より](https://x.com/praneethsamine/status/2117447732176830940)</sub> | <a href="https://www.douyin.com/video/7716542852214455144"><img src="/community/小小应用工程师.png" height="80" alt="小小应用工程师"></a><br><sub>[小小应用工程师 より](https://www.douyin.com/video/7716542852214455144)</sub> | <a href="https://www.douyin.com/video/7712156932484009871"><img src="/community/小小应用工程师_2.png" height="80" alt="小小应用工程师"></a><br><sub>[小小应用工程师 より](https://www.douyin.com/video/7712156932484009871)</sub> |
+| <a href="https://github.com/ken-ab/b601-insertion-eval"><img src="https://raw.githubusercontent.com/ken-ab/b601-insertion-eval/a1ee5d7bdf52d2d22fa5cd0be9c90ff9a5b51165/media/wrist.jpg" height="80" alt="B601-RS による片側すきま 0.5 mm のボルト挿入、手首カメラ映像の比較"></a><br><sub>[ken-ab](https://github.com/ken-ab/b601-insertion-eval)</sub> |  |  |  |  |
 
 <p align="center">
   <a href="https://www.seeedstudio.com/sim-to-real-with-seeed-rebot-and-nvidia-isaac"><img src="/community/sim-to-real-vla.gif" height="90" alt="Sim-to-Real VLA コース"></a><br>
@@ -216,6 +242,8 @@
 | :--- | :--- |
 | <img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/Soft_Finger.png" height="100"> | 近日公開 |
 | [フィンガー取付台（ABS/PLA）](hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper/Soft_Gripper_Mount.step) · [フィンガー本体（TPU 95+）](hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper/Soft_Gripper_Finger.step) | 近日公開 |
+| <img src="https://raw.githubusercontent.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper/main/bilder/spot.gif" height="100" alt="Touch-Sensing Fin-Ray Gripper"> | **[Touch-Sensing Fin-Ray Gripper](https://github.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper)** · [GitHub リポジトリ](https://github.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper) |
+| [<img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/gripper-wbot-studio.jpg" height="100" alt="組み立てた gripper-wbot の全体像">](https://github.com/wangzhangup/gripper-wbot/blob/e2538949522f795327ef74a9bccb6d4a668a2059/render/gripper-studio.png) [<img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/gripper-wbot.jpg" height="100" alt="gripper-wbot のフィンガーとオレンジ色の摩擦パッド">](https://github.com/wangzhangup/gripper-wbot/blob/e2538949522f795327ef74a9bccb6d4a668a2059/render/gripper-detail.png) | **[gripper-wbot](https://github.com/wangzhangup/gripper-wbot)** · 作者：[@wangzhangup](https://github.com/wangzhangup) |
 
 ### おすすめオプションパーツ
 

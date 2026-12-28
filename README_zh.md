@@ -10,14 +10,14 @@
 
 [![硬件许可：CERN-OHL-W-2.0](https://img.shields.io/badge/License-CERN--OHL--W--2.0--Hardware-green.svg)](./LICENSE)
 [![软件许可：Apache-2.0](https://img.shields.io/badge/License-Apache--2.0--Software-pink.svg)](./LICENSE)
-[![ROS](https://img.shields.io/badge/ROS-Noetic%20%7C%20Humble-orange.svg)](#开源路线图)
-[![LeRobot](https://img.shields.io/badge/Framework-LeRobot-yellow.svg)](#开源路线图)
-[![Isaac Sim](https://img.shields.io/badge/Framework-Isaac%20Sim-yellow.svg)](#开源路线图)
+[![ROS](https://img.shields.io/badge/ROS-Noetic%20%7C%20Humble-orange.svg)](#%EF%B8%8F-开源路线图)
+[![LeRobot](https://img.shields.io/badge/Framework-LeRobot-yellow.svg)](#%EF%B8%8F-开源路线图)
+[![Isaac Sim](https://img.shields.io/badge/Framework-Isaac%20Sim-yellow.svg)](#%EF%B8%8F-开源路线图)
 [![商用合作](https://img.shields.io/badge/Commercial-Contact%20Us-red.svg)](mailto:yaohui.zhu@seeed.cc)
 
 **100% 全开源 · 具身智能 · 软硬一体 · [商用宽松条件请看这里](#权利与限制说明)**
 
-🌐 [落地页](https://279070161-sketch.github.io/reBot/) · 📚 [教程中心](https://wiki.seeedstudio.com/robotics_page/) · ▶ [在线体验](https://seeed-projects.github.io/reBot_RS_Sim)
+🌐 [落地页](https://279070161-sketch.github.io/reBot/) · 📚 [教程中心](https://wiki.seeedstudio.com/robotics_page/) · ▶ [在线体验](https://seeed-projects.github.io/reBot_RS_Sim) · 🤖 [新品：双臂 reBot Arm T701](https://github.com/Seeed-Projects/reBot-Arm-T701)
 
 [![Discord](https://img.shields.io/discord/1409155673572249672?color=7289DA&label=Discord&logo=discord&logoColor=white)](https://discord.gg/AbGuqJhDpQ)
 [![文档](https://img.shields.io/badge/Documentation-%F0%9F%93%95-blue)](https://wiki.seeedstudio.com/robotics_page/)
@@ -30,17 +30,18 @@
 
 ## 📑 目录
 
-- [📖 项目简介](#项目简介)
-- [🛒 获取方式](#获取方式)
-- [🚀 在线体验](#在线体验)
-- [🗺️ 开源路线图](#开源路线图)
-- [⚙️ 硬件参数](#硬件参数)
-- [🌟 社区项目](#社区项目)
-- [🧹 可选硬件](#可选硬件)
-- [🎓 全栈机器人生态](#全栈机器人生态)
-- [🙌 致谢与贡献者](#致谢与贡献者)
-- [📄 许可证](#许可证)
-- [☎ 联系我们](#联系我们)
+- [📖 项目简介](#-项目简介)
+- [🤖 双臂新成员 reBot Arm T701](#-双臂新成员-rebot-arm-t701)
+- [🛒 获取方式](#-获取方式)
+- [🚀 在线体验](#-在线体验)
+- [🗺️ 开源路线图](#%EF%B8%8F-开源路线图)
+- [⚙️ 硬件参数](#%EF%B8%8F-硬件参数)
+- [🌟 社区项目](#-社区项目)
+- [🧹 可选硬件](#-可选硬件)
+- [🎓 全栈机器人生态](#-全栈机器人生态)
+- [🙌 致谢与贡献者](#-致谢与贡献者)
+- [📄 许可证](#-许可证)
+- [☎ 联系我们](#-联系我们)
 
 ---
 
@@ -52,6 +53,20 @@
 - 🛠️ **硬件图纸** —— 钣金件、3D 打印件源文件
 - 🔩 **BOM 清单** —— 详细到每一颗螺丝的规格与购买链接
 - 💻 **软件与算法** —— Python SDK、ROS1/2、Isaac Sim、LeRobot 等
+
+## 🤖 双臂新成员 reBot Arm T701
+
+<p align="center">
+  <a href="https://github.com/Seeed-Projects/reBot-Arm-T701"><img src="https://raw.githubusercontent.com/Seeed-Projects/reBot-Arm-T701/main/media/T701_banner_beta.png" alt="reBot Arm T701 —— 开源双臂机器人平台" width="640"></a>
+</p>
+
+B601 发布之后，社区问得最多的一个问题是：「能不能有两只手？」**[reBot Arm T701](https://github.com/Seeed-Projects/reBot-Arm-T701)** 就是我们的回答 —— 一个面向 Physical AI、机器人学习与真实世界数据采集的开源双臂平台，延续 B601「真·开源」的路线。
+
+- 🦾 **一个躯干，两条 7 自由度机械臂 + 夹爪** —— 一只手固定，一只手操作
+- 📷 **视觉与算力就绪** —— 预留 RealSense D405 腕部相机、D435 头部相机与 Jetson Orin 的安装位
+- 🔓 **同样的开源承诺** —— CAD、BOM、SDK 与教程将逐步全部开放
+
+> 🧪 T701 目前处于 **Beta 预览**阶段，正在逐步开源。欢迎 ⭐ **[Star 并 Watch T701 仓库](https://github.com/Seeed-Projects/reBot-Arm-T701)**，第一时间获取每一次更新。
 
 ## 🛒 获取方式
 
@@ -129,7 +144,15 @@ RS 版本提供五种套件方案：
 | 逐步更新最新算法 | ⏳ 计划中 | 逐步更新主流算法 | 持续进行 |
 | 推出系列免费课程 | ⏳ 计划中 | 逐步上线完全免费的系列课程 | 持续进行 |
 
+#### 社区贡献
+
+| 对应生态 | 作者 | 说明 | 仓库 |
+| :--- | :---: | :--- | :--- |
+| ROS2 (Humble)、第三方集成、URDF / rebotarm_bringup | [@danieldoradotalaveron-rb](https://github.com/danieldoradotalaveron-rb) | 1. **被动诊断监控器**（`rebotarm_monitor_ros2`）—— 面向 `rqt_robot_monitor` 的 `/diagnostics` 叠加层，支持串口/CAN 聚合；<br>2. **安全停靠与关机** —— 连接时记录休眠姿态，关机或调用 `/rebotarm/park` 时缓慢回位；<br>3. **重力补偿（平滑停止）** —— 通过 MIT 渐出消除位置/速度切换时的异响与抖动；<br>4. **带 IK/FK 与安全机制的手柄遥操作** —— 基于 IK 的末端控制与 RViz 实时可视化（仅仿真测试）；<br>5. **D405 眼在手上 TF** —— `end_link` 下的 Xacro，仅用于 RViz 可视化与 TF。 | [rebotarm_monitor_ros2](https://github.com/danieldoradotalaveron-rb/rebotarm_monitor_ros2) · [reBotArmController_ROS2](https://github.com/danieldoradotalaveron-rb/reBotArmController_ROS2) |
+
 ### reBot Arm B601-RS
+
+当前 RS URDF 使用实测质量和质心。模型总质量为 6.5503 kg，每侧夹爪手指为 55.9 g，滑动行程各为 0–50 mm。 [URDF 源文件](Rebot_Arm_description/RS/urdf/ReBot_Arm_RS.urdf)
 
 | 适配生态 | 状态 | 说明 | 相关文档 |
 | :--- | :---: | :--- | :--- |
@@ -152,6 +175,7 @@ RS 版本提供五种套件方案：
 | :--- | :---: | :--- | :--- |
 | iPhone、HEBI Mobile I/O 与 Meta Quest 遥操作 | [@ammarjmahmood](https://github.com/ammarjmahmood) | 移动手机或 Quest 手柄，夹爪随之运动，采用 TidyBot++（CoRL 2024）的相对位姿映射：原生 SwiftUI 与 ARKit iPhone 应用、HEBI Mobile I/O、Quest WebXR 透视模式，200 Hz MIT 驱动、重力前馈、基于官方 RS URDF 的逆运动学与安全联锁。已在 B601-RS 与 iPhone 16 Pro Max 上测试。 | [rebot-phone-teleop](https://github.com/ammarjmahmood/rebot-phone-teleop) |
 | 掌上交互终端，Zephyr RTOS / CAN / ROS 2 | [@xiayip](https://github.com/xiayip) | 面向 reBot Arm RS 的掌上交互终端，支持关节实时监测、编码器位置控制、阻尼/阻抗模式、拖动示教与轨迹回放、Flash 持久化保存，以及 ROS 2 控制器切换请求。 | [reBot_Arm_HMI](https://github.com/xiayip/reBot_Arm_HMI) · [实机演示](https://www.bilibili.com/video/BV1MNnw6gEEe/) |
+| Windows 上的 LeRobot v3 数据采集 | [@ken-ab](https://github.com/ken-ab) | 通过 PCAN-USB 连接 B601-RS，支持拖动示教和主从遥操作。在本地网页中逐帧对照俯视画面、腕部画面和关节角度。 | [Abai All In Lab](https://github.com/ken-ab/abai-all-in-embodied/tree/main/skills/abai-allin-lab/b601) |
 
 ## ⚙️ 硬件参数
 
@@ -170,6 +194,8 @@ reBot-DevArm 专为桌面级具身智能应用设计，兼顾负载能力与灵�
 
 ## 🌟 社区项目
 
+**已有 61 个社区项目，持续更新中** —— 感谢每一位分享作品的开发者！🙌
+
 |  |  |  |  |  |
 | :---: | :---: | :---: | :---: | :---: |
 | <a href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1778618527713"><img src="/community/GEM-4.png" height="80" alt="GEM-4"></a><br><sub>[来自 GEM-4](https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1778618527713)</sub> | <a href="https://x.com/Linyan_Fu/status/2056383947341525180"><img src="/community/from_Linyan.png" height="80" alt="Linyan Fu"></a><br><sub>[来自 Linyan Fu](https://x.com/Linyan_Fu/status/2056383947341525180) · [Apheth D Almeida](https://x.com/Apheth_DAlmeida/status/2053503164507476096)</sub> | <a href="https://x.com/DhruvDiddi/status/2046605015008383284"><img src="/community/from_Diddi.png" height="80" alt="Dhruv Diddi"></a><br><sub>[来自 Dhruv Diddi](https://x.com/DhruvDiddi/status/2046605015008383284)</sub> | <a href="https://x.com/ed0henderson/status/2055076839002095743"><img src="/community/from_Henderson.jpg" height="80" alt="Ed Henderson"></a><br><sub>[来自 Ed Henderson](https://x.com/ed0henderson/status/2055076839002095743)</sub> | <img src="/community/from_Sameer.png" height="80" alt="Sameer"><br><sub>Sameer</sub> |
@@ -180,6 +206,11 @@ reBot-DevArm 专为桌面级具身智能应用设计，兼顾负载能力与灵�
 | <a href="https://www.youtube.com/watch?v=hZRDGHnXDnk"><img src="/community/Kamil_Buczynski_2.png" height="80" alt="Kamil Buczynski"></a><br><sub>[来自 Kamil Buczynski](https://www.youtube.com/watch?v=hZRDGHnXDnk)</sub> | <a href="https://gxchris95.github.io/BetaGo/"><img src="/community/BetaGo.jpg" height="80" alt="BetaGo"></a><br><sub>[来自 BetaGo](https://gxchris95.github.io/BetaGo/)</sub> | <a href="https://x.com/dimentary/status/2104094838035820607"><img src="/community/Dmytro_Hrybov.png" height="80" alt="Dmytro Hrybov"></a><br><sub>[来自 Dmytro Hrybov](https://x.com/dimentary/status/2104094838035820607)</sub> | <a href="https://x.com/aamarsbarr/status/2106242900426449204"><img src="/community/Ammar.png" height="80" alt="Ammar"></a><br><sub>[来自 Ammar](https://x.com/aamarsbarr/status/2106242900426449204)</sub> | <a href="https://x.com/KlausPetersen_X/status/2110514809318023386"><img src="/community/Klaus_Petersen.png" height="80" alt="Klaus Petersen"></a><br><sub>[来自 Klaus Petersen](https://x.com/KlausPetersen_X/status/2110514809318023386)</sub> |
 | <a href="https://dreamlabs.ai/playground/#sim"><img src="/community/dreamlabs.png" height="80" alt="dreamlabs"></a><br><sub>[来自 dreamlabs](https://dreamlabs.ai/playground/#sim)</sub> | <a href="https://www.bilibili.com/video/BV1MNnw6gEEe/"><img src="/community/追风少年Patrick.png" height="80" alt="追风少年Patrick"></a><br><sub>[来自 追风少年Patrick](https://www.bilibili.com/video/BV1MNnw6gEEe/)</sub> | <a href="https://www.bilibili.com/video/BV1zPnq6oEhm/"><img src="/community/虾烤实验室.png" height="80" alt="虾烤实验室"></a><br><sub>[来自 虾烤实验室](https://www.bilibili.com/video/BV1zPnq6oEhm/)</sub> | <a href="https://www.bilibili.com/video/BV1YRnH6qE8B/"><img src="/community/Goat_wzz.png" height="80" alt="Goat_wzz"></a><br><sub>[来自 Goat_wzz](https://www.bilibili.com/video/BV1YRnH6qE8B/)</sub> | <a href="https://www.bilibili.com/video/BV1Tipb6DEn5/"><img src="/community/W_Love_D.png" height="80" alt="W_Love_D"></a><br><sub>[来自 W_Love_D](https://www.bilibili.com/video/BV1Tipb6DEn5/)</sub> |
 | <a href="https://www.bilibili.com/video/BV1EvJR6iEuZ/"><img src="/community/W_Love_D_1.png" height="80" alt="W_Love_D"></a><br><sub>[来自 W_Love_D](https://www.bilibili.com/video/BV1EvJR6iEuZ/)</sub> | <a href="https://x.com/yoshikai_man/status/2112946345548111958"><img src="/community/Yoshikai.png" height="80" alt="yoshikai_man"></a><br><sub>[来自 yoshikai_man](https://x.com/yoshikai_man/status/2112946345548111958)</sub> | <a href="https://x.com/Mikeintech/status/2112604823170281688"><img src="/community/Mike_In_Tech.png" height="80" alt="Mike In Tech"></a><br><sub>[来自 Mike In Tech](https://x.com/Mikeintech/status/2112604823170281688)</sub> | <a href="https://x.com/stisov16/status/2114267861518868538"><img src="/community/Amogh_Shrivastava.png" height="80" alt="Amogh Shrivastava"></a><br><sub>[来自 Amogh Shrivastava](https://x.com/stisov16/status/2114267861518868538)</sub> | <a href="https://x.com/akanekikuchi4/status/2078486766944928011"><img src="/community/菊地あかね.jpg" height="80" alt="菊地あかね"></a><br><sub>[来自 菊地あかね](https://x.com/akanekikuchi4/status/2078486766944928011)</sub> |
+| <a href="https://x.com/natsuku_lab/status/2130840667966283959"><img src="/community/natsuku_batchplan_weld.png" height="80" alt="Five reBot B601 arms tack-welding a bicycle frame, planned with batchplan"></a><br><sub>[natsuku](https://x.com/natsuku_lab/status/2130840667966283959)</sub> | <a href="https://www.youtube.com/watch?v=AGNG7WiC6ds"><img src="/community/Zimeng_Xiong.png" height="80" alt="Zimeng Xiong"></a><br><sub>[来自 Zimeng Xiong](https://www.youtube.com/watch?v=AGNG7WiC6ds)</sub> | <a href="https://www.douyin.com/video/7717295247450067689"><img src="/community/冬初.png" height="80" alt="冬初"></a><br><sub>[来自 冬初](https://www.douyin.com/video/7717295247450067689)</sub> | <a href="https://www.youtube.com/watch?v=274x-BDJF5o"><img src="/community/WePlayRobot.jpg" height="80" alt="WePlayRobot"></a><br><sub>[来自 WePlayRobot](https://www.youtube.com/watch?v=274x-BDJF5o)</sub> | <a href="https://www.bilibili.com/video/BV1fwCVzhEfw/"><img src="/community/一气冲天的单调色.png" height="80" alt="一气冲天的单调色"></a><br><sub>[来自 一气冲天的单调色](https://www.bilibili.com/video/BV1fwCVzhEfw/)</sub> |
+| <a href="https://x.com/HaashimRehan/status/2122011746949009811"><img src="/community/Haashim_Rehan.png" height="80" alt="Haashim Rehan"></a><br><sub>[来自 Haashim Rehan](https://x.com/HaashimRehan/status/2122011746949009811)</sub> | <a href="https://x.com/sumukhbett/status/2127431245365907894"><img src="/community/sumukh.png" height="80" alt="sumukh"></a><br><sub>[来自 sumukh](https://x.com/sumukhbett/status/2127431245365907894)</sub> | <a href="https://x.com/NVIDIARobotics/status/2122404831226687949"><img src="/community/Nvidia_Robotics.png" height="80" alt="Nvidia Robotics"></a><br><sub>[来自 Nvidia Robotics](https://x.com/NVIDIARobotics/status/2122404831226687949)</sub> | <a href="https://www.linkedin.com/posts/william-notaro_alienbazaar-robotics-ar-ugcPost-7512986390771712000-7ems/"><img src="/community/William_Notaro.png" height="80" alt="William Notaro"></a><br><sub>[来自 William Notaro](https://www.linkedin.com/posts/william-notaro_alienbazaar-robotics-ar-ugcPost-7512986390771712000-7ems/)</sub> | <a href="https://x.com/seeedstudio/status/2120797747779658188"><img src="/community/Seeedstudio.png" height="80" alt="Seeed Studio"></a><br><sub>[来自 Seeed Studio](https://x.com/seeedstudio/status/2120797747779658188)</sub> |
+| <a href="https://www.youtube.com/shorts/ChR43Hnf-O0"><img src="/community/KuphDev.png" height="80" alt="KuphDev"></a><br><sub>[来自 KuphDev](https://www.youtube.com/shorts/ChR43Hnf-O0)</sub> | <a href="https://x.com/KlausPetersen_X/status/2118470964187132163"><img src="/community/Klaus_Petersen_2.png" height="80" alt="Klaus Petersen"></a><br><sub>[来自 Klaus Petersen](https://x.com/KlausPetersen_X/status/2118470964187132163)</sub> | <a href="https://www.douyin.com/note/7696831750571605881"><img src="/community/LoBO.png" height="80" alt="LoBO"></a><br><sub>[来自 LoBO](https://www.douyin.com/note/7696831750571605881)</sub> | <a href="https://x.com/riensoup/status/2112082878591103390"><img src="/community/Ryan_Campbell.png" height="80" alt="Ryan Campbell"></a><br><sub>[来自 Ryan Campbell](https://x.com/riensoup/status/2112082878591103390)</sub> | <a href="https://www.youtube.com/watch?v=AedP_7rSauo"><img src="/community/Stefan.png" height="80" alt="Stefan"></a><br><sub>[来自 Stefan](https://www.youtube.com/watch?v=AedP_7rSauo)</sub> |
+| <a href="https://x.com/yoshikai_man/status/2112946345548111958"><img src="/community/Yoshikai_2.png" height="80" alt="yoshikai_man"></a><br><sub>[来自 yoshikai_man](https://x.com/yoshikai_man/status/2112946345548111958)</sub> | <a href="https://x.com/binghao_huang/status/2114805833796124870"><img src="/community/Binghao_Huang.png" height="80" alt="Binghao Huang"></a><br><sub>[来自 Binghao Huang](https://x.com/binghao_huang/status/2114805833796124870)</sub> | <a href="https://x.com/praneethsamine/status/2117447732176830940"><img src="/community/Praneeth_Samineni.png" height="80" alt="Praneeth Samineni"></a><br><sub>[来自 Praneeth Samineni](https://x.com/praneethsamine/status/2117447732176830940)</sub> | <a href="https://www.douyin.com/video/7716542852214455144"><img src="/community/小小应用工程师.png" height="80" alt="小小应用工程师"></a><br><sub>[来自 小小应用工程师](https://www.douyin.com/video/7716542852214455144)</sub> | <a href="https://www.douyin.com/video/7712156932484009871"><img src="/community/小小应用工程师_2.png" height="80" alt="小小应用工程师"></a><br><sub>[来自 小小应用工程师](https://www.douyin.com/video/7712156932484009871)</sub> |
+| <a href="https://github.com/ken-ab/b601-insertion-eval"><img src="https://raw.githubusercontent.com/ken-ab/b601-insertion-eval/a1ee5d7bdf52d2d22fa5cd0be9c90ff9a5b51165/media/wrist.jpg" height="80" alt="B601-RS 螺栓插孔，单边间隙 0.5 mm，腕部相机对照"></a><br><sub>[来自 ken-ab](https://github.com/ken-ab/b601-insertion-eval)</sub> |  |  |  |  |
 
 <p align="center">
   <a href="https://www.seeedstudio.com/sim-to-real-with-seeed-rebot-and-nvidia-isaac"><img src="/community/sim-to-real-vla.gif" height="90" alt="Sim-to-Real VLA 课程"></a><br>
@@ -211,6 +242,8 @@ reBot-DevArm 专为桌面级具身智能应用设计，兼顾负载能力与灵�
 | :--- | :--- |
 | <img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/Soft_Finger.png" height="100"> | 敬请期待 |
 | [手指安装座（ABS/PLA）](hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper/Soft_Gripper_Mount.step) · [柔性手指本体（TPU 95+）](hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper/Soft_Gripper_Finger.step) | 敬请期待 |
+| <img src="https://raw.githubusercontent.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper/main/bilder/spot.gif" height="100" alt="Touch-Sensing Fin-Ray Gripper"> | **[触觉传感 Fin-Ray 夹爪（Touch-Sensing Fin-Ray Gripper）](https://github.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper)** · [GitHub 仓库](https://github.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper) |
+| [<img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/gripper-wbot-studio.jpg" height="100" alt="gripper-wbot 平行夹爪整机">](https://github.com/wangzhangup/gripper-wbot/blob/e2538949522f795327ef74a9bccb6d4a668a2059/render/gripper-studio.png) [<img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/gripper-wbot.jpg" height="100" alt="gripper-wbot 的黑色夹指和橘色摩擦垫">](https://github.com/wangzhangup/gripper-wbot/blob/e2538949522f795327ef74a9bccb6d4a668a2059/render/gripper-detail.png) | **[gripper-wbot](https://github.com/wangzhangup/gripper-wbot)** · 作者：[@wangzhangup](https://github.com/wangzhangup) |
 
 ### 推荐可选硬件
 

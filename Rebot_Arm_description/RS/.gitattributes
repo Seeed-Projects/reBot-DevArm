@@ -1,0 +1,11 @@
+*.urdf text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv -text
+licenses/*.txt -text
+meshes/visual/*.stl binary
+meshes/collision/*.xml text eol=lf -diff
+images/*.png binary
+images/*.gif binary

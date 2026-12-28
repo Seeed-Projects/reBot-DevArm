@@ -9,9 +9,9 @@
 
 `Rebot_Arm_description/` 汇总了 B601-RS 与 B601-DM 当前使用的 URDF、MJCF、STL，以及 32×32 UVC、D405、D435i、Gemini 2 腕部相机装配资源，供 Web、RViz、ROS 2、MuJoCo 或其他机器人项目复用。
 
-本目录采用相对路径，自带模型显示、URDF 碰撞和 MuJoCo 夹爪精细碰撞所需的网格。复制时建议保留整个版本目录，不要把 STL 全部摊平到同一层。
+[B601-RS 模型与示例](RS/README_zh.md) · [B601-DM 模型](DM/README_zh.md) · [独立相机装配](Camera/README.md)
 
-> 本目录是便于分发和复用的模型包，不是当前程序自动读取的唯一运行时目录。RS、DM 工程中的 ROS 2 和 MuJoCo 运行时资源位置见本文末尾“来源与同步”。
+三个目录都可单独复制。保留所选型号下的相对路径。已有程序需要显式切换到本目录的模型，参见[来源与同步](#来源与同步)。
 
 ## 目录结构
 
@@ -19,7 +19,7 @@
 Rebot_Arm_description/
 ├── README.md
 ├── README_zh.md
-├── source.json               # MJCF 来源版本与文件哈希
+├── source.json               # 来源版本与分发文件的 SHA-256 摘要
 ├── tools/
 │   ├── verify_models.py      # 引用、哈希及可选 MuJoCo 检查
 │   └── rviz_urdf_compat.py  # ROS 2 Jazzy RViz 多材质显示兼容处理
@@ -33,15 +33,19 @@ Rebot_Arm_description/
 │   ├── licenses/
 │   └── scripts/              # 离线重新生成 URDF
 ├── RS/
-│   ├── README.md
-│   ├── README_zh.md
-│   ├── mjcf/                 # 机械臂、场景 XML 与来源说明
-│   ├── urdf/
-│   │   └── ReBot_Arm_RS.urdf
-│   └── meshes/
-│       ├── visual/             # 54 个：机械臂与腕部相机视觉件
-│       ├── shared/             # 10 个：RS URDF 显示与碰撞共用
-│       └── mujoco_collision/   # 10 个：RS MuJoCo 夹爪精细碰撞
+│   ├── README.md / README_zh.md
+│   ├── urdf/                 # ReBot_Arm_RS.urdf 和原始 SolidWorks CSV
+│   ├── mjcf/                 # 整臂、抓取场景与腕部 XML 片段
+│   ├── config/               # 关节、惯量、STEP 清单、相机切换配置
+│   ├── meshes/
+│   │   ├── visual/           # 42 个按装配树分色的 STL
+│   │   └── collision/        # 机械臂、夹爪、相机凸包 XML
+│   ├── cameras/              # RS 自带的四款腕部装配与 32 个 STL
+│   ├── tools/                # 导出、加载和碰撞复核
+│   ├── tests/                # 机构、抓放、相机和导出回归
+│   ├── images/
+│   ├── THIRD_PARTY_MODELS.md
+│   └── licenses/
 └── DM/
     ├── README.md
     ├── README_zh.md
@@ -55,41 +59,26 @@ Rebot_Arm_description/
         └── mujoco_collision/   # 6 个：仅用于 DM MuJoCo 夹指碰撞
 ```
 
-腕部相机资源、安装位置和 MuJoCo 装配截图见中英文说明 [`Camera/README.md`](Camera/README.md)。32×32 UVC、D405、D435i、Gemini 2 的相机本体、支架、网格和装配 URDF 供 B601-RS 与 B601-DM 共用。相机装配以空的 `gripper_end` 为根参考系；RS 可挂到同名 link，DM 使用 `end_link`，需通过固定安装变换对齐参考系。复用时请保留整个 `Camera/` 目录。
+独立 [Camera/](Camera/README.md) 包提供安装位姿、Xacro 和装配说明。RS 的 [cameras/](RS/cameras/README.md) 随整臂分发，包含匹配当前 MJCF 的网格与装配参数。单独复制 `RS/` 就能运行。
 
 ## 分类含义
 
-| 目录 | 含义 | 修改后的影响 |
-| --- | --- | --- |
-| `visual/` | 只用于外观、颜色和结构细节 | 影响 Web/RViz/MuJoCo 外观，不应改变物理接触 |
-| `collision/` | 只用于 URDF 碰撞检测 | 影响 MoveIt、碰撞检测及使用 URDF 碰撞体的仿真 |
-| `shared/` | 在该版本中承担两种用途 | 修改前必须同时检查显示和碰撞结果 |
-| `mujoco_collision/` | MuJoCo 夹爪精细接触网格 | 影响夹持、穿模、摩擦和抓取稳定性 |
-
-分类依据是“文件在当前版本中的实际用途”，不是零件是否相同。因此，同一个 STL 在 RS 中可能位于 `mujoco_collision/`，在 DM 中可能位于 `shared/`。
+RS 的 [visual/](RS/meshes/visual/) 存放 URDF 和 MuJoCo 共用的显示网格，其中 40 个也用于 URDF 表面碰撞。MuJoCo 用 [collision/](RS/meshes/collision/) 下的 XML 加载独立凸包。DM 沿用 `visual/`、`collision/`、`shared/` 和 `mujoco_collision/` 四类网格。
 
 ## RS 与 DM 方案对比
+
+当前 RS URDF 使用实测质量和质心。模型总质量为 6.5503 kg，每侧夹爪手指为 55.9 g，滑动行程各为 0–50 mm。 [URDF 源文件](RS/urdf/ReBot_Arm_RS.urdf)
 
 | 项目 | B601-RS | B601-DM |
 | --- | --- | --- |
 | 主 URDF | `RS/urdf/ReBot_Arm_RS.urdf` | `DM/urdf/ReBot_Arm_DM.urdf` |
-| 机械臂本体 | RS 专用连杆、CNC、电机和 PLA 网格 | DM 专用连杆及按材质拆分的网格 |
-| 夹爪物理结构 | 与 DM 相同 | 与 RS 相同 |
-| 夹爪 URDF 显示 | 每侧采用 `PLA + CNC` 两个较大的视觉件 | 每侧拆成黑色指爪、灰色滑块、黄色限位块、金属齿条 4 个材质件 |
-| 夹爪 MuJoCo 精细碰撞 | 10 个 STL 全部只用于 MuJoCo | 同一套 10 个 STL，其中 6 个仅用于 MuJoCo，4 个同时参与 URDF 显示 |
-| URDF 碰撞策略 | 10 个整件网格同时用于显示和碰撞，放在 `shared/` | 10 个独立碰撞整件，放在 `collision/` |
-| 左右命名 | RS MJCF 因局部坐标约定，将 RS left 映射到 DM right 文件，反之亦然 | 使用 DM 的原始 left/right 命名 |
+| 机械臂本体 | 官方 RS STEP 装配树分色，黑色底板和八片银色装饰片 | DM 专用连杆及按材质拆分的网格 |
+| 夹爪 | RS 齿条、两侧滑块、硅胶垫及从动小齿轮 | 使用 DM 自有的指爪、滑块、限位块和齿条 |
+| URDF 碰撞 | 40 个精细表面，内部小齿轮和转子只参与显示 | 10 个独立整件碰撞网格 |
+| MuJoCo 夹爪碰撞 | 113 个凸包，来自 RS 装配 | 6 个夹指分段和 4 个共用的滑块、限位块网格 |
+| 腕部相机 | 四款可切换装配，默认 D405 | 按末端参考系接入独立相机包 |
 
-### 为什么 RS 是 10 个 `mujoco_collision`，DM 是 6 + 4
-
-两端实际使用的是同一套 10 个夹爪精细碰撞 STL，文件内容已逐一校验一致：
-
-- 6 个夹指分段：左右两侧各 `front / mid / rear`；
-- 4 个滑块与限位块：左右两侧各 `carriage_grey / travel_stop_yellow`。
-
-在 RS 中，这 10 个文件都不参与 URDF 外观，因此全部放在 `RS/meshes/mujoco_collision/`。
-
-在 DM 中，4 个滑块和限位块还会作为 URDF 可见模型，所以放在 `DM/meshes/shared/`；剩余 6 个夹指分段只用于 MuJoCo，放在 `DM/meshes/mujoco_collision/`。这是用途分类差异，不是夹爪几何差异。
+RS 的 J1 轴线通过底板孔组中心，J2 至 J6 与 STEP 电机轴线对齐。J2、J3 的下限均为 0 rad。直接按旧版基座坐标保存的任务建议重新核对，详见[关节坐标与限位](RS/README_zh.md#关节坐标与限位)。两个型号按各自的几何、连杆名称和局部坐标系维护。
 
 ## URDF 路径约定
 
@@ -112,7 +101,7 @@ Rebot_Arm_description/
 
 将整个 `RS/` 或 `DM/` 目录放到静态服务器可访问的位置，从对应的 `urdf/ReBot_Arm_*.urdf` 加载。服务器必须允许继续访问相邻的 `meshes/` 子目录。
 
-只做显示时，URDF 会自动加载 `visual/` 和 `shared/` 中引用的网格。不要把 DM 的材质分件直接叠加到 RS 的 `PLA + CNC` 视觉件上，否则可能出现重叠闪烁、颜色变亮和重复面。
+显示时按 URDF 的 `visual` 引用加载。RS 的 `pinion_joint` 通过 `mimic` 跟随 `gripper_joint1`。加载器若未实现从动关节，可读取 `mimic` 中的倍率与偏移计算转角。
 
 ### ROS 2 / RViz / MoveIt
 
@@ -172,11 +161,11 @@ moveit_config.robot_description[description_key] = (
 
 ### MuJoCo
 
-两个机械臂目录都包含可直接加载的 MJCF XML 和全部依赖网格。复制完整 `RS/` 或 `DM/` 目录，并保留 `mjcf/` 与 `meshes/` 的相邻层级，即可独立加载，无需安装 ROS 或克隆数字孪生工程。
+两个型号都可以直接载入 MuJoCo。复制整个 `RS/` 或 `DM/` 后打开下表的入口，保留 XML、网格和相机文件的相对位置。
 
 | 机械臂 | MJCF 文件 | 用途 |
 | --- | --- | --- |
-| RS | [rs_arm.xml](RS/mjcf/rs_arm.xml) | 机械臂、夹爪及可切换腕部相机的视觉模型 |
+| RS | [rs_arm.xml](RS/mjcf/rs_arm.xml) | 六轴、齿轮齿条夹爪、腕部相机和碰撞分片 |
 | RS | [rs_grasp_scene.xml](RS/mjcf/rs_grasp_scene.xml) | 引用 `rs_arm.xml`，增加抓取物体及俯视相机 |
 | DM | [rebotarm_b601_colored.xml](DM/mjcf/rebotarm_b601_colored.xml) | 默认彩色模型与抓取场景 |
 | DM | [rebotarm_b601_stl.xml](DM/mjcf/rebotarm_b601_stl.xml) | 原有单材质 STL 模型 |
@@ -193,9 +182,9 @@ data = mujoco.MjData(model)
 mujoco.mj_step(model, data)
 ```
 
-RS 腕部相机的型号、几何分组和光学位姿记录在 [wrist_cameras.json](RS/mjcf/wrist_cameras.json)。切换型号属于应用层行为，单独加载 XML 时采用默认 D405。相机几何只参与显示，仿真视场角不代表实机标定。
+RS 的相机外观、碰撞几何和光学位姿记录在 [wrist_cameras.json](RS/config/wrist_cameras.json)。[切换工具](RS/tools/wrist_cameras.py)可在运行中切换型号。默认 D405，未启用的型号不参与碰撞。加载旧配置时，请同步更新模型和相机清单。
 
-归档 XML 只调整网格引用路径，保留关节、执行器、惯量、接触、相机及场景定义。RS 的左右夹指映射保持原样。请保留完整的分段夹指网格，避免用单一凸包替换。
+物理仿真由 `rack_pinion` 约束带动小齿轮。直接写入 `qpos` 时需同步两个滑块和齿轮，可参考 [RS 示例](RS/README_zh.md#快速试用)。
 
 在仓库根目录检查引用路径与文件哈希：
 
@@ -205,39 +194,32 @@ python3 Rebot_Arm_description/tools/verify_models.py
 python3 Rebot_Arm_description/tools/verify_models.py --mujoco
 ```
 
-本次迁移已用 MuJoCo 3.10.0 验证：六个模型均能加载，编译后的模型数组与来源模型一致，运行 200 步后的状态也一致。这是加载与回归检查，不代表新增的抓取性能测试。
+基础检查覆盖模型哈希、URDF 网格、嵌套 MJCF 引用、质量、惯量、关节范围和夹爪联动。添加 `--mujoco` 后会加载全部六个入口，每个仿真 200 步并检查状态。
 
 ## 修改与同步规则
 
-1. **只改颜色**：优先修改 URDF `<material>` 或渲染器的 roughness/metalness，不要改变碰撞 STL。
-2. **改视觉几何**：检查 Web、RViz 与 MuJoCo 外观；不要默认视觉变化会自动同步到碰撞模型。
-3. **改 URDF 碰撞**：重新验证 MoveIt 自碰撞、关节全行程和末端附近接触。
-4. **改夹爪精细碰撞**：RS、DM 共用同一套几何，应同步更新两端并重新验证抓取、闭合和释放。
-5. **改左右夹指名称或坐标**：同步检查 RS 的左右反向映射和 MJCF 中的 `pos/quat`，不能只重命名文件。
-6. **发布前**：确认所有 URDF 引用存在、XML 可解析，并在 Linux 上检查文件名大小写。
+1. 调整 RS 关节、惯量或配色时，修改 [rs_model.json](RS/config/rs_model.json)，从同一份配置导出 URDF 和 MJCF。
+2. 改动轴线或零位装配后，用官方 STEP 重建局部显示和碰撞几何，参见[更新与校验](RS/README_zh.md#更新与校验)。
+3. 变更夹爪或相机后，对应检查全行程、接触与抓放、四款相机的切换及标定参考系。
+4. 发布前核对文件名大小写、来源记录与哈希，再用上方命令复核两个型号。
 
 ## 来源与同步
 
-当前运行时源文件位于：
+RS 来自 [ReBot_Arm_DigitalTwin_RS](https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_RS)。两边保留相同的模型入口，独立包的测试与工具无需运行 ROS。运行工程中的位置如下。
 
 ```text
 # RS
-rebotarm_ros2_RS/src/rebotarm_bringup/description/
-rebotarm_ros2_RS/src/rebotarm_mujoco_rs/models/
+Rebot_Arm_description/RS/
 
 # DM（位于 DM 仓库）
 reBotArm_ros2_DM/src/rebotarm_bringup/description/
 reBotArm_ros2_DM/src/rebotarm_mujoco/models/
 ```
 
-`Rebot_Arm_description/` 是面向复用者整理的自包含副本。运行时源模型发生变化后，应审核并同步更新这里的对应 URDF/MJCF/STL，并重新执行引用完整性和仿真验证。
-
-
-归档 MJCF 及其引用资源的来源提交和 SHA-256 哈希见 [`source.json`](source.json)。现有数字孪生工程及其运行时模型路径保持原样，本次迁移不会让工程自动改为读取本目录。保留 [`RS/mjcf/THIRD_PARTY_MODELS.md`](RS/mjcf/THIRD_PARTY_MODELS.md)、其 `licenses/` 目录及 [`DM/mjcf/SOURCE_LICENSE.txt`](DM/mjcf/SOURCE_LICENSE.txt) 的来源声明。RS 来源 README 记载，原始模型在所列上游版本中没有许可证；本次归档保留这一记录，不为它另行指定许可证。相机来源继续见 [`Camera/source.json`](Camera/source.json)。
+[source.json](source.json) 保留来源、上游基准版本与分发文件的 SHA-256 摘要。RS 的装配树和 STEP 校验值见 [rs_step.json](RS/config/rs_step.json)。[第三方说明](RS/THIRD_PARTY_MODELS.md)与[许可证](RS/licenses/)随模型分发。更新分发包不会自动替换已安装的运行时资源。
 
 ## 选择建议
 
 - 需要 B601-RS 外观、ROS 模型或 RS 工程集成：使用整个 `RS/`。
 - 需要 B601-DM 材质分件、ROS 模型或 DM 工程集成：使用整个 `DM/`。
-- 只复用夹爪 MuJoCo 碰撞：两端几何相同，可任选一套，但必须保留全部 10 个分件及正确的左右坐标映射。
-- 不确定需要哪些文件：复制整个版本目录最安全，文件分类主要用于理解和维护，不要求使用者手动挑选。
+- 只使用相机时可单独复制 `Camera/`。复用夹爪时请按对应型号的关节和碰撞几何接入。

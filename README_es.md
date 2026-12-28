@@ -10,14 +10,14 @@
 
 [![Licencia de hardware: CERN-OHL-W-2.0](https://img.shields.io/badge/License-CERN--OHL--W--2.0--Hardware-green.svg)](./LICENSE)
 [![Licencia de software: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0--Software-pink.svg)](./LICENSE)
-[![ROS](https://img.shields.io/badge/ROS-Noetic%20%7C%20Humble-orange.svg)](#hoja-de-ruta)
-[![LeRobot](https://img.shields.io/badge/Framework-LeRobot-yellow.svg)](#hoja-de-ruta)
-[![Isaac Sim](https://img.shields.io/badge/Framework-Isaac%20Sim-yellow.svg)](#hoja-de-ruta)
+[![ROS](https://img.shields.io/badge/ROS-Noetic%20%7C%20Humble-orange.svg)](#%EF%B8%8F-hoja-de-ruta)
+[![LeRobot](https://img.shields.io/badge/Framework-LeRobot-yellow.svg)](#%EF%B8%8F-hoja-de-ruta)
+[![Isaac Sim](https://img.shields.io/badge/Framework-Isaac%20Sim-yellow.svg)](#%EF%B8%8F-hoja-de-ruta)
 [![Comercial](https://img.shields.io/badge/Commercial-Contact%20Us-red.svg)](mailto:yaohui.zhu@seeed.cc)
 
 **100% código abierto · IA corpórea · Stack completo de hardware + software**
 
-🌐 [Página de inicio](https://279070161-sketch.github.io/reBot/) · 📚 [Centro de tutoriales](https://wiki.seeedstudio.com/robotics_page/) · ▶ [Demo en línea](https://seeed-projects.github.io/reBot_RS_Sim)
+🌐 [Página de inicio](https://279070161-sketch.github.io/reBot/) · 📚 [Centro de tutoriales](https://wiki.seeedstudio.com/robotics_page/) · ▶ [Demo en línea](https://seeed-projects.github.io/reBot_RS_Sim) · 🤖 [Nuevo: reBot Arm T701 bimanual](https://github.com/Seeed-Projects/reBot-Arm-T701)
 
 [![Discord](https://img.shields.io/discord/1409155673572249672?color=7289DA&label=Discord&logo=discord&logoColor=white)](https://discord.gg/AbGuqJhDpQ)
 [![Documentación](https://img.shields.io/badge/Documentation-%F0%9F%93%95-blue)](https://wiki.seeedstudio.com/robotics_page/)
@@ -30,17 +30,18 @@
 
 ## 📑 Contenido
 
-- [📖 Introducción](#introducción)
-- [🛒 Consigue tu reBot Arm](#consigue-tu-rebot-arm)
-- [🚀 Prueba la simulación en línea](#prueba-la-simulación-en-línea)
-- [🗺️ Hoja de ruta](#hoja-de-ruta)
-- [⚙️ Especificaciones de hardware](#especificaciones-de-hardware)
-- [🌟 Proyectos de la comunidad](#proyectos-de-la-comunidad)
-- [🧹 Hardware opcional](#hardware-opcional)
-- [🎓 Ecosistema de robótica integral](#ecosistema-de-robótica-integral)
-- [🙌 Agradecimientos y contribuidores](#agradecimientos-y-contribuidores)
-- [📄 Licencia](#licencia)
-- [☎ Contacto](#contacto)
+- [📖 Introducción](#-introducción)
+- [🤖 Conoce el reBot Arm T701 bimanual](#-conoce-el-rebot-arm-t701-bimanual)
+- [🛒 Consigue tu reBot Arm](#-consigue-tu-rebot-arm)
+- [🚀 Prueba la simulación en línea](#-prueba-la-simulación-en-línea)
+- [🗺️ Hoja de ruta](#%EF%B8%8F-hoja-de-ruta)
+- [⚙️ Especificaciones de hardware](#%EF%B8%8F-especificaciones-de-hardware)
+- [🌟 Proyectos de la comunidad](#-proyectos-de-la-comunidad)
+- [🧹 Hardware opcional](#-hardware-opcional)
+- [🎓 Ecosistema de robótica integral](#-ecosistema-de-robótica-integral)
+- [🙌 Agradecimientos y contribuidores](#-agradecimientos-y-contribuidores)
+- [📄 Licencia](#-licencia)
+- [☎ Contacto](#-contacto)
 
 ---
 
@@ -52,6 +53,20 @@
 - 🛠️ **Planos de hardware** —— Archivos fuente de las piezas de chapa metálica y de las piezas impresas en 3D.
 - 🔩 **Lista BOM** —— Detallada hasta la especificación y el enlace de compra de cada tornillo.
 - 💻 **Software y algoritmos** —— SDK de Python, ROS1/2, Isaac Sim, LeRobot y más.
+
+## 🤖 Conoce el reBot Arm T701 bimanual
+
+<p align="center">
+  <a href="https://github.com/Seeed-Projects/reBot-Arm-T701"><img src="https://raw.githubusercontent.com/Seeed-Projects/reBot-Arm-T701/main/media/T701_banner_beta.png" alt="reBot Arm T701 —— plataforma robótica bimanual de código abierto" width="640"></a>
+</p>
+
+Tras el B601, la comunidad hizo la siguiente pregunta obvia: «¿Puede tener dos brazos?» El **[reBot Arm T701](https://github.com/Seeed-Projects/reBot-Arm-T701)** es nuestra respuesta —— una plataforma bimanual de código abierto para IA física, aprendizaje robótico y recolección de datos del mundo real, que continúa el legado de código abierto del B601.
+
+- 🦾 **Dos brazos de 7 GDL + pinzas en un solo torso** —— Una mano sujeta, la otra opera.
+- 📷 **Listo para visión y cómputo** —— Soportes para cámaras de muñeca RealSense D405, cámara de cabeza D435 y Jetson Orin.
+- 🔓 **La misma promesa de código abierto** —— CAD, BOM, SDK y tutoriales, publicados paso a paso.
+
+> 🧪 El T701 está en **vista previa beta** y se publica de forma abierta. ⭐ **[Dale una estrella al repositorio del T701 y síguelo](https://github.com/Seeed-Projects/reBot-Arm-T701)** para no perderte ningún lanzamiento.
 
 ## 🛒 Consigue tu reBot Arm
 
@@ -137,6 +152,8 @@ Mantenemos y adaptamos continuamente los principales ecosistemas de desarrollo r
 
 ### reBot Arm B601-RS
 
+El URDF RS actual utiliza las masas y los centros de masa medidos. La masa total del modelo es de 6,5503 kg. Cada dedo de la pinza pesa 55,9 g y tiene un recorrido de 0 a 50 mm. [Archivo URDF](Rebot_Arm_description/RS/urdf/ReBot_Arm_RS.urdf)
+
 | Ecosistema | Estado | Descripción | Documentación |
 | :--- | :---: | :--- | :--- |
 | Uso básico de motores | ✅ Completado | Control de movimiento y encapsulación de API | [Robstride](https://wiki.seeedstudio.com/cn/robstride_control/) |
@@ -157,6 +174,8 @@ Mantenemos y adaptamos continuamente los principales ecosistemas de desarrollo r
 | Ecosistema | Autor | Descripción | Repositorio |
 | :--- | :---: | :--- | :--- |
 | Teleoperación con iPhone, HEBI Mobile I/O y Meta Quest | [@ammarjmahmood](https://github.com/ammarjmahmood) | Mueve un teléfono o un mando de Quest y la pinza lo sigue, con el mapeo de pose relativa de TidyBot++ (CoRL 2024): app nativa para iPhone con SwiftUI y ARKit, HEBI Mobile I/O, WebXR con passthrough en Quest, controlador MIT a 200 Hz con compensación de gravedad, cinemática inversa sobre el URDF oficial del RS y bloqueos de seguridad. Probado en un B601-RS con un iPhone 16 Pro Max. | [rebot-phone-teleop](https://github.com/ammarjmahmood/rebot-phone-teleop) |
+| HMI portátil, Zephyr RTOS / CAN / ROS 2 | [@xiayip](https://github.com/xiayip) | Un terminal portátil para reBot Arm RS con telemetría articular en tiempo real, control de posición por codificador, modos de amortiguación/impedancia, grabación y reproducción de trayectorias guiadas a mano, almacenamiento persistente en Flash y solicitudes de cambio de controlador ROS 2. | [reBot_Arm_HMI](https://github.com/xiayip/reBot_Arm_HMI) · [Vídeo de demostración](https://www.bilibili.com/video/BV1MNnw6gEEe/) |
+| Recopilación de datos de LeRobot v3 en Windows | [@ken-ab](https://github.com/ken-ab) | Permite grabar demostraciones mediante guiado manual o teleoperación líder-seguidor con un B601-RS y PCAN-USB. En una interfaz web local se pueden comparar, fotograma a fotograma, las vistas cenital y de muñeca con los ángulos articulares. | [Abai All In Lab](https://github.com/ken-ab/abai-all-in-embodied/tree/main/skills/abai-allin-lab/b601) |
 
 ## ⚙️ Especificaciones de hardware
 
@@ -175,6 +194,8 @@ Diseñado para aplicaciones de IA corpórea de sobremesa, equilibrando carga út
 
 ## 🌟 Proyectos de la comunidad
 
+**61 proyectos de la comunidad y siguen creciendo** —— ¡un gran agradecimiento a todos los creadores que comparten su trabajo! 🙌
+
 |  |  |  |  |  |
 | :---: | :---: | :---: | :---: | :---: |
 | <a href="https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1778618527713"><img src="/community/GEM-4.png" height="80" alt="GEM-4"></a><br><sub>[De GEM-4](https://www.kaggle.com/competitions/gemma-4-good-hackathon/writeups/new-writeup-1778618527713)</sub> | <a href="https://x.com/Linyan_Fu/status/2056383947341525180"><img src="/community/from_Linyan.png" height="80" alt="Linyan Fu"></a><br><sub>[De Linyan Fu](https://x.com/Linyan_Fu/status/2056383947341525180) · [Apheth D Almeida](https://x.com/Apheth_DAlmeida/status/2053503164507476096)</sub> | <a href="https://x.com/DhruvDiddi/status/2046605015008383284"><img src="/community/from_Diddi.png" height="80" alt="Dhruv Diddi"></a><br><sub>[De Dhruv Diddi](https://x.com/DhruvDiddi/status/2046605015008383284)</sub> | <a href="https://x.com/ed0henderson/status/2055076839002095743"><img src="/community/from_Henderson.jpg" height="80" alt="Ed Henderson"></a><br><sub>[De Ed Henderson](https://x.com/ed0henderson/status/2055076839002095743)</sub> | <img src="/community/from_Sameer.png" height="80" alt="Sameer"><br><sub>Sameer</sub> |
@@ -185,6 +206,11 @@ Diseñado para aplicaciones de IA corpórea de sobremesa, equilibrando carga út
 | <a href="https://www.youtube.com/watch?v=hZRDGHnXDnk"><img src="/community/Kamil_Buczynski_2.png" height="80" alt="Kamil Buczynski"></a><br><sub>[De Kamil Buczynski](https://www.youtube.com/watch?v=hZRDGHnXDnk)</sub> | <a href="https://gxchris95.github.io/BetaGo/"><img src="/community/BetaGo.jpg" height="80" alt="BetaGo"></a><br><sub>[De BetaGo](https://gxchris95.github.io/BetaGo/)</sub> | <a href="https://x.com/dimentary/status/2104094838035820607"><img src="/community/Dmytro_Hrybov.png" height="80" alt="Dmytro Hrybov"></a><br><sub>[De Dmytro Hrybov](https://x.com/dimentary/status/2104094838035820607)</sub> | <a href="https://x.com/aamarsbarr/status/2106242900426449204"><img src="/community/Ammar.png" height="80" alt="Ammar"></a><br><sub>[De Ammar](https://x.com/aamarsbarr/status/2106242900426449204)</sub> | <a href="https://x.com/KlausPetersen_X/status/2110514809318023386"><img src="/community/Klaus_Petersen.png" height="80" alt="Klaus Petersen"></a><br><sub>[De Klaus Petersen](https://x.com/KlausPetersen_X/status/2110514809318023386)</sub> |
 | <a href="https://dreamlabs.ai/playground/#sim"><img src="/community/dreamlabs.png" height="80" alt="dreamlabs"></a><br><sub>[De dreamlabs](https://dreamlabs.ai/playground/#sim)</sub> | <a href="https://www.bilibili.com/video/BV1MNnw6gEEe/"><img src="/community/追风少年Patrick.png" height="80" alt="追风少年Patrick"></a><br><sub>[De 追风少年Patrick](https://www.bilibili.com/video/BV1MNnw6gEEe/)</sub> | <a href="https://www.bilibili.com/video/BV1zPnq6oEhm/"><img src="/community/虾烤实验室.png" height="80" alt="虾烤实验室"></a><br><sub>[De 虾烤实验室](https://www.bilibili.com/video/BV1zPnq6oEhm/)</sub> | <a href="https://www.bilibili.com/video/BV1YRnH6qE8B/"><img src="/community/Goat_wzz.png" height="80" alt="Goat_wzz"></a><br><sub>[De Goat_wzz](https://www.bilibili.com/video/BV1YRnH6qE8B/)</sub> | <a href="https://www.bilibili.com/video/BV1Tipb6DEn5/"><img src="/community/W_Love_D.png" height="80" alt="W_Love_D"></a><br><sub>[De W_Love_D](https://www.bilibili.com/video/BV1Tipb6DEn5/)</sub> |
 | <a href="https://www.bilibili.com/video/BV1EvJR6iEuZ/"><img src="/community/W_Love_D_1.png" height="80" alt="W_Love_D"></a><br><sub>[De W_Love_D](https://www.bilibili.com/video/BV1EvJR6iEuZ/)</sub> | <a href="https://x.com/yoshikai_man/status/2112946345548111958"><img src="/community/Yoshikai.png" height="80" alt="yoshikai_man"></a><br><sub>[De yoshikai_man](https://x.com/yoshikai_man/status/2112946345548111958)</sub> | <a href="https://x.com/Mikeintech/status/2112604823170281688"><img src="/community/Mike_In_Tech.png" height="80" alt="Mike In Tech"></a><br><sub>[De Mike In Tech](https://x.com/Mikeintech/status/2112604823170281688)</sub> | <a href="https://x.com/stisov16/status/2114267861518868538"><img src="/community/Amogh_Shrivastava.png" height="80" alt="Amogh Shrivastava"></a><br><sub>[De Amogh Shrivastava](https://x.com/stisov16/status/2114267861518868538)</sub> | <a href="https://x.com/akanekikuchi4/status/2078486766944928011"><img src="/community/菊地あかね.jpg" height="80" alt="菊地あかね"></a><br><sub>[De 菊地あかね](https://x.com/akanekikuchi4/status/2078486766944928011)</sub> |
+| <a href="https://x.com/natsuku_lab/status/2130840667966283959"><img src="/community/natsuku_batchplan_weld.png" height="80" alt="Five reBot B601 arms tack-welding a bicycle frame, planned with batchplan"></a><br><sub>[natsuku](https://x.com/natsuku_lab/status/2130840667966283959)</sub> | <a href="https://www.youtube.com/watch?v=AGNG7WiC6ds"><img src="/community/Zimeng_Xiong.png" height="80" alt="Zimeng Xiong"></a><br><sub>[De Zimeng Xiong](https://www.youtube.com/watch?v=AGNG7WiC6ds)</sub> | <a href="https://www.douyin.com/video/7717295247450067689"><img src="/community/冬初.png" height="80" alt="冬初"></a><br><sub>[De 冬初](https://www.douyin.com/video/7717295247450067689)</sub> | <a href="https://www.youtube.com/watch?v=274x-BDJF5o"><img src="/community/WePlayRobot.jpg" height="80" alt="WePlayRobot"></a><br><sub>[De WePlayRobot](https://www.youtube.com/watch?v=274x-BDJF5o)</sub> | <a href="https://www.bilibili.com/video/BV1fwCVzhEfw/"><img src="/community/一气冲天的单调色.png" height="80" alt="一气冲天的单调色"></a><br><sub>[De 一气冲天的单调色](https://www.bilibili.com/video/BV1fwCVzhEfw/)</sub> |
+| <a href="https://x.com/HaashimRehan/status/2122011746949009811"><img src="/community/Haashim_Rehan.png" height="80" alt="Haashim Rehan"></a><br><sub>[De Haashim Rehan](https://x.com/HaashimRehan/status/2122011746949009811)</sub> | <a href="https://x.com/sumukhbett/status/2127431245365907894"><img src="/community/sumukh.png" height="80" alt="sumukh"></a><br><sub>[De sumukh](https://x.com/sumukhbett/status/2127431245365907894)</sub> | <a href="https://x.com/NVIDIARobotics/status/2122404831226687949"><img src="/community/Nvidia_Robotics.png" height="80" alt="Nvidia Robotics"></a><br><sub>[De Nvidia Robotics](https://x.com/NVIDIARobotics/status/2122404831226687949)</sub> | <a href="https://www.linkedin.com/posts/william-notaro_alienbazaar-robotics-ar-ugcPost-7512986390771712000-7ems/"><img src="/community/William_Notaro.png" height="80" alt="William Notaro"></a><br><sub>[De William Notaro](https://www.linkedin.com/posts/william-notaro_alienbazaar-robotics-ar-ugcPost-7512986390771712000-7ems/)</sub> | <a href="https://x.com/seeedstudio/status/2120797747779658188"><img src="/community/Seeedstudio.png" height="80" alt="Seeed Studio"></a><br><sub>[De Seeed Studio](https://x.com/seeedstudio/status/2120797747779658188)</sub> |
+| <a href="https://www.youtube.com/shorts/ChR43Hnf-O0"><img src="/community/KuphDev.png" height="80" alt="KuphDev"></a><br><sub>[De KuphDev](https://www.youtube.com/shorts/ChR43Hnf-O0)</sub> | <a href="https://x.com/KlausPetersen_X/status/2118470964187132163"><img src="/community/Klaus_Petersen_2.png" height="80" alt="Klaus Petersen"></a><br><sub>[De Klaus Petersen](https://x.com/KlausPetersen_X/status/2118470964187132163)</sub> | <a href="https://www.douyin.com/note/7696831750571605881"><img src="/community/LoBO.png" height="80" alt="LoBO"></a><br><sub>[De LoBO](https://www.douyin.com/note/7696831750571605881)</sub> | <a href="https://x.com/riensoup/status/2112082878591103390"><img src="/community/Ryan_Campbell.png" height="80" alt="Ryan Campbell"></a><br><sub>[De Ryan Campbell](https://x.com/riensoup/status/2112082878591103390)</sub> | <a href="https://www.youtube.com/watch?v=AedP_7rSauo"><img src="/community/Stefan.png" height="80" alt="Stefan"></a><br><sub>[De Stefan](https://www.youtube.com/watch?v=AedP_7rSauo)</sub> |
+| <a href="https://x.com/yoshikai_man/status/2112946345548111958"><img src="/community/Yoshikai_2.png" height="80" alt="yoshikai_man"></a><br><sub>[De yoshikai_man](https://x.com/yoshikai_man/status/2112946345548111958)</sub> | <a href="https://x.com/binghao_huang/status/2114805833796124870"><img src="/community/Binghao_Huang.png" height="80" alt="Binghao Huang"></a><br><sub>[De Binghao Huang](https://x.com/binghao_huang/status/2114805833796124870)</sub> | <a href="https://x.com/praneethsamine/status/2117447732176830940"><img src="/community/Praneeth_Samineni.png" height="80" alt="Praneeth Samineni"></a><br><sub>[De Praneeth Samineni](https://x.com/praneethsamine/status/2117447732176830940)</sub> | <a href="https://www.douyin.com/video/7716542852214455144"><img src="/community/小小应用工程师.png" height="80" alt="小小应用工程师"></a><br><sub>[De 小小应用工程师](https://www.douyin.com/video/7716542852214455144)</sub> | <a href="https://www.douyin.com/video/7712156932484009871"><img src="/community/小小应用工程师_2.png" height="80" alt="小小应用工程师"></a><br><sub>[De 小小应用工程师](https://www.douyin.com/video/7712156932484009871)</sub> |
+| <a href="https://github.com/ken-ab/b601-insertion-eval"><img src="https://raw.githubusercontent.com/ken-ab/b601-insertion-eval/a1ee5d7bdf52d2d22fa5cd0be9c90ff9a5b51165/media/wrist.jpg" height="80" alt="Inserción de un perno con B601-RS y 0,5 mm de holgura radial, vistas de la cámara de muñeca"></a><br><sub>[ken-ab](https://github.com/ken-ab/b601-insertion-eval)</sub> |  |  |  |  |
 
 <p align="center">
   <a href="https://www.seeedstudio.com/sim-to-real-with-seeed-rebot-and-nvidia-isaac"><img src="/community/sim-to-real-vla.gif" height="90" alt="Curso Sim-to-Real VLA"></a><br>
@@ -216,6 +242,8 @@ Las vistas muestran los conjuntos UVC32, D435i, D405 y Gemini 2 en el B601-RS; l
 | :--- | :--- |
 | <img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/Soft_Finger.png" height="100"> | Próximamente |
 | [Soporte del dedo (ABS/PLA)](hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper/Soft_Gripper_Mount.step) · [Dedo (TPU 95+)](hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper/Soft_Gripper_Finger.step) | Próximamente |
+| <img src="https://raw.githubusercontent.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper/main/bilder/spot.gif" height="100" alt="Touch-Sensing Fin-Ray Gripper"> | **[Touch-Sensing Fin-Ray Gripper](https://github.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper)** · [Repositorio GitHub](https://github.com/StefanRohringer/Touch-Sensing-Fin-Ray-Gripper) |
+| [<img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/gripper-wbot-studio.jpg" height="100" alt="Vista completa de la pinza gripper-wbot montada">](https://github.com/wangzhangup/gripper-wbot/blob/e2538949522f795327ef74a9bccb6d4a668a2059/render/gripper-studio.png) [<img src="./hardware/reBot_B601_DM/3D_Printed_Parts/images/gripper-wbot.jpg" height="100" alt="Dedos de gripper-wbot con almohadillas de fricción naranjas">](https://github.com/wangzhangup/gripper-wbot/blob/e2538949522f795327ef74a9bccb6d4a668a2059/render/gripper-detail.png) | **[gripper-wbot](https://github.com/wangzhangup/gripper-wbot)** · por [@wangzhangup](https://github.com/wangzhangup) |
 
 ### Hardware opcional recomendado
 

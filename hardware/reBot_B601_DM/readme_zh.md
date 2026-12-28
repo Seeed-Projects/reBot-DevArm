@@ -28,7 +28,7 @@
 *   `3D_Printed_Parts/`: 所有3D打印文件的Step。
 *   `Metal_Parts/`: 所有金属加工文件的Step。
 *   `Purchased_Parts/`: 所有购买件的Step。
-*   `reBot_B601_DM_v1.1_20260625.step`：机械臂整体装配文件（当前版本）；`reBot_B601_DM_v1.1_20260425.step` 保留为上一版。
+*   `reBot_B601_DM_v1.1_20260625.step`：机械臂整体装配文件（当前版本）；历史版本可在 git 提交记录中获取。
 
 # 📊 物料清单（BOM）
 
@@ -201,7 +201,7 @@ B601 腕部相机支架由 **B601-RS 和 B601-DM 通用**。模型、预览图�
 | Step | 操作说明 | 图片 | 备注 |
 |:---:|---|---|---|
 | 1-1 | 准备前壳组装所需零件和打印件 | <img src="./Assembly_Steps/powerstep_images/1-1.png" width="80"> | 检查零件是否齐全 |
-| 1-2 | 各零件线序说明，按线序进行组装 | <img src="./Assembly_Steps/powerstep_images/1-2(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-2(2).png" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-2(3).png" width="80"> | 严格按照线序连接 |
+| 1-2 | 各零件线序说明，按线序进行组装 | <img src="./Assembly_Steps/powerstep_images/1-2(1).jpg" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-2(2).jpg" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-2(3).jpg" width="80"> | 严格按照线序连接 |
 | 1-3 | 安装 XT60 座子 | <img src="./Assembly_Steps/powerstep_images/1-3(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-3(2).png" width="80"> | 使用304十字沉头螺丝M3X8和六角螺母M3X2.5固定 |
 | 1-4 | 安装三合一品字插座 | <img src="./Assembly_Steps/powerstep_images/1-4(1).png" width="80" style="margin-right:4%;"><img src="./Assembly_Steps/powerstep_images/1-4(2).png" width="80"> | 304十字圆头螺丝M3X8对三合一品字插座固定 |
 | 1-5 | 前壳内部接线 | <img src="./Assembly_Steps/powerstep_images/1-5(1).png" width="80"><br><img src="./Assembly_Steps/powerstep_images/1-5(2).png" width="80"> | 对照线序图检查连接 |
