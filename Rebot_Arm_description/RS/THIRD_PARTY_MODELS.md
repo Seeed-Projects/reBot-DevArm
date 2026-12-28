@@ -15,6 +15,8 @@ The `step_*` visual meshes and the arm and gripper contact hulls are derived fro
 The source checksum, part paths, contact pieces and rack measurements are recorded
 in [rs_step.json](config/rs_step.json). The rotating gear and M7 rotor are phased together
 to align the teeth at closure. Each rigid pad ends at the jaw midplane.
+The [exporter](tools/rs_geometry.py) corrects the reversed negative-Z `2-LINK-2_3`
+plate in the v1.0 assembly before generating visual and contact geometry.
 
 ## RS model lineage
 
@@ -31,8 +33,8 @@ distribution hashes.
 
 The former 30-degree D405 mount and primitive camera proxy have been removed.
 The `wrist_*` mesh assets and [MJCF wrist includes](mjcf/wrist/) use the same
-four assemblies as the RS web console. The original three use vendor bodies;
-UVC32 uses the official bracket CAD with a generic camera-board schematic:
+four assemblies as the RS web console. The original three use vendor bodies.
+UVC32 uses the official bracket CAD and an ET-S231 visual reference.
 
 - Mounts and assembly positions: `xiehuangbao888/rebot_visual_grasp`, commit
   `dd28d65598deec767cf95fa45521d69b38155833` (package declares Apache-2.0).
@@ -48,10 +50,12 @@ Original sources, hashes, upstream links and full attribution are retained in
 License texts are in [licenses](licenses/).
 
 `tools/build_wrist_cameras.py` converts those URDF visual origins into fixed
-geoms on `gripper_end`, retaining the source mount and camera transforms. STL
-meshes are referenced in place. The D435 Collada body is converted to binary STL
-parts with its material colors and triangles preserved; large parts are split
-to respect MuJoCo's 200,000-triangle STL limit.
+geoms on `gripper_end`, retaining the source mount and camera transforms.
+Textured surfaces are exported as OBJ with explicit UV coordinates. The D435
+Collada body is converted to binary STL parts with a shared silver finish.
+Large parts are split to respect MuJoCo's 200,000-triangle STL limit.
+The optical and silkscreen artwork is locally authored. The bracket chamfer
+patches use the boundary vertices of the original bracket meshes.
 
 The wrist RGB camera uses the selected model's color optical frame, converted
 from ROS optical axes to MuJoCo camera axes. The common 62.82-degree simulation
@@ -72,10 +76,11 @@ then run `python tools/build_wrist_cameras.py` from this RS directory.
 The bracket mesh is tessellated from Seeed-Projects/reBot-DevArm
 `hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step`, CERN-OHL-W-2.0.
 The camera-board mounting plane and 28×28 mm hole spacing are extracted from
-CAD; the common clamp interface is aligned using the official D435 reference
-CAD and the existing wrist attachment. The generated 32×32×1.6 mm board, lens
-and glass are simulation schematics, not a vendor device model. Its nominal
-optical origin and shared FOV are not a physical-device calibration.
+CAD. The common clamp interface is aligned using the official D435 reference
+CAD and the existing wrist attachment. The 32×32×1.6 mm board and its
+2.2 mm clearance holes follow the [ET-S231 drawing](https://media-cdn.seeedstudio.com/media/wysiwyg/111-photo/S231.hard.png).
+The lens assembly and components approximate the [120° module](https://www.seeedstudio.com/ET-S231-120-USB-Camera-p-6683.html).
+The optical origin and shared field of view remain nominal.
 
 Original STEP files, generated mesh hashes and the CAD generation script are
 retained with the canonical wrist camera assets.

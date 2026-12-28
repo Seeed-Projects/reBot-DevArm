@@ -223,12 +223,12 @@ Designed for desktop Embodied AI applications, balancing payload and flexibility
 
 These wrist camera mounts are shared by **B601-RS and B601-DM**. See the [complete camera mount and data collection catalog](hardware/camera-mounts/README.md) for all models, previews, and downloads.
 
-| 32×32 UVC | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
+| UVC 32×32 · ET-S231 | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
 | :--- | :--- | :--- | :--- |
-| <img src="./Rebot_Arm_description/Camera/images/uvc32-mujoco.png" height="100" alt="32×32 UVC MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/d435i-mujoco.png" height="100" alt="RealSense D435i MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/d405-mujoco.png" height="100" alt="RealSense D405 MuJoCo wrist camera assembly"> | <img src="./Rebot_Arm_description/Camera/images/gemini2-mujoco.png" height="100" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly"> |
+| [<img src="./Rebot_Arm_description/Camera/images/uvc32-mujoco.png" width="190" alt="ET-S231 32×32 UVC MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/uvc32-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d435i-mujoco.png" width="190" alt="RealSense D435i MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d435i-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d405-mujoco.png" width="190" alt="RealSense D405 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d405-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/gemini2-mujoco.png" width="190" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/gemini2-mujoco.png) |
 | [STEP](hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | [STEP](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | [STEP](hardware/camera-mounts/b601-camera-mounts/D405_305_Mount.step) · [design notes](https://github.com/bowenszhu/rebot-b601-rs-d405-wrist-mount/tree/v1.0.0) | [STEP](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) |
 
-The previews show UVC32, D435i, D405 and Gemini 2 assemblies on B601-RS; the mounts are shared with B601-DM. [URDFs and assembly instructions](Rebot_Arm_description/Camera/README.md). UVC32 uses the official bracket CAD with a schematic camera board.
+Each B601-RS preview shows the mounted camera and a close-up. UVC32 pairs the official bracket with a model of the ET-S231 board. [URDFs and assembly instructions](Rebot_Arm_description/Camera/README.md) · [Compare the four cameras](Rebot_Arm_description/Camera/images/wrist-camera-comparison.png)
 
 ### Leader Arm Compatibility
 

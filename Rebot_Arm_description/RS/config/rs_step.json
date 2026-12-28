@@ -2655,13 +2655,13 @@
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_0_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 30
+      "triangles": 22
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_1_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 48
+      "triangles": 30
     },
     {
       "link": "link2",
@@ -2673,55 +2673,55 @@
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_3_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 54
+      "triangles": 56
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_4_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 68
+      "triangles": 56
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_5_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 60
+      "triangles": 58
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_6_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 52
+      "triangles": 66
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_7_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 60
+      "triangles": 58
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_8_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 58
+      "triangles": 54
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_9_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 54
+      "triangles": 50
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_10_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 26
+      "triangles": 54
     },
     {
       "link": "link2",
       "mesh": "link2_2_link_2_3_1_rim_11_collision",
       "source": "03-RS-LINK-2_ASM/Link2_Metal_Parts/2-LINK-2_3",
-      "triangles": 28
+      "triangles": 26
     },
     {
       "link": "link2",

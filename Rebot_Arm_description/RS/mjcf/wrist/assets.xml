@@ -1,50 +1,101 @@
 <mujocoinclude>
   <mesh name="wrist_mounts_D405_305_Mount" file="cameras/meshes/mounts/D405_305_Mount.stl" scale="0.001 0.001 0.001" />
-  <material name="wrist_d405_camera_mount_link_0_0_mat" rgba="0.035 0.035 0.04 1" specular="0.35" shininess="0.5" />
+  <material name="wrist_d405_camera_mount_link_0_0_mat" rgba="0.15 0.155 0.165 1" specular="0.18" shininess="0.34" />
+  <mesh name="wrist_details_d405_mount_black" file="cameras/meshes/details/d405_mount_black.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d405_camera_mount_link_1_0_mat" rgba="0.15 0.155 0.165 1" specular="0.18" shininess="0.34" />
+  <mesh name="wrist_details_d405_mount_fastener" file="cameras/meshes/details/d405_mount_fastener.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d405_camera_mount_link_2_0_mat" rgba="0.53 0.55 0.57 1" specular="0.65" shininess="0.52" />
+  <mesh name="wrist_details_d405_mount_drive" file="cameras/meshes/details/d405_mount_drive.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d405_camera_mount_link_3_0_mat" rgba="0.085 0.09 0.1 1" specular="0.15" shininess="0.36" />
   <mesh name="wrist_realsense_d405" file="cameras/meshes/realsense/d405.stl" scale="0.001 0.001 0.001" />
-  <material name="wrist_d405_camera_link_0_0_mat" rgba="0.7 0.73 0.75 1" specular="0.35" shininess="0.5" />
+  <material name="wrist_d405_camera_link_0_0_mat" rgba="0.78 0.8 0.82 1" specular="0.48" shininess="0.36" />
+  <texture name="wrist_mask" type="2d" file="../cameras/textures/mask.png" />
+  <mesh name="wrist_details_d405_mask" file="cameras/meshes/textured/d405_mask.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_d405_camera_link_1_0_mat" texture="wrist_mask" rgba="1 1 1 1" specular="0.22" shininess="0.78" />
+  <mesh name="wrist_details_d405_barrel" file="cameras/meshes/details/d405_barrel.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d405_camera_link_2_0_mat" rgba="0.13 0.14 0.16 1" specular="0.26" shininess="0.47" />
+  <mesh name="wrist_details_d405_trim" file="cameras/meshes/details/d405_trim.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d405_camera_link_3_0_mat" rgba="0.32 0.35 0.38 1" specular="0.55" shininess="0.48" />
+  <mesh name="wrist_details_d405_pupil" file="cameras/meshes/details/d405_pupil.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d405_camera_link_4_0_mat" rgba="0.018 0.026 0.041 1" specular="0.32" shininess="0.75" />
+  <texture name="wrist_glass" type="2d" file="../cameras/textures/glass.png" />
+  <mesh name="wrist_details_d405_glass" file="cameras/meshes/textured/d405_glass.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_d405_camera_link_5_0_mat" texture="wrist_glass" rgba="1 1 1 1" specular="0.85" shininess="0.72" />
   <mesh name="wrist_mounts_D435_Gemini2_Mount" file="cameras/meshes/mounts/D435_Gemini2_Mount.stl" scale="0.001 0.001 0.001" />
-  <material name="wrist_d435i_camera_mount_link_0_0_mat" rgba="0.035 0.035 0.04 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_mount_link_0_0_mat" rgba="0.15 0.155 0.165 0" specular="0.18" shininess="0.34" />
+  <mesh name="wrist_details_d435i_mount_black" file="cameras/meshes/details/d435i_mount_black.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_mount_link_1_0_mat" rgba="0.15 0.155 0.165 0" specular="0.18" shininess="0.34" />
+  <mesh name="wrist_details_d435i_mount_fastener" file="cameras/meshes/details/d435i_mount_fastener.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_mount_link_2_0_mat" rgba="0.53 0.55 0.57 0" specular="0.65" shininess="0.52" />
+  <mesh name="wrist_details_d435i_mount_drive" file="cameras/meshes/details/d435i_mount_drive.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_mount_link_3_0_mat" rgba="0.085 0.09 0.1 0" specular="0.15" shininess="0.36" />
   <mesh name="wrist_d435i_body_00" file="cameras/meshes/d435i/wrist_d435i_body_00.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_0_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_0_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_01" file="cameras/meshes/d435i/wrist_d435i_body_01.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_1_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_1_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_02" file="cameras/meshes/d435i/wrist_d435i_body_02.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_2_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_2_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_03" file="cameras/meshes/d435i/wrist_d435i_body_03.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_3_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_3_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_04" file="cameras/meshes/d435i/wrist_d435i_body_04.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_4_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_4_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_05" file="cameras/meshes/d435i/wrist_d435i_body_05.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_5_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_5_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_06" file="cameras/meshes/d435i/wrist_d435i_body_06.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_6_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_6_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_07" file="cameras/meshes/d435i/wrist_d435i_body_07.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_7_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_7_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_08" file="cameras/meshes/d435i/wrist_d435i_body_08.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_8_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_8_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_09" file="cameras/meshes/d435i/wrist_d435i_body_09.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_9_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_9_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_10" file="cameras/meshes/d435i/wrist_d435i_body_10.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_10_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_10_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_11" file="cameras/meshes/d435i/wrist_d435i_body_11.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_11_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_11_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_12" file="cameras/meshes/d435i/wrist_d435i_body_12.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_12_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_12_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_13" file="cameras/meshes/d435i/wrist_d435i_body_13.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_13_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_13_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_14" file="cameras/meshes/d435i/wrist_d435i_body_14.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_14_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_14_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_15" file="cameras/meshes/d435i/wrist_d435i_body_15.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_15_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_15_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_16" file="cameras/meshes/d435i/wrist_d435i_body_16.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_16_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_16_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_17" file="cameras/meshes/d435i/wrist_d435i_body_17.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_17_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_17_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_d435i_body_18" file="cameras/meshes/d435i/wrist_d435i_body_18.stl" scale="1 1 1" />
-  <material name="wrist_d435i_camera_link_0_18_mat" rgba="0.74902 0.74902 0.74902 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_d435i_camera_link_0_18_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
+  <mesh name="wrist_details_d435i_mask" file="cameras/meshes/textured/d435i_mask.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_link_1_0_mat" texture="wrist_mask" rgba="1 1 1 0" specular="0.22" shininess="0.78" />
+  <mesh name="wrist_details_d435i_barrel" file="cameras/meshes/details/d435i_barrel.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_link_2_0_mat" rgba="0.13 0.14 0.16 0" specular="0.26" shininess="0.47" />
+  <mesh name="wrist_details_d435i_trim" file="cameras/meshes/details/d435i_trim.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_link_3_0_mat" rgba="0.32 0.35 0.38 0" specular="0.55" shininess="0.48" />
+  <mesh name="wrist_details_d435i_pupil" file="cameras/meshes/details/d435i_pupil.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_link_4_0_mat" rgba="0.018 0.026 0.041 0" specular="0.32" shininess="0.75" />
+  <mesh name="wrist_details_d435i_glass" file="cameras/meshes/textured/d435i_glass.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_link_5_0_mat" texture="wrist_glass" rgba="1 1 1 0" specular="0.85" shininess="0.72" />
+  <texture name="wrist_projector" type="2d" file="../cameras/textures/projector.png" />
+  <mesh name="wrist_details_d435i_projector" file="cameras/meshes/textured/d435i_projector.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_d435i_camera_link_6_0_mat" texture="wrist_projector" rgba="1 1 1 0" specular="0.64" shininess="0.62" />
   <mesh name="wrist_gemini2_base_link" file="cameras/meshes/gemini2/base_link.STL" scale="1 1 1" />
-  <material name="wrist_gemini2_camera_link_0_0_mat" rgba="0.792156862745 0.819607843137 0.933333333333 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_gemini2_camera_link_0_0_mat" rgba="0.26 0.27 0.3 0" specular="0.38" shininess="0.44" />
+  <mesh name="wrist_details_gemini2_mask" file="cameras/meshes/textured/gemini2_mask.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_gemini2_camera_link_1_0_mat" texture="wrist_mask" rgba="1 1 1 0" specular="0.22" shininess="0.78" />
+  <mesh name="wrist_details_gemini2_barrel" file="cameras/meshes/details/gemini2_barrel.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_gemini2_camera_link_2_0_mat" rgba="0.13 0.14 0.16 0" specular="0.26" shininess="0.47" />
+  <mesh name="wrist_details_gemini2_trim" file="cameras/meshes/details/gemini2_trim.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_gemini2_camera_link_3_0_mat" rgba="0.32 0.35 0.38 0" specular="0.55" shininess="0.48" />
+  <mesh name="wrist_details_gemini2_pupil" file="cameras/meshes/details/gemini2_pupil.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_gemini2_camera_link_4_0_mat" rgba="0.018 0.026 0.041 0" specular="0.32" shininess="0.75" />
+  <mesh name="wrist_details_gemini2_glass" file="cameras/meshes/textured/gemini2_glass.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_gemini2_camera_link_5_0_mat" texture="wrist_glass" rgba="1 1 1 0" specular="0.85" shininess="0.72" />
+  <mesh name="wrist_details_gemini2_projector" file="cameras/meshes/textured/gemini2_projector.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_gemini2_camera_link_6_0_mat" texture="wrist_projector" rgba="1 1 1 0" specular="0.64" shininess="0.62" />
+  <mesh name="wrist_details_gemini2_silver" file="cameras/meshes/details/gemini2_silver.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_gemini2_camera_link_7_0_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
   <mesh name="wrist_gemini2_camera_botter_screw_frame" file="cameras/meshes/gemini2/camera_botter_screw_frame.STL" scale="1 1 1" />
   <material name="wrist_gemini2_camera_botter_screw_frame_0_0_mat" rgba="0.792156862745 0.819607843137 0.933333333333 0" specular="0.35" shininess="0.5" />
   <mesh name="wrist_gemini2_camera_infra1_frame" file="cameras/meshes/gemini2/camera_infra1_frame.STL" scale="1 1 1" />
@@ -52,19 +103,44 @@
   <mesh name="wrist_gemini2_camera_infra1_optical_frame" file="cameras/meshes/gemini2/camera_infra1_optical_frame.STL" scale="1 1 1" />
   <material name="wrist_gemini2_camera_right_ir_optical_frame_0_0_mat" rgba="0.792156862745 0.819607843137 0.933333333333 0" specular="0.35" shininess="0.5" />
   <mesh name="wrist_gemini2_camera_color_frame" file="cameras/meshes/gemini2/camera_color_frame.STL" scale="1 1 1" />
-  <material name="wrist_gemini2_camera_color_frame_0_0_mat" rgba="0.792156862745 0.819607843137 0.933333333333 0" specular="0.35" shininess="0.5" />
   <material name="wrist_gemini2_camera_color_optical_frame_0_0_mat" rgba="0.792156862745 0.819607843137 0.933333333333 0" specular="0.35" shininess="0.5" />
   <mesh name="wrist_gemini2_camera_depth_frame" file="cameras/meshes/gemini2/camera_depth_frame.STL" scale="1 1 1" />
   <material name="wrist_gemini2_camera_left_ir_frame_0_0_mat" rgba="0.792156862745 0.819607843137 0.933333333333 0" specular="0.35" shininess="0.5" />
   <material name="wrist_gemini2_camera_left_ir_optical_frame_0_0_mat" rgba="0.792156862745 0.819607843137 0.933333333333 0" specular="0.35" shininess="0.5" />
   <material name="wrist_gemini2_camera_depth_frame_0_0_mat" rgba="0.792156862745 0.819607843137 0.933333333333 0" specular="0.35" shininess="0.5" />
-  <material name="wrist_gemini2_camera_mount_link_0_0_mat" rgba="0.035 0.035 0.04 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_gemini2_camera_mount_link_0_0_mat" rgba="0.15 0.155 0.165 0" specular="0.18" shininess="0.34" />
+  <material name="wrist_gemini2_camera_mount_link_1_0_mat" rgba="0.15 0.155 0.165 0" specular="0.18" shininess="0.34" />
+  <material name="wrist_gemini2_camera_mount_link_2_0_mat" rgba="0.53 0.55 0.57 0" specular="0.65" shininess="0.52" />
+  <material name="wrist_gemini2_camera_mount_link_3_0_mat" rgba="0.085 0.09 0.1 0" specular="0.15" shininess="0.36" />
   <mesh name="wrist_mounts_UVC32_mount" file="cameras/meshes/mounts/UVC32_mount.stl" scale="0.001 0.001 0.001" />
-  <material name="wrist_uvc32_camera_mount_link_0_0_mat" rgba="0.035 0.035 0.04 0" specular="0.35" shininess="0.5" />
-  <mesh name="wrist_uvc32_board" file="cameras/meshes/uvc32/board.stl" scale="0.001 0.001 0.001" />
-  <material name="wrist_uvc32_camera_link_0_0_mat" rgba="0.06 0.32 0.14 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_uvc32_camera_mount_link_0_0_mat" rgba="0.15 0.155 0.165 0" specular="0.18" shininess="0.34" />
+  <mesh name="wrist_details_uvc32_mount_fastener" file="cameras/meshes/details/uvc32_mount_fastener.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_mount_link_1_0_mat" rgba="0.53 0.55 0.57 0" specular="0.65" shininess="0.52" />
+  <mesh name="wrist_details_uvc32_mount_drive" file="cameras/meshes/details/uvc32_mount_drive.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_mount_link_2_0_mat" rgba="0.085 0.09 0.1 0" specular="0.15" shininess="0.36" />
+  <texture name="wrist_board" type="2d" file="../cameras/textures/board.png" />
+  <mesh name="wrist_uvc32_board" file="cameras/meshes/textured/board.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_0_0_mat" texture="wrist_board" rgba="1 1 1 0" specular="0.17" shininess="0.38" />
   <mesh name="wrist_uvc32_lens" file="cameras/meshes/uvc32/lens.stl" scale="0.001 0.001 0.001" />
-  <material name="wrist_uvc32_camera_link_1_0_mat" rgba="0.035 0.035 0.04 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_uvc32_camera_link_1_0_mat" rgba="0.13 0.14 0.16 0" specular="0.26" shininess="0.47" />
   <mesh name="wrist_uvc32_glass" file="cameras/meshes/uvc32/glass.stl" scale="0.001 0.001 0.001" />
-  <material name="wrist_uvc32_camera_link_2_0_mat" rgba="0.04 0.14 0.22 0" specular="0.35" shininess="0.5" />
+  <material name="wrist_uvc32_camera_link_2_0_mat" rgba="0.13 0.14 0.16 0" specular="0.26" shininess="0.47" />
+  <mesh name="wrist_details_uvc32_gold" file="cameras/meshes/details/uvc32_gold.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_3_0_mat" rgba="0.77 0.55 0.36 0" specular="0.47" shininess="0.51" />
+  <mesh name="wrist_details_uvc32_fastener" file="cameras/meshes/details/uvc32_fastener.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_4_0_mat" rgba="0.53 0.55 0.57 0" specular="0.65" shininess="0.52" />
+  <mesh name="wrist_details_uvc32_drive" file="cameras/meshes/details/uvc32_drive.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_5_0_mat" rgba="0.085 0.09 0.1 0" specular="0.15" shininess="0.36" />
+  <mesh name="wrist_details_uvc32_barrel" file="cameras/meshes/details/uvc32_barrel.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_6_0_mat" rgba="0.13 0.14 0.16 0" specular="0.26" shininess="0.47" />
+  <mesh name="wrist_details_uvc32_trim" file="cameras/meshes/details/uvc32_trim.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_7_0_mat" rgba="0.32 0.35 0.38 0" specular="0.55" shininess="0.48" />
+  <mesh name="wrist_details_uvc32_pupil" file="cameras/meshes/details/uvc32_pupil.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_8_0_mat" rgba="0.018 0.026 0.041 0" specular="0.32" shininess="0.75" />
+  <mesh name="wrist_details_uvc32_glass" file="cameras/meshes/textured/uvc32_glass.obj" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_9_0_mat" texture="wrist_glass" rgba="1 1 1 0" specular="0.85" shininess="0.72" />
+  <mesh name="wrist_details_uvc32_silver" file="cameras/meshes/details/uvc32_silver.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_10_0_mat" rgba="0.78 0.8 0.82 0" specular="0.48" shininess="0.36" />
+  <mesh name="wrist_details_uvc32_ceramic" file="cameras/meshes/details/uvc32_ceramic.stl" scale="0.001 0.001 0.001" />
+  <material name="wrist_uvc32_camera_link_11_0_mat" rgba="0.83 0.81 0.72 0" specular="0.15" shininess="0.4" />
 </mujocoinclude>

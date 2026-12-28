@@ -7,7 +7,7 @@
   </strong>
 </p>
 
-`Rebot_Arm_description/` 汇总了 B601-RS 与 B601-DM 当前使用的 URDF、MJCF、STL，以及 32×32 UVC、D405、D435i、Gemini 2 腕部相机装配资源，供 Web、RViz、ROS 2、MuJoCo 或其他机器人项目复用。
+`Rebot_Arm_description/` 汇总了 B601-RS 与 B601-DM 当前使用的 URDF、MJCF、STL，以及 32×32 UVC（ET-S231）、D405、D435i、Gemini 2 腕部相机装配资源，供 Web、RViz、ROS 2、MuJoCo 或其他机器人项目复用。
 
 [B601-RS 模型与示例](RS/README_zh.md) · [B601-DM 模型](DM/README_zh.md) · [独立相机装配](Camera/README.md)
 
@@ -28,6 +28,7 @@ Rebot_Arm_description/
 │   ├── images/               # MuJoCo screenshots
 │   ├── urdf/                 # UVC32 / D405 / D435i / Gemini 2 相机装配 URDF
 │   ├── meshes/               # 支架、相机本体 STL / Collada
+│   ├── textures/             # 光学表面和 ET-S231 板卡贴图
 │   ├── source/               # 上游装配和厂家 Xacro
 │   ├── source.json           # 来源版本和文件哈希
 │   ├── licenses/
@@ -40,7 +41,7 @@ Rebot_Arm_description/
 │   ├── meshes/
 │   │   ├── visual/           # 42 个按装配树分色的 STL
 │   │   └── collision/        # 机械臂、夹爪、相机凸包 XML
-│   ├── cameras/              # RS 自带的四款腕部装配与 32 个 STL
+│   ├── cameras/              # 四款腕部装配、STL / OBJ 网格和贴图
 │   ├── tools/                # 导出、加载和碰撞复核
 │   ├── tests/                # 机构、抓放、相机和导出回归
 │   ├── images/
@@ -194,7 +195,7 @@ python3 Rebot_Arm_description/tools/verify_models.py
 python3 Rebot_Arm_description/tools/verify_models.py --mujoco
 ```
 
-基础检查覆盖模型哈希、URDF 网格、嵌套 MJCF 引用、质量、惯量、关节范围和夹爪联动。添加 `--mujoco` 后会加载全部六个入口，每个仿真 200 步并检查状态。
+基础检查覆盖模型哈希、URDF 网格、嵌套 MJCF 引用、贴图、质量、惯量、关节范围和夹爪联动。还会逐一核对独立相机包与 RS 内四款相机的装配和预览图。添加 `--mujoco` 后会加载全部六个入口，每个仿真 200 步并检查状态。
 
 ## 修改与同步规则
 

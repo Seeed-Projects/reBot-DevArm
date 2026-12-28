@@ -4,7 +4,7 @@
 
 ![B601-RS with STEP assembly finishes, black base plate, silver trim and wrist camera](images/rs-step.png)
 
-Copy the complete `RS/` directory to use the model on its own. URDF and MJCF share 42 arm meshes. The wrist cameras add 32 STL files. The ready-to-load models work without ROS or CAD tools.
+Copy the complete `RS/` directory to use the model on its own. URDF and MJCF share 42 arm meshes. The camera assemblies include 67 STL meshes, 10 textured OBJ meshes and four PNG textures. The ready-to-load models work without ROS or CAD tools.
 
 | Task | Entry point | What to expect |
 | --- | --- | --- |
@@ -35,11 +35,13 @@ mj.mj_forward(model, data)
 print(data.site("tcp").xpos, data.joint("pinion_joint").qpos[0])
 ```
 
-`select()` accepts `d405`, `d435i`, `gemini2` and `uvc32`. See the [mounting frames and assembly images](cameras/README.md). UVC32 uses a schematic board. Calibrate the optical parameters on the device.
+`select()` accepts `d405`, `d435i`, `gemini2` and `uvc32`. See the [mounting frames and assembly images](cameras/README.md). UVC32 models the ET-S231 board on the official mount. Calibrate the optical parameters on the device.
 
 ## Joint frames and limits
 
 The mounting-hole pattern in the [official STEP assembly](../../hardware/reBot_B601_RS/reBot_B601_RS_v1.0_20260625.step) defines the base XY origin. J1 rotates about −Z through `(0, 0, 75) mm`. The previous axis was about 1.045 mm off the motor centre. The corrected frame includes the transformed `link1` centre of mass, J2 origin and local meshes. Measured masses and inertia tensors about the centres of mass are unchanged. J2–J6 use the refined assembly dimensions and rotations. Both formats set the J2 and J3 lower limits to 0 rad.
+
+In the v1.0 STEP assembly, four holes on the negative-Z `link2` plate (`2-LINK-2_3`) sit 11 mm below their screw axes. The [exporter](tools/rs_geometry.py) turns this plate 180° about the STEP Z axis through the midpoint between J2 and J3 before building the visual and collision meshes. The printed cover and opposite plate stay in place. The correction is skipped for an aligned plate. The [regression test](tests/test_joint_frames.py) checks both hole patterns, the cover fit and the collision surfaces.
 
 - At zero joint angles the TCP is at `(301.710, 0, 217.746134) mm` in the base frame. Recheck saved Cartesian targets and hand–eye calibration, particularly for large J1 rotations.
 - URDF mass totals 6.5503 kg. Each 55.9 g finger includes 43.9 g of metal and 12.0 g of printed parts. MuJoCo splits the existing 1 g of numerical proxy mass evenly between the coupler and the pinion.

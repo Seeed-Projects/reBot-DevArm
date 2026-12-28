@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rebotarm_rs_uvc32">
-  <!--Official STEP bracket; generic board/lens are schematic, not calibrated.-->
+  <!--Official STEP bracket; ET-S231 board, nominal lens core, not calibrated.-->
   <link name="gripper_end" />
   <link name="camera_mount_link">
     <visual>
@@ -8,7 +8,7 @@
         <mesh filename="package://uvc32_description/meshes/mounts/UVC32_mount.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="camera_mount_link_uvc32_1">
-        <color rgba="0.7 0.73 0.75 1" />
+        <color rgba="0.15 0.155 0.165 1" />
       </material>
     </visual>
   </link>
@@ -23,7 +23,7 @@
         <mesh filename="package://uvc32_description/meshes/uvc32/board.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="camera_link_uvc32_1">
-        <color rgba="0.06 0.32 0.14 1" />
+        <color rgba="0.1 0.105 0.12 1" />
       </material>
     </visual>
     <visual>

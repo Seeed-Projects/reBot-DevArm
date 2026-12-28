@@ -68,6 +68,29 @@ def test_switch_preserves_simulation_and_uses_urdf_optical_frame(scene, name):
     assert mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_MESH, "d405_wrist_mount") == -1
 
 
+def test_front_details_stay_behind_rgb_near_plane(scene):
+    model, data, cameras = scene
+    near = model.vis.map.znear * model.stat.extent
+    for name in CAMERA_MODELS:
+        cameras.select(name)
+        mujoco.mj_forward(model, data)
+        eye = data.cam_xpos[cameras.camera_id]
+        forward = -data.cam_xmat[cameras.camera_id].reshape(3, 3)[:, 2]
+        details = set()
+        for i in cameras.geoms[name]:
+            mesh = model.mesh(model.geom_dataid[i])
+            # Only surfaces on the camera body must stay entirely behind the
+            # near plane. The bracket extends down toward the gripper.
+            if "camera_link_" not in model.geom(i).name or not mesh.name.startswith("wrist_details_"):
+                continue
+            details.add(mesh.name)
+            start = mesh.vertadr[0]
+            vertices = model.mesh_vert[start:start + mesh.vertnum[0]]
+            world = vertices @ data.geom_xmat[i].reshape(3, 3).T + data.geom_xpos[i]
+            assert ((world - eye) @ forward).max() < near, mesh.name
+        assert f"wrist_details_{name}_glass" in details
+
+
 def test_invalid_selection_preserves_previous_camera(scene):
     model, _, cameras = scene
     cameras.select("gemini2")

@@ -1,6 +1,6 @@
 """Export the RS MJCF from the shared mechanism, finishes and STEP manifest."""
 import argparse
-from math import cos, sin
+from math import copysign, cos, pi, sin, sqrt
 from xml.etree import ElementTree as ET
 
 from rs_model import MANIFEST, MJCF, RSModel, description, read_json, sync_files, visual_path
@@ -11,9 +11,15 @@ INERTIA_ORDER = ("ixx", "iyy", "izz", "ixy", "ixz", "iyz")
 
 def pose(joint):
     """Keep the source translation and convert fixed-axis XYZ angles to MuJoCo wxyz."""
-    x, y, z = (float(value) / 2 for value in joint["rpy"].split())
-    cx, cy, cz = cos(x), cos(y), cos(z)
-    sx, sy, sz = sin(x), sin(y), sin(z)
+    def half_angle(angle):
+        # Exact quarter turns have equal component magnitudes. libm can
+        # round sin(pi/4) and cos(pi/4) a bit apart on different platforms.
+        if abs(angle) == pi / 2:
+            return sqrt(.5), copysign(sqrt(.5), angle)
+        return cos(angle / 2), sin(angle / 2)
+
+    x, y, z = map(float, joint["rpy"].split())
+    (cx, sx), (cy, sy), (cz, sz) = map(half_angle, (x, y, z))
     quat = (cx*cy*cz + sx*sy*sz, sx*cy*cz - cx*sy*sz,
             cx*sy*cz + sx*cy*sz, cx*cy*sz - sx*sy*cz)
 
