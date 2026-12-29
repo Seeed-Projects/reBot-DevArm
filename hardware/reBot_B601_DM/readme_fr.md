@@ -116,7 +116,7 @@ Les supports de caméra au poignet B601 sont communs aux **B601-RS et B601-DM**.
 | Liaison droite bras supérieur-bras inférieur | <img src="./Metal_Parts/images/02_Lower_Upper_Link_R.png" width="80"> | 02_Lower_Upper_Link_R.step | Alliage d’aluminium 5052 | 1 | CNC | |
 | Liaison gauche bras inférieur-poignet | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_L.png" width="80"> | 02_Lower_Wrist_Link_L.step | Alliage d’aluminium 5052 | 1 | CNC | |
 | Liaison droite bras inférieur-poignet | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_R.png" width="80"> | 02_Lower_Wrist_Link_R.step | Alliage d’aluminium 5052 | 1 | CNC | |
-| Raccord de pignon | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | 02_Gear_Connector.step | Alliage d’aluminium 5052 | 1 | CNC | |
+| Raccord de pignon | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | [`02_Gear_Connector.step`](./Metal_Parts/02_Gear_Connector.step) | Alliage d’aluminium 5052 | 1 | CNC | Dans l’ancienne nomenclature, `02-8MM.png` illustrait ce raccord. L’assemblage v1.1 ne comporte qu’un seul raccord de pignon. |
 | Rack | <img src="./Metal_Parts/images/Rack.png" width="80"> | 02_Rack.step | Alliage d’aluminium 5052 | 2 | CNC | |
 | Liaison 1 | <img src="./Metal_Parts/images/Link1.png" width="80"> | 03_Link1.step | Alliage d’aluminium 5052 | 1 | CNC + tôlerie | |
 | Liaison 2 | <img src="./Metal_Parts/images/Link2.png" width="80"> | 03_Link2.step | Alliage d’aluminium 5052 | 2 | CNC + tôlerie | |

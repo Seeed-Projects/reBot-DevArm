@@ -116,7 +116,7 @@ The B601 wrist camera mounts are shared by **B601-RS and B601-DM**. Models, prev
 | Upper-Lower Arm Link Right | <img src="./Metal_Parts/images/02_Lower_Upper_Link_R.png" width="80"> | 02_Lower_Upper_Link_R.step | Aluminum Alloy 5052 | 1 | CNC | |
 | Lower Arm-Wrist Link Left | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_L.png" width="80"> | 02_Lower_Wrist_Link_L.step | Aluminum Alloy 5052 | 1 | CNC | |
 | Lower Arm-Wrist Link Right | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_R.png" width="80"> | 02_Lower_Wrist_Link_R.step | Aluminum Alloy 5052 | 1 | CNC | |
-| Gear Connector | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | 02_Gear_Connector.step | Aluminum Alloy 5052 | 1 | CNC | |
+| Gear Connector | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | [`02_Gear_Connector.step`](./Metal_Parts/02_Gear_Connector.step) | Aluminum Alloy 5052 | 1 | CNC | Earlier parts lists used `02-8MM.png` as the preview for this connector. The v1.1 assembly uses one gear connector in total. |
 | Rack | <img src="./Metal_Parts/images/Rack.png" width="80"> | 02_Rack.step | Aluminum Alloy 5052 | 2 | CNC | |
 | Link 1 | <img src="./Metal_Parts/images/Link1.png" width="80"> | 03_Link1.step | Aluminum Alloy 5052 | 1 | CNC + Sheet Metal | |
 | Link 2 | <img src="./Metal_Parts/images/Link2.png" width="80"> | 03_Link2.step | Aluminum Alloy 5052 | 2 | CNC + Sheet Metal | |
