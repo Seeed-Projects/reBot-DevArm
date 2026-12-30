@@ -17,6 +17,28 @@ def dm(request):
     return mj.MjModel.from_xml_path(str(DM / f"mjcf/rebotarm_b601_{request.param}.xml"))
 
 
+def test_dm_gripper_mass_properties(dm):
+    # The measured 500 g includes both fingers. The pinion is a numerical follower.
+    assert dm.body("end_link").subtreemass[0] == pytest.approx(.500, abs=1e-7)
+    robot = ET.parse(DM / "urdf/ReBot_Arm_DM.urdf")
+    for name in ("end_link", "finger_left_link", "finger_right_link"):
+        body = dm.body(name)
+        ref = robot.find(f"./link[@name='{name}']/inertial")
+        assert body.mass[0] == pytest.approx(float(ref.find("mass").get("value")))
+        np.testing.assert_allclose(body.ipos, np.fromstring(ref.find("origin").get("xyz"), sep=" "))
+
+        # MuJoCo diagonalizes fullinertia at compile time. Rotate it back to link axes.
+        rotation = np.empty(9)
+        mj.mju_quat2Mat(rotation, body.iquat)
+        rotation = rotation.reshape(3, 3)
+        tensor = rotation @ np.diag(body.inertia) @ rotation.T
+        inertia = ref.find("inertia")
+        keys = ("ixx", "iyy", "izz", "ixy", "ixz", "iyz")
+        xx, yy, zz, xy, xz, yz = (float(inertia.get(k)) for k in keys)
+        expected = [[xx, xy, xz], [xy, yy, yz], [xz, yz, zz]]
+        np.testing.assert_allclose(tensor, expected, atol=1e-10)
+
+
 def test_dm_transmission(dm):
     robot = ET.parse(DM / "urdf/ReBot_Arm_DM.urdf")
     pinion = robot.find("./link[@name='gripper_pinion']")

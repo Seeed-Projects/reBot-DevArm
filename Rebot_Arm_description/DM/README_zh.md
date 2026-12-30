@@ -62,6 +62,8 @@ data.joint("pinion_joint").qpos[0] = travel * model.equality("rack_pinion").data
 mj.mj_forward(model, data)
 ```
 
-掌部已计入齿轮质量。用 Pinocchio 做动力学计算时，可用 `pin.buildReducedModel` 锁定零质量从动关节，或将 DM 的 URDF 路径传给 [`load_robot_model`](../RS/tools/pinocchio_model.py)，保留机械臂六轴和两侧滑块。
+URDF、彩色版和单色 STL 版的**夹爪总质量均为 500 g**。掌部含齿轮共 388.2 g，左右夹指各 55.9 g。三个模型的质心和完整惯量张量一致，可用 [`verify_models.py`](../tools/verify_models.py) 校验。
+
+用 Pinocchio 做动力学计算时，可用 `pin.buildReducedModel` 锁定零质量从动关节，或将 DM 的 URDF 路径传给 [`load_robot_model`](../RS/tools/pinocchio_model.py)，保留机械臂六轴和两侧滑块。
 
 安装 NumPy 和 SciPy 后，在 `Rebot_Arm_description/` 运行 `python3 tools/build_dm_gripper.py --check`，可校验掌部分件及两侧交叉齿条。重建时使用包内网格和 `RS/tools/` 中的共用齿形算法。

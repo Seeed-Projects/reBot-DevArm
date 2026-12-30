@@ -50,34 +50,45 @@ def verify_rs_transmission(urdf, mjcf):
             raise ValueError(f'Expected a 0.5 g RS transmission proxy: {name}')
 
 
-def verify_rs_inertials(arm):
-    urdf = ET.parse(arm / 'urdf/ReBot_Arm_RS.urdf')
-    mjcf = ET.parse(arm / 'mjcf/rs_arm.xml')
-    verify_rs_transmission(urdf, mjcf)
-    for link in urdf.findall('link'):
-        name = link.attrib['name']
-        if name == 'gripper_pinion':
-            continue  # validated as a passive follower above
-        expected = link.find('inertial')
+def verify_link_inertials(urdf, mjcf, names, model):
+    """Compare mass, center of mass and the six tensor entries in MJCF order."""
+    for name in names:
+        expected = urdf.find(f'./link[@name="{name}"]/inertial')
         actual = mjcf.find(f'.//body[@name="{name}"]/inertial')
-        if actual is None:
-            raise ValueError(f'Missing RS MJCF inertial: {name}')
+        if expected is None or actual is None:
+            raise ValueError(f'Missing URDF or MJCF inertial in {model}: {name}')
         tensor = expected.find('inertia').attrib
         expected_values = [
             float(expected.find('mass').attrib['value']),
-            *map(float, expected.find('origin').attrib['xyz'].split()),
+            *vector(expected.find('origin'), 'xyz'),
             *(float(tensor[key]) for key in ('ixx', 'iyy', 'izz', 'ixy', 'ixz', 'iyz')),
         ]
-        values = [float(actual.attrib['mass']), *map(float, actual.attrib['pos'].split())]
+        values = [float(actual.attrib['mass']), *vector(actual, 'pos')]
         if 'fullinertia' in actual.attrib:
-            values.extend(map(float, actual.attrib['fullinertia'].split()))
+            values.extend(vector(actual, 'fullinertia'))
         else:
-            values.extend([*map(float, actual.attrib['diaginertia'].split()), 0.0, 0.0, 0.0])
+            values.extend([*vector(actual, 'diaginertia'), 0.0, 0.0, 0.0])
         if len(values) != len(expected_values) or not all(
             math.isclose(a, b, rel_tol=0.0, abs_tol=1e-8)
             for a, b in zip(expected_values, values)
         ):
-            raise ValueError(f'RS URDF and MJCF inertials differ: {name}')
+            raise ValueError(f'URDF and MJCF inertials differ in {model}: {name}')
+
+
+def verify_dm_gripper_inertials(arm):
+    urdf = ET.parse(arm / 'urdf/ReBot_Arm_DM.urdf')
+    names = ('end_link', 'finger_left_link', 'finger_right_link')
+    for filename in ('rebotarm_b601_colored.xml', 'rebotarm_b601_stl.xml'):
+        verify_link_inertials(urdf, ET.parse(arm / 'mjcf' / filename), names, filename)
+
+
+def verify_rs_inertials(arm):
+    urdf = ET.parse(arm / 'urdf/ReBot_Arm_RS.urdf')
+    mjcf = ET.parse(arm / 'mjcf/rs_arm.xml')
+    verify_rs_transmission(urdf, mjcf)
+    # The passive follower is already accounted for in the palm.
+    names = [link.get('name') for link in urdf.findall('link') if link.get('name') != 'gripper_pinion']
+    verify_link_inertials(urdf, mjcf, names, 'rs_arm.xml')
     for i in range(1, 7):
         name = f'joint{i}'
         joint = urdf.find(f"./joint[@name='{name}']")
@@ -186,6 +197,7 @@ def verify(description, simulate=False):
                     contained(base, model.parent / texturedir / texture.attrib['file'])
             models.append(model)
     verify_rs_inertials(description / 'RS')
+    verify_dm_gripper_inertials(description / 'DM')
     if simulate:
         import mujoco
         import numpy as np

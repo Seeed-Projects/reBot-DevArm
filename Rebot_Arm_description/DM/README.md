@@ -62,6 +62,8 @@ data.joint("pinion_joint").qpos[0] = travel * model.equality("rack_pinion").data
 mj.mj_forward(model, data)
 ```
 
-The palm already includes the gear mass. For Pinocchio dynamics, lock the massless follower with `pin.buildReducedModel` or pass the DM URDF path to [`load_robot_model`](../RS/tools/pinocchio_model.py) to retain six axes and two slides.
+The URDF and both mesh-based MuJoCo models use a **500 g gripper assembly**. The palm accounts for 388.2 g including the gear, and each finger accounts for 55.9 g. The centers of mass and full inertia tensors match across these models. Check them with [`verify_models.py`](../tools/verify_models.py).
+
+For Pinocchio dynamics, lock the massless follower with `pin.buildReducedModel` or pass the DM URDF path to [`load_robot_model`](../RS/tools/pinocchio_model.py) to retain six axes and two slides.
 
 From `Rebot_Arm_description/`, run `python3 tools/build_dm_gripper.py --check` with NumPy and SciPy to verify the split palm and both crossed racks. Rebuilding uses the packaged meshes and the shared tooth profile in `RS/tools/`.
