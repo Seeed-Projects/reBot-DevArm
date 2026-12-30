@@ -98,7 +98,9 @@ def test_dynamic_transmission(filename, model):
             predicted = data.joint("pinion_joint").qpos[0] / ratio
             for rack in slides:
                 travel = data.joint(rack).qpos[0]
-                assert abs(predicted - travel) < .00015
+                # The two visible racks must stay within the tooth clearance.
+                tolerance = .00015 if rack == "joint7" else .00002
+                assert abs(predicted - travel) < tolerance
                 assert -.00015 <= travel <= .05015
         assert data.joint("joint_left").qpos[0] == pytest.approx(target, abs=.00005)
 

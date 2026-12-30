@@ -39,7 +39,9 @@
     <mesh name="link6_hardware_black_mesh" file="visual/colored_link6_hardware_black.stl"/>
     <mesh name="link6_matte_black_mesh" file="visual/colored_link6_matte_black.stl"/>
 
-    <mesh name="gripper_base_hardware_black_mesh" file="visual/colored_gripper_base_hardware_black.stl"/>
+    <mesh name="gripper_pinion_mesh" file="visual/colored_gripper_pinion_seeed_yellow.stl"/>
+    <mesh name="gripper_rotor_mesh" file="visual/colored_gripper_rotor_seeed_yellow.stl"/>
+    <mesh name="gripper_pinion_hardware_mesh" file="visual/colored_gripper_pinion_hardware_black.stl"/>
     <mesh name="gripper_base_metal_mesh" file="visual/colored_gripper_base_metal.stl"/>
     <mesh name="gripper_base_seeed_yellow_mesh" file="visual/colored_gripper_base_seeed_yellow.stl"/>
     <mesh name="finger_left_body_mesh" file="visual/colored_left_finger_finger_black.stl"/>
@@ -176,10 +178,9 @@
 
                   <body name="end_link" pos="0 0 0.15539" quat="0.0000327579 0.7071080791 -0.0000327581 0.7071054818">
                     <inertial pos="-0.0737654296 -0.0000095081 0.0000070433" mass="0.5" diaginertia="0.00037354 0.00015830 0.00045353"/>
-                    <geom name="gripper_base_hardware_black_visual" type="mesh" mesh="gripper_base_hardware_black_mesh" material="gripper_hardware_black_mat"/>
                     <geom name="gripper_base_metal_visual" type="mesh" mesh="gripper_base_metal_mesh" material="gripper_base_metal_mat"/>
                     <geom name="gripper_base_seeed_yellow_visual" type="mesh" mesh="gripper_base_seeed_yellow_mesh" material="gripper_seeed_yellow_mat"/>
-                    <geom name="gripper_palm_collision" type="mesh" mesh="gripper_base_collision_mesh" rgba="0.18 0.22 0.21 0.12" contype="1" conaffinity="1" condim="6" mass="0.02" friction="1.2 0.10 0.02" solref="0.002 1" solimp="0.98 0.995 0.0005"/>
+                    <geom name="gripper_palm_collision" group="3" type="mesh" mesh="gripper_base_collision_mesh" rgba="0.18 0.22 0.21 0.12" contype="1" conaffinity="1" condim="6" mass="0.02" friction="1.2 0.10 0.02" solref="0.002 1" solimp="0.98 0.995 0.0005"/>
                     <site name="tcp" pos="-0.105 0 0" size="0.008" rgba="1 0.34 0.16 1"/>
 
                     <body name="finger_left_link" pos="0 0 0">
@@ -209,6 +210,16 @@
                       <geom name="finger_right_carriage_collision" type="mesh" mesh="finger_right_carriage_collision_mesh" rgba="0.18 0.22 0.21 0.12" contype="1" conaffinity="1" condim="6" mass="0.01" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005"/>
                       <geom name="finger_right_travel_stop_collision" type="mesh" mesh="finger_right_travel_stop_collision_mesh" rgba="0.18 0.22 0.21 0.12" contype="1" conaffinity="1" condim="6" mass="0.01" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005"/>
                     </body>
+
+                    <!-- The palm already accounts for the gear. Override the arm's
+                         default armature and damping on this passive visual joint. -->
+                    <body name="gripper_pinion" pos="-0.09070933 0 0">
+                      <joint name="pinion_joint" type="hinge" axis="-1 0 0" range="0 5.90553206725" armature="0" damping="4e-7"/>
+                      <inertial pos="0 0 0" mass="1e-8" diaginertia="2e-8 2e-8 2e-8"/>
+                      <geom name="gripper_pinion_visual" type="mesh" mesh="gripper_pinion_mesh" material="gripper_seeed_yellow_mat" mass="0"/>
+                      <geom name="gripper_rotor_visual" type="mesh" mesh="gripper_rotor_mesh" material="gripper_seeed_yellow_mat" mass="0"/>
+                      <geom name="gripper_pinion_hardware_visual" type="mesh" mesh="gripper_pinion_hardware_mesh" material="gripper_hardware_black_mat" mass="0"/>
+                    </body>
                   </body>
                 </body>
               </body>
@@ -225,4 +236,9 @@
          the gripper while preserving finger-to-object contacts. -->
     <exclude body1="finger_left_link" body2="finger_right_link"/>
   </contact>
+
+  <equality>
+    <joint name="opposed_racks" joint1="finger_right" joint2="finger_left" polycoef="0 -1 0 0 0" solref="0.003 1" solimp="0.9999 0.9999 0.001"/>
+    <joint name="rack_pinion" joint1="pinion_joint" joint2="finger_left" polycoef="0 118.110641345 0 0 0" solref="0.003 1" solimp="0.9999 0.9999 0.001"/>
+  </equality>
 </mujoco>

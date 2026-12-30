@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Source revisions and SHA-256 hashes for the distributed RS and DM models. The RS snapshot includes the STEP-aligned joints, J3 clamp fillets, corrected link2 side plate and four textured wrist cameras.",
+  "description": "Source revisions and SHA-256 hashes for the distributed RS and DM models. The RS snapshot includes the STEP-aligned joints, J3 clamp fillets, corrected link2 side plate and four textured wrist cameras. Both grippers include a phased passive pinion with visual tooth relief.",
   "retrieved": "2026-10-23",
   "base_repository": "Seeed-Projects/reBot-DevArm",
   "base_commit": "198711e167e01c3ec6f81220d2b8b9acb08c8751",
@@ -9,8 +9,8 @@
     "RS": {
       "repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
       "commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
-      "snapshot_date": "2026-12-28",
-      "snapshot_sha256": "c3c1fd02a0be48d240a1abb7808078c2a74e042e952ad392188c2810fe9fd8ff",
+      "snapshot_date": "2026-12-30",
+      "snapshot_sha256": "71b3b6cb32d08106eacac09968998012edaf25d99275361c30d5e20fc3034965",
       "snapshot_format": "SHA-256 of sorted RS file records in UTF-8: sha256, two spaces, path, LF.",
       "step": {
         "path": "hardware/reBot_B601_RS/reBot_B601_RS_v1.0_20260625.step",
@@ -52,12 +52,12 @@
     },
     {
       "path": "DM/meshes/collision/left_finger.stl",
-      "sha256": "cf8a3acbbfbcaf15e3de0663e80956a1601d3595ea451107174620e8bfcbeb5c",
+      "sha256": "82f1591dccd05709a9fd8c1c1d16d20b8164ab157d083d0dd60d7be43829971b",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/left_finger.stl",
       "source_sha256": "cf8a3acbbfbcaf15e3de0663e80956a1601d3595ea451107174620e8bfcbeb5c",
-      "transformation": "unchanged"
+      "transformation": "Keep the left finger body, carriage and stop, and take its crossed rack from right_finger.stl. Original triangles regrouped by tools/build_dm_gripper.py."
     },
     {
       "path": "DM/meshes/collision/link1.STL",
@@ -115,12 +115,12 @@
     },
     {
       "path": "DM/meshes/collision/right_finger.stl",
-      "sha256": "e4b5ebef66e0b2b3e5d6e0ab59342716cca585db94c5bd4fc95b79f21c6657ef",
+      "sha256": "6b43639b3e4ddc0401661a4bb47e3e39e7c245edf091daf19604ebee14699f73",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/right_finger.stl",
       "source_sha256": "e4b5ebef66e0b2b3e5d6e0ab59342716cca585db94c5bd4fc95b79f21c6657ef",
-      "transformation": "unchanged"
+      "transformation": "Keep the right finger body, carriage and stop, and take its crossed rack from left_finger.stl. Original triangles regrouped by tools/build_dm_gripper.py."
     },
     {
       "path": "DM/meshes/mujoco_collision/left_finger_front.stl",
@@ -240,15 +240,6 @@
       "transformation": "unchanged"
     },
     {
-      "path": "DM/meshes/visual/colored_gripper_base_hardware_black.stl",
-      "sha256": "9e89b784b7db552d5fea7c5f57a8317f4d23ace19e594bb59e18ada37471569e",
-      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
-      "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
-      "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/colored_gripper_base_hardware_black.stl",
-      "source_sha256": "9e89b784b7db552d5fea7c5f57a8317f4d23ace19e594bb59e18ada37471569e",
-      "transformation": "unchanged"
-    },
-    {
       "path": "DM/meshes/visual/colored_gripper_base_metal.stl",
       "sha256": "ac9032a968febcca070696e3f75f10d98727eb74548f1e502428a9b89ffdb187",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
@@ -259,12 +250,39 @@
     },
     {
       "path": "DM/meshes/visual/colored_gripper_base_seeed_yellow.stl",
-      "sha256": "5632650c7506d5ea9699fd7fee674c937ec764f98ce2123d80a5094d94c2e6f1",
+      "sha256": "c603d4f67381c62d0098e68219dc856f229f460cce0b7e62cea37b2ccb64a08c",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
-      "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/colored_gripper_base_seeed_yellow.stl",
-      "source_sha256": "5632650c7506d5ea9699fd7fee674c937ec764f98ce2123d80a5094d94c2e6f1",
-      "transformation": "unchanged"
+      "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/gripper_base.stl",
+      "source_sha256": "5e7b0473acaf31fc5c511a3591311e6561ad6066af8e135e21e18c096e1e7da5",
+      "transformation": "Extract the fixed rail. See tools/build_dm_gripper.py."
+    },
+    {
+      "path": "DM/meshes/visual/colored_gripper_pinion_hardware_black.stl",
+      "sha256": "8a48af22d1a426497a4135e87e12bbb12d02e6bdc3c3a073388b2e1e36e38dbe",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
+      "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
+      "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/gripper_base.stl",
+      "source_sha256": "5e7b0473acaf31fc5c511a3591311e6561ad6066af8e135e21e18c096e1e7da5",
+      "transformation": "Move the shaft fasteners into the phased pinion frame. See tools/build_dm_gripper.py."
+    },
+    {
+      "path": "DM/meshes/visual/colored_gripper_pinion_seeed_yellow.stl",
+      "sha256": "a94a5ad4fb6ed2c287bfbaf18a6d90a91a4535b1088e6a7995402b34a9e8396d",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
+      "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
+      "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/gripper_base.stl",
+      "source_sha256": "5e7b0473acaf31fc5c511a3591311e6561ad6066af8e135e21e18c096e1e7da5",
+      "transformation": "Align the pinion teeth to the closed racks in the shaft frame and relieve the visible flanks by up to 50 micrometres. See tools/build_dm_gripper.py."
+    },
+    {
+      "path": "DM/meshes/visual/colored_gripper_rotor_seeed_yellow.stl",
+      "sha256": "63b21aa98549092673be0e1cfd8f30d8b1d7979285a0bd91101808dad9c623c2",
+      "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
+      "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
+      "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/gripper_base.stl",
+      "source_sha256": "5e7b0473acaf31fc5c511a3591311e6561ad6066af8e135e21e18c096e1e7da5",
+      "transformation": "Move the rotor into the phased pinion frame. See tools/build_dm_gripper.py."
     },
     {
       "path": "DM/meshes/visual/colored_left_finger_finger_black.stl",
@@ -493,12 +511,12 @@
     },
     {
       "path": "DM/mjcf/rebotarm_b601_colored.xml",
-      "sha256": "1ab5652c61ca7f7f7feed34be6d5afcbc91ad2f812c238fed00b6b3a9ddaf63d",
+      "sha256": "2e5e18a49f7809b8f662e1d999cf31080e4b8743206a54628f24a3d9f1cec7d9",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_mujoco/models/rebotarm_b601_colored.xml",
       "source_sha256": "902fdcab1bedc970eb3046fa0f49b38f71fee712cdb79b4cbf2ed50b217c182c",
-      "transformation": "mesh reference paths only"
+      "transformation": "Local mesh references, separate fixed and rotating palm visuals, couple opposed slides and passive pinion to finger_left."
     },
     {
       "path": "DM/mjcf/rebotarm_b601_kinematic.xml",
@@ -511,12 +529,12 @@
     },
     {
       "path": "DM/mjcf/rebotarm_b601_stl.xml",
-      "sha256": "cb03448542611ff154655b97bd5bb4fcc24bcfd972fcfca9d642cd1c38c8a92f",
+      "sha256": "88d715780dc1e848edef78d0d73b9e6051d1f5e6a2cedaafed25ae7db1f4bf96",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_mujoco/models/rebotarm_b601_stl.xml",
       "source_sha256": "db5111229a4505aa1f610a8beb50ef0fff0de47579ce6fe81d2226f2532c1cc5",
-      "transformation": "mesh reference paths only"
+      "transformation": "Local mesh references, separate fixed and rotating palm visuals, couple opposed slides and passive pinion to finger_left."
     },
     {
       "path": "DM/mjcf/simple_rebotarm.xml",
@@ -1681,12 +1699,12 @@
     },
     {
       "path": "RS/meshes/visual/step_gripper_pinion_fastener_steel.stl",
-      "sha256": "7155583089eeea7fd6b7333b9588d489b11ef15b8ede4c89a83c11cf0e6bf365",
+      "sha256": "f89fb0ec3b52d74aca9fcf22c080491ce14e8bb80f53396eab3e7ef99d5bea63",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
       "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/meshes/visual/step_gripper_pinion_fastener_steel.stl",
       "source_sha256": "7155583089eeea7fd6b7333b9588d489b11ef15b8ede4c89a83c11cf0e6bf365",
-      "transformation": "unchanged"
+      "transformation": "Relieve the visible flanks of 5-GEAR-1M16C by up to 50 micrometres during STEP export. See RS/tools/rs_gripper.py."
     },
     {
       "path": "RS/meshes/visual/step_gripper_pinion_motor_black.stl",
@@ -1951,12 +1969,12 @@
     },
     {
       "path": "RS/mjcf/rs_arm.xml",
-      "sha256": "0b7402a7f6f6f5bd2277fa6ab3b60c35b4a4a34ed848d55949df7177c927a31c",
+      "sha256": "0cd12e1ae4a78be93922b9dd0bc413ca53cdf31038b8d414507381f163008ec3",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_RS",
       "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_path": "Rebot_Arm_description/RS/mjcf/rs_arm.xml",
       "source_sha256": "0b7402a7f6f6f5bd2277fa6ab3b60c35b4a4a34ed848d55949df7177c927a31c",
-      "transformation": "unchanged"
+      "transformation": "Match the rack_pinion equality impedance to the two slide equalities to reduce transient gear lag."
     },
     {
       "path": "RS/mjcf/rs_grasp_scene.xml",

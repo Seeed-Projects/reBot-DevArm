@@ -8,7 +8,7 @@ from scipy.spatial.transform import Rotation
 
 from mesh_pack import binary_stl
 from rs_contacts import arm_pieces, hull
-from rs_gripper import finger_pieces, palm_pieces, transmission
+from rs_gripper import finger_pieces, palm_pieces, relieve_pinion, transmission
 from rs_step import Part, read_parts
 
 
@@ -144,7 +144,10 @@ def build_geometry(source, links):
         t = frames[link]
         for finish, solid in solid_finishes(part):
             key = (link, finish)
-            groups[key].append((solid * .001 - t[:3, 3]) @ t[:3, :3])
+            local = (solid * .001 - t[:3, 3]) @ t[:3, :3]
+            if part.name == "5-GEAR-1M16C":
+                local = relieve_pinion(local)
+            groups[key].append(local)
             origins[key][path] += 1
     if set(link for link, _ in groups) != set(frames):
         raise ValueError("The STEP assembly does not cover all RS links")

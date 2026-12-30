@@ -20,8 +20,10 @@ Rebot_Arm_description/
 ├── README.md
 ├── README_zh.md
 ├── source.json               # 来源版本与分发文件的 SHA-256 摘要
+├── tests/                    # DM 与 RS 夹爪回归测试
 ├── tools/
 │   ├── verify_models.py      # 引用、哈希及可选 MuJoCo 检查
+│   ├── build_dm_gripper.py   # 重建 DM 齿轮、导轨和交叉齿条
 │   └── rviz_urdf_compat.py  # ROS 2 Jazzy RViz 多材质显示兼容处理
 ├── Camera/
 │   ├── README.md             # 简体中文 / English
@@ -54,8 +56,8 @@ Rebot_Arm_description/
     ├── urdf/
     │   └── ReBot_Arm_DM.urdf
     └── meshes/
-        ├── visual/             # 30 个：仅用于 DM 显示和配色
-        ├── collision/          # 10 个：仅用于 DM URDF 碰撞
+        ├── visual/             # 32 个 DM 显示和配色网格
+        ├── collision/          # 10 个 DM URDF 碰撞整件
         ├── shared/             # 4 个：DM 显示与 MuJoCo 碰撞共用
         └── mujoco_collision/   # 6 个：仅用于 DM MuJoCo 夹指碰撞
 ```
@@ -74,12 +76,14 @@ RS 的 [visual/](RS/meshes/visual/) 存放 URDF 和 MuJoCo 共用的显示网格
 | --- | --- | --- |
 | 主 URDF | `RS/urdf/ReBot_Arm_RS.urdf` | `DM/urdf/ReBot_Arm_DM.urdf` |
 | 机械臂本体 | 官方 RS STEP 装配树分色，黑色底板和八片银色装饰片 | DM 专用连杆及按材质拆分的网格 |
-| 夹爪 | RS 齿条、两侧滑块、硅胶垫及从动小齿轮 | 使用 DM 自有的指爪、滑块、限位块和齿条 |
+| 夹爪 | RS 齿条、两侧滑块、硅胶垫及从动小齿轮 | DM 指爪、滑块、限位块、交叉齿条及从动小齿轮 |
 | URDF 碰撞 | 40 个精细表面，内部小齿轮和转子只参与显示 | 10 个独立整件碰撞网格 |
 | MuJoCo 夹爪碰撞 | 113 个凸包，来自 RS 装配 | 6 个夹指分段和 4 个共用的滑块、限位块网格 |
 | 腕部相机 | 四款可切换装配，默认 D405 | 按末端参考系接入独立相机包 |
 
 RS 的 J1 轴线通过底板孔组中心，J2 至 J6 与 STEP 电机轴线对齐。J2、J3 的下限均为 0 rad。直接按旧版基座坐标保存的任务建议重新核对，详见[关节坐标与限位](RS/README_zh.md#关节坐标与限位)。两个型号按各自的几何、连杆名称和局部坐标系维护。
+
+两种夹爪采用相同的 16 齿齿形。为避免换向时齿条尖角与齿面穿插，[网格导出工具](RS/tools/rs_gripper.py)只对显示网格的齿面做切向修整，最大修整量为 50 微米，在齿根和齿顶逐渐减至零。STEP 装配、接触凸包和关节限位保持原样。
 
 ## URDF 路径约定
 
@@ -102,7 +106,7 @@ RS 的 J1 轴线通过底板孔组中心，J2 至 J6 与 STEP 电机轴线对齐
 
 将整个 `RS/` 或 `DM/` 目录放到静态服务器可访问的位置，从对应的 `urdf/ReBot_Arm_*.urdf` 加载。服务器必须允许继续访问相邻的 `meshes/` 子目录。
 
-显示时按 URDF 的 `visual` 引用加载。RS 的 `pinion_joint` 通过 `mimic` 跟随 `gripper_joint1`。加载器若未实现从动关节，可读取 `mimic` 中的倍率与偏移计算转角。
+显示时按 URDF 的 `visual` 引用加载。16 齿小齿轮的 `pinion_joint` 在 RS 上跟随 `gripper_joint1`，在 DM 上跟随 `finger_left`。加载器若未实现从动关节，可读取 `mimic` 中的倍率与偏移计算转角。
 
 ### ROS 2 / RViz / MoveIt
 
@@ -185,7 +189,7 @@ mujoco.mj_step(model, data)
 
 RS 的相机外观、碰撞几何和光学位姿记录在 [wrist_cameras.json](RS/config/wrist_cameras.json)。[切换工具](RS/tools/wrist_cameras.py)可在运行中切换型号。默认 D405，未启用的型号不参与碰撞。加载旧配置时，请同步更新模型和相机清单。
 
-物理仿真由 `rack_pinion` 约束带动小齿轮。直接写入 `qpos` 时需同步两个滑块和齿轮，可参考 [RS 示例](RS/README_zh.md#快速试用)。
+RS 两个模型和 DM 的彩色版、单色 STL 版均由 `rack_pinion` 约束带动小齿轮。直接写入 `qpos` 时需同步两个滑块和齿轮，可参考 [DM 示例](DM/README_zh.md#齿轮齿条联动)和 [RS 示例](RS/README_zh.md#快速试用)。
 
 在仓库根目录检查引用路径与文件哈希：
 
@@ -193,6 +197,8 @@ RS 的相机外观、碰撞几何和光学位姿记录在 [wrist_cameras.json](R
 python3 Rebot_Arm_description/tools/verify_models.py
 # 可选：同时加载全部六个模型并进行短时仿真，需要 mujoco 和 numpy。
 python3 Rebot_Arm_description/tools/verify_models.py --mujoco
+# 使用 pytest 测试夹爪联动与抓放，安装 python-fcl 后还会检查齿面三角网格。
+python3 -m pytest -q Rebot_Arm_description/tests Rebot_Arm_description/RS/tests/test_step_gripper.py
 ```
 
 基础检查覆盖模型哈希、URDF 网格、嵌套 MJCF 引用、贴图、质量、惯量、关节范围和夹爪联动。还会逐一核对独立相机包与 RS 内四款相机的装配和预览图。添加 `--mujoco` 后会加载全部六个入口，每个仿真 200 步并检查状态。
