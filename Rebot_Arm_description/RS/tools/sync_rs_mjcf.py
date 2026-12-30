@@ -124,7 +124,7 @@ def transmission(palm, equality, model):
                       solref="0.001 1", solimp="0.9999 0.9999 0.001")
     ET.SubElement(equality, "joint", name="rack_pinion", joint1="pinion_joint",
                   joint2=FINGERS["gripper_left"], polycoef=f'0 {gear["rad_per_m"]} 0 0 0',
-                  solref="0.001 1", solimp="0.99 0.99 0.001")
+                  solref="0.001 1", solimp="0.9999 0.9999 0.001")
 
 
 def render_mjcf(model):

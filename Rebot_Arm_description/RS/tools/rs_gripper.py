@@ -10,6 +10,25 @@ def clusters(values, gap):
                      for group in np.split(values, np.flatnonzero(np.diff(values) > gap) + 1)])
 
 
+def relieve_pinion(triangles):
+    """Clear the rack corners on the shared 16-tooth visual profile (local X shaft, metres)."""
+    points = triangles.reshape(-1, 3).copy()
+    _, y, z = points.T
+    radius = np.hypot(y, z)
+    angle = np.arctan2(y, z)
+    # Fold the tip angles into one pitch to find each flank after phasing.
+    tips = radius > .00899
+    phase = np.angle(np.mean(np.exp(16j * angle[tips]))) / 16
+    side = np.sign((angle - phase + np.pi / 16) % (np.pi / 8) - np.pi / 16)
+    # Allow for the exported rack corners and transient lag on reversal at
+    # the RS arm's 2 ms step. Taper the 50 µm cut to zero at the root and tip.
+    relief = np.interp(radius * 1000, [6.75, 7.15, 8.10, 8.75], [0, 1, 1, 0]) * 50e-6
+    shift = np.divide(side * relief, radius, out=np.zeros_like(radius), where=radius > 0)
+    c, s = np.cos(shift), np.sin(shift)
+    points[:, 1], points[:, 2] = y * c - z * s, y * s + z * c
+    return points.reshape(triangles.shape)
+
+
 def transmission(parts, palm):
     """Measure tooth spacing on both racks. The exported gear is not phased to the racks."""
     gear, = (p for p in parts if p.name == "5-GEAR-1M16C")

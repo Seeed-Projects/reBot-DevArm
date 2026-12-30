@@ -650,7 +650,7 @@
   <equality>
     <joint joint1="joint7" joint2="joint_left" polycoef="0 1 0 0 0" solref="0.001 1" solimp="0.9999 0.9999 0.001" />
     <joint joint1="joint7" joint2="joint_right" polycoef="0 1 0 0 0" solref="0.001 1" solimp="0.9999 0.9999 0.001" />
-    <joint name="rack_pinion" joint1="pinion_joint" joint2="joint_left" polycoef="0 118.110641345 0 0 0" solref="0.001 1" solimp="0.99 0.99 0.001" />
+    <joint name="rack_pinion" joint1="pinion_joint" joint2="joint_left" polycoef="0 118.110641345 0 0 0" solref="0.001 1" solimp="0.9999 0.9999 0.001" />
   </equality>
   <contact>
     <exclude body1="base_link" body2="link1" />

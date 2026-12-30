@@ -20,8 +20,10 @@ Rebot_Arm_description/
 ├── README.md
 ├── README_zh.md
 ├── source.json               # origin and SHA-256 digests of distributed resources
+├── tests/                    # DM and RS gripper regressions
 ├── tools/
 │   ├── verify_models.py      # reference, hash and optional MuJoCo checks
+│   ├── build_dm_gripper.py   # rebuild the DM gear, rail and crossed racks
 │   └── rviz_urdf_compat.py  # ROS 2 Jazzy RViz multi-material compatibility helper
 ├── Camera/
 │   ├── README.md             # 简体中文 / English
@@ -54,8 +56,8 @@ Rebot_Arm_description/
     ├── urdf/
     │   └── ReBot_Arm_DM.urdf
     └── meshes/
-        ├── visual/             # 30 meshes: DM rendering and colors only
-        ├── collision/          # 10 meshes: DM URDF collisions only
+        ├── visual/             # 32 meshes for DM rendering and colors
+        ├── collision/          # 10 full-part meshes for DM URDF collisions
         ├── shared/             # 4 meshes: shared by DM rendering and MuJoCo collision
         └── mujoco_collision/   # 6 meshes: DM MuJoCo finger collisions only
 ```
@@ -74,12 +76,14 @@ The current RS URDF uses measured masses and centers of mass. The model totals 6
 | --- | --- | --- |
 | Main URDF | `RS/urdf/ReBot_Arm_RS.urdf` | `DM/urdf/ReBot_Arm_DM.urdf` |
 | Arm | Official STEP assembly finishes, black base plate and eight silver trim discs | DM links and material-separated meshes |
-| Gripper | RS racks, two slides, silicone pads and a passive pinion | DM fingers, carriages, travel stops and racks |
+| Gripper | RS racks, two slides, silicone pads and a passive pinion | DM fingers, carriages, travel stops, crossed racks and a passive pinion |
 | URDF collision | 40 detailed surfaces. The enclosed rotor and pinion are visual only | 10 separate full-part collision meshes |
 | MuJoCo gripper collision | 113 convex hulls from the RS assembly | Six finger sections and four shared carriage and travel-stop meshes |
 | Wrist cameras | Four switchable assemblies with D405 as the default | Attach a standalone assembly using the end-link reference frame |
 
 J1 passes through the base hole-pattern centre on RS. J2–J6 align with the STEP motor axes. The J2 and J3 lower limits are 0 rad. Recheck tasks saved in the previous base frame. See [Joint frames and limits](RS/README.md#joint-frames-and-limits). Use each model’s own geometry, link names and local frames.
+
+The two grippers share a 16-tooth profile. To clear the rack corners during direction changes, the [mesh exporter](RS/tools/rs_gripper.py) moves each visual tooth flank tangentially by up to 50 µm. The relief tapers to zero at the roots and tips. It leaves the STEP assembly, contact hulls and joint limits unchanged.
 
 ## URDF path conventions
 
@@ -102,7 +106,7 @@ Therefore:
 
 Place the complete `RS/` or `DM/` directory somewhere accessible to the static server, then load the corresponding `urdf/ReBot_Arm_*.urdf`. The server must also serve the adjacent `meshes/` directory.
 
-Load the meshes referenced by the URDF `visual` elements. The RS `pinion_joint` mimics `gripper_joint1`. A viewer without native mimic support can use the multiplier and offset on the `mimic` element to compute the angle.
+Load the meshes referenced by the URDF `visual` elements. The 16-tooth `pinion_joint` follows `gripper_joint1` on RS and `finger_left` on DM. A viewer without native mimic support can use the multiplier and offset on the `mimic` element to compute the angle.
 
 ### ROS 2 / RViz / MoveIt
 
@@ -185,7 +189,7 @@ mujoco.mj_step(model, data)
 
 RS [wrist_cameras.json](RS/config/wrist_cameras.json) records visuals, collision geometry and optical poses. Use the [switching helper](RS/tools/wrist_cameras.py) to change the active camera. D405 is active by default. Hidden variants do not collide. Update the model and camera configuration together.
 
-The `rack_pinion` equality drives the gear during physics simulation. When setting `qpos` directly, synchronize both slides and the gear as shown in the [RS example](RS/README.md#quick-start).
+The `rack_pinion` equality drives the gear on both RS models and the colored and STL DM models. When setting `qpos` directly, synchronize both slides and the gear as shown in the [DM example](DM/README.md#rack-and-pinion) and [RS example](RS/README.md#quick-start).
 
 Validate paths and pinned file hashes from the repository root:
 
@@ -193,6 +197,8 @@ Validate paths and pinned file hashes from the repository root:
 python3 Rebot_Arm_description/tools/verify_models.py
 # Optional: also load and step all six models (requires mujoco and numpy).
 python3 Rebot_Arm_description/tools/verify_models.py --mujoco
+# Gripper motion and grasp tests with pytest. Install python-fcl for the triangle sweep.
+python3 -m pytest -q Rebot_Arm_description/tests Rebot_Arm_description/RS/tests/test_step_gripper.py
 ```
 
 The standard check covers hashes, URDF meshes, nested MJCF includes, textures, masses, inertia tensors, joint limits and gripper coupling. It also compares the four standalone camera assemblies and their previews with the copies in RS. With `--mujoco` it also loads all six entry points, steps each model 200 times and checks that the states remain finite.
