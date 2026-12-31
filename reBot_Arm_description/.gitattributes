@@ -1,0 +1,16 @@
+# Preserve reproducible model hashes across Linux and Windows checkouts.
+*.md text eol=lf
+*.py text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.urdf text eol=lf
+*.txt text eol=lf
+*.step text eol=lf -diff
+*.stl binary
+*.STL binary
+*.png binary
+*.gif binary
+*.jpg binary
+*.obj -text -diff
+.gitattributes text eol=lf
+.gitignore text eol=lf

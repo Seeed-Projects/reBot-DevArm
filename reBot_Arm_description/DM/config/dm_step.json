@@ -1,0 +1,16 @@
+{
+  "source": "reBot_B601_DM_v1.1_20260625.step",
+  "sha256": "a1e301ee03d46589e26d3fc2272d19ba53c1878f0104274695e5c9a88aa512d2",
+  "datum_mm": 3.3,
+  "relief_mm": {
+    "forearm": [
+      28.9,
+      1.3
+    ],
+    "upper_arm": [
+      33.675,
+      1.0
+    ]
+  },
+  "letter_inset_mm": 0.04
+}

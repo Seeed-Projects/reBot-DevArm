@@ -1,0 +1,46 @@
+{
+  "repository": "https://github.com/Seeed-Projects/reBot-DevArm",
+  "commit": "12bd0fb5fc7aeb0eb3539bb0bf3e4b8de6fb0b4e",
+  "directories": [
+    "hardware/reBot_B601_RS/3D_Printed_Parts/Soft_Gripper",
+    "hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper"
+  ],
+  "license": "CERN-OHL-W-2.0",
+  "source_units": "mm",
+  "mesh_units": "m",
+  "frame": "Centre of four mounting holes. X towards the tip, Y outwards, Z across the bracket.",
+  "placement": "Finger rotated 180 degrees about X and translated to match the three mount holes.",
+  "simulation": "Rigid, unloaded geometry. Standard arm inertials and TCP retained as placeholders.",
+  "link_poses": {
+    "gripper_left": {
+      "xyz_m": "0.000000084 0.022871073 0.019776531",
+      "rpy_rad": "1.5707963267948966 0 -1.5707963267948966"
+    },
+    "gripper_right": {
+      "xyz_m": "0.000000084 -0.022871073 0.019776531",
+      "rpy_rad": "1.5707963267948966 0 1.5707963267948966"
+    },
+    "finger_left_link": {
+      "xyz_m": "-0.064809322 0.0198 0",
+      "rpy_rad": "0 0 0"
+    },
+    "finger_right_link": {
+      "xyz_m": "-0.064809322 -0.0198 0",
+      "rpy_rad": "3.141592653589793 0 0"
+    }
+  },
+  "sha256": {
+    "Soft_Gripper/source/Soft_Gripper_Mount.step": "ae4d101d26aece0dc0730f84f89cde908a1653fc7b66baa28ea55f436121af99",
+    "Soft_Gripper/source/Soft_Gripper_Finger.step": "007f79d8b666973f831d02dce1e2ff127290681b24b350fc6428c83ff69cc33f",
+    "Soft_Gripper/LICENSE.txt": "e258a9c6833bfd17fb90252df8c33e29d13fabc2768508248927824c17878db7",
+    "Soft_Gripper/meshes/collision.xml": "c77780a306b0094e3223a508fb8318e07625c390c0dc7edeba923e0127c8f888",
+    "Soft_Gripper/meshes/finger.stl": "fb2abedc7d92918080c8d6c910f941145d82c26dfdcdb39332ffa4b2ea597df3",
+    "Soft_Gripper/meshes/mount.stl": "f4513670372c649a23e488d2843c466108bb0026e1bc2b71bb136e41d20ea2aa",
+    "Soft_Gripper/mjcf/dm_arm_soft_gripper.xml": "824cf2758cd2a8faf40d96c2a595422f3149d5c4855c65d4a74632ecaef4f469",
+    "Soft_Gripper/mjcf/dm_grasp_scene_soft_gripper.xml": "33a3ed6970f7b4008c73de57478f909353b02e34f46e1654ddf7c39091ec61ed",
+    "Soft_Gripper/mjcf/rs_arm_soft_gripper.xml": "be1f28f7af6d4852f372ab448ea4ea9e585385a04c6a57f83a4db4ca020a1d05",
+    "Soft_Gripper/mjcf/rs_grasp_scene_soft_gripper.xml": "0a89545085d9ce1eee72702ccfd61d52852ee4bf69a02dc128a3c6db9e415488",
+    "Soft_Gripper/urdf/reBot_Arm_DM_soft_gripper.urdf": "f9899ac206665aaf347200e34ad89e3db1ed3e1e67a68dcd4a516cdf14cf8516",
+    "Soft_Gripper/urdf/reBot_Arm_RS_soft_gripper.urdf": "fe70b8a2ab0d50025005d3b4eb08a84b0e90798ee4b2e8fd241e0b9b723b455d"
+  }
+}

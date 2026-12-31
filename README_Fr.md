@@ -152,7 +152,7 @@ Nous maintenons et adaptons en continu les principaux écosystèmes de développ
 
 ### reBot Arm B601-RS
 
-L’URDF RS actuel utilise les masses et centres de masse mesurés. La masse totale du modèle est de 6,5503 kg. Chaque doigt du préhenseur pèse 55,9 g et sa course est de 0 à 50 mm. [Fichier URDF](Rebot_Arm_description/RS/urdf/ReBot_Arm_RS.urdf)
+L’URDF RS actuel utilise les masses et centres de masse mesurés. La masse totale du modèle est de 6,5503 kg. Chaque doigt du préhenseur pèse 55,9 g et sa course est de 0 à 50 mm. [Fichier URDF](reBot_Arm_description/RS/urdf/reBot_Arm_RS.urdf) · [Modèles DM et RS · URDF et MuJoCo](reBot_Arm_description/README.md)
 
 | Écosystème | État | Description | Documentation |
 | :--- | :---: | :--- | :--- |
@@ -225,10 +225,10 @@ Ces supports de caméra au poignet sont communs aux **B601-RS et B601-DM**. Cons
 
 | UVC 32×32 · ET-S231 | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
 | :--- | :--- | :--- | :--- |
-| [<img src="./Rebot_Arm_description/Camera/images/uvc32-mujoco.png" width="190" alt="ET-S231 32×32 UVC MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/uvc32-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d435i-mujoco.png" width="190" alt="RealSense D435i MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d435i-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d405-mujoco.png" width="190" alt="RealSense D405 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d405-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/gemini2-mujoco.png" width="190" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/gemini2-mujoco.png) |
+| [<img src="./reBot_Arm_description/Camera/images/uvc32-mujoco.png" width="190" alt="ET-S231 32×32 UVC MuJoCo wrist camera assembly">](./reBot_Arm_description/Camera/images/uvc32-mujoco.png) | [<img src="./reBot_Arm_description/Camera/images/d435i-mujoco.png" width="190" alt="RealSense D435i MuJoCo wrist camera assembly">](./reBot_Arm_description/Camera/images/d435i-mujoco.png) | [<img src="./reBot_Arm_description/Camera/images/d405-mujoco.png" width="190" alt="RealSense D405 MuJoCo wrist camera assembly">](./reBot_Arm_description/Camera/images/d405-mujoco.png) | [<img src="./reBot_Arm_description/Camera/images/gemini2-mujoco.png" width="190" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly">](./reBot_Arm_description/Camera/images/gemini2-mujoco.png) |
 | [STEP](hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | [STEP](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | [STEP](hardware/camera-mounts/b601-camera-mounts/D405_305_Mount.step) · [notes de conception](https://github.com/bowenszhu/rebot-b601-rs-d405-wrist-mount/tree/v1.0.0) | [STEP](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) |
 
-Chaque aperçu montre la caméra montée sur le B601-RS et un gros plan. Le modèle UVC32 associe le support officiel à une modélisation de la carte ET-S231. [URDF et instructions de montage](Rebot_Arm_description/Camera/README.md) · [Comparaison des quatre caméras](Rebot_Arm_description/Camera/images/wrist-camera-comparison.png)
+Chaque aperçu montre la caméra montée sur le B601-RS et un gros plan. Le modèle UVC32 associe le support officiel à une modélisation de la carte ET-S231. [URDF et instructions de montage](reBot_Arm_description/Camera/README.md) · [Comparaison des quatre caméras](reBot_Arm_description/Camera/images/wrist-camera-comparison.png)
 
 ### Compatible avec le bras leader
 

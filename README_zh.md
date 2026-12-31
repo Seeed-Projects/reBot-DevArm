@@ -152,7 +152,7 @@ RS 版本提供五种套件方案：
 
 ### reBot Arm B601-RS
 
-当前 RS URDF 使用实测质量和质心。模型总质量为 6.5503 kg，每侧夹爪手指为 55.9 g，滑动行程各为 0–50 mm。 [URDF 源文件](Rebot_Arm_description/RS/urdf/ReBot_Arm_RS.urdf)
+当前 RS URDF 使用实测质量和质心。模型总质量为 6.5503 kg，每侧夹爪手指为 55.9 g，滑动行程各为 0–50 mm。 [URDF 源文件](reBot_Arm_description/RS/urdf/reBot_Arm_RS.urdf) · [DM 与 RS 模型 · URDF 和 MuJoCo](reBot_Arm_description/README_zh.md)
 
 | 适配生态 | 状态 | 说明 | 相关文档 |
 | :--- | :---: | :--- | :--- |
@@ -225,10 +225,10 @@ reBot-DevArm 专为桌面级具身智能应用设计，兼顾负载能力与灵�
 
 | UVC 32×32 · ET-S231 | Intel D435i | Intel D405 & Gemini 305 | Gemini 2 |
 | :--- | :--- | :--- | :--- |
-| [<img src="./Rebot_Arm_description/Camera/images/uvc32-mujoco.png" width="190" alt="ET-S231 32×32 UVC MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/uvc32-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d435i-mujoco.png" width="190" alt="RealSense D435i MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d435i-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/d405-mujoco.png" width="190" alt="RealSense D405 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/d405-mujoco.png) | [<img src="./Rebot_Arm_description/Camera/images/gemini2-mujoco.png" width="190" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly">](./Rebot_Arm_description/Camera/images/gemini2-mujoco.png) |
+| [<img src="./reBot_Arm_description/Camera/images/uvc32-mujoco.png" width="190" alt="ET-S231 32×32 UVC MuJoCo wrist camera assembly">](./reBot_Arm_description/Camera/images/uvc32-mujoco.png) | [<img src="./reBot_Arm_description/Camera/images/d435i-mujoco.png" width="190" alt="RealSense D435i MuJoCo wrist camera assembly">](./reBot_Arm_description/Camera/images/d435i-mujoco.png) | [<img src="./reBot_Arm_description/Camera/images/d405-mujoco.png" width="190" alt="RealSense D405 MuJoCo wrist camera assembly">](./reBot_Arm_description/Camera/images/d405-mujoco.png) | [<img src="./reBot_Arm_description/Camera/images/gemini2-mujoco.png" width="190" alt="Orbbec Gemini 2 MuJoCo wrist camera assembly">](./reBot_Arm_description/Camera/images/gemini2-mujoco.png) |
 | [STEP 模型文件](hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | [STEP 模型文件](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | [STEP 模型文件](hardware/camera-mounts/b601-camera-mounts/D405_305_Mount.step) · [设计说明](https://github.com/bowenszhu/rebot-b601-rs-d405-wrist-mount/tree/v1.0.0) | [STEP 模型文件](hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) |
 
-每张图左侧为 B601-RS 腕部装配，右侧为相机特写。UVC32 采用官方支架，板卡按 ET-S231 建模。[URDF 和装配说明](Rebot_Arm_description/Camera/README.md) · [四款相机更新前后对比](Rebot_Arm_description/Camera/images/wrist-camera-comparison.png)
+每张图左侧为 B601-RS 腕部装配，右侧为相机特写。UVC32 采用官方支架，板卡按 ET-S231 建模。[URDF 和装配说明](reBot_Arm_description/Camera/README.md) · [四款相机更新前后对比](reBot_Arm_description/Camera/images/wrist-camera-comparison.png)
 
 ### 兼容主臂（Leader Arm）
 
