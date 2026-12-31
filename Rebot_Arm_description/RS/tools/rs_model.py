@@ -57,8 +57,8 @@ def import_mechanism(source):
     return {"name": robot.attrib["name"], "links": links}
 
 
-def retain_step_frames(links, calibrated):
-    """Preserve the corrected joint frames when importing a legacy SW export."""
+def retain_calibration(links, calibrated):
+    """Preserve corrected joint frames and finger limits on legacy SW imports."""
     with URDF.with_suffix(".csv").open(encoding="utf-8-sig", newline="") as stream:
         rows = {row["Link Name"]: row for row in csv.DictReader(stream)}
 
@@ -98,6 +98,19 @@ def retain_step_frames(links, calibrated):
     for name in ("link2", "link5", "link6", "gripper_end"):
         restore(name, "rpy")
 
+    # The original SolidWorks effort/speed pair was a placeholder. Keep
+    # independently supplied limits and the imported travel bounds intact.
+    for name in ("gripper_left", "gripper_right"):
+        row, joint = rows[name], links[name]["joint"]
+        # Finger joint names differ between SolidWorks and the SDK.
+        if joint["parent"] != row["Parent"] or joint["type"] != "prismatic":
+            continue
+        limit = joint["limit"]
+        if (Decimal(limit["effort"]) == Decimal(row["Limit Effort"])
+                and Decimal(limit["velocity"]) == Decimal(row["Limit Velocity"])):
+            for field in ("effort", "velocity"):
+                limit[field] = calibrated[name]["joint"]["limit"][field]
+
 
 def description(source=None):
     data = read_json(DESCRIPTION)
@@ -106,7 +119,7 @@ def description(source=None):
         # Keep the SDK coordinate order even if the CAD exporter reorders links.
         if imported["links"].keys() == data["links"].keys():
             imported["links"] = {name: imported["links"][name] for name in data["links"]}
-            retain_step_frames(imported["links"], data["links"])
+            retain_calibration(imported["links"], data["links"])
         data.update(imported)
     return data
 
@@ -132,6 +145,10 @@ class RSModel:
         physical = set(self.links)
         if set(self.surfaces) != physical | {"gripper_pinion"} or set(self.hulls) != physical:
             raise ValueError("The RS mechanism and STEP geometry cover different links")
+        right = self.links["gripper_right"]["joint"]["limit"]
+        for field in ("effort", "velocity"):
+            if Decimal(self.finger_limit[field]) != Decimal(right[field]):
+                raise ValueError(f"Coupled RS fingers must have the same {field} limit")
 
     @property
     def finger_limit(self):

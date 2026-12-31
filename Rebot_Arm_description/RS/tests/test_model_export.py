@@ -72,6 +72,11 @@ class TestModelExport(unittest.TestCase):
             origin = source.find(f"joint[@name='{row['Joint Name']}']/origin")
             for field, keys in (("xyz", "XYZ"), ("rpy", ("Roll", "Pitch", "Yaw"))):
                 origin.set(field, " ".join(row["Joint Origin " + k] for k in keys))
+        for name in ("gripper_left", "gripper_right"):
+            row = rows[name]
+            limit = source.find(f"joint/child[@link='{name}']/../limit")
+            limit.set("effort", row["Limit Effort"])
+            limit.set("velocity", row["Limit Velocity"])
         com = source.find("link[@name='link1']/inertial/origin")
         com.set("xyz", "0.00817652280320541 0.00122584211922395 0.0331419658967293")
         file = self.root / "legacy.urdf"
@@ -96,6 +101,17 @@ class TestModelExport(unittest.TestCase):
         self.export("build_rs_finishes.py", "--urdf", self.root / URDF, "--check")
         self.assertEqual(updated.find("joint[@name='joint4']/origin").get("xyz"),
                          "0.228 -0.07275 0.0045")
+
+    def test_coupled_limits_must_match(self):
+        data = self.root / "config/rs_model.json"
+        for field in ("effort", "velocity"):
+            with self.subTest(field=field):
+                model = json.loads((ROOT / "config/rs_model.json").read_text(encoding="utf8"))
+                model["links"]["gripper_right"]["joint"]["limit"][field] = "1"
+                data.write_text(json.dumps(model), encoding="utf8")
+                result = self.export("build_rs_finishes.py", check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"same {field} limit", result.stderr)
 
     def test_inertial_rotation_is_applied_once(self):
         upstream = ET.parse(ROOT / URDF)
@@ -134,6 +150,10 @@ class TestModelExport(unittest.TestCase):
         link = upstream.find("link[@name='link2']")
         link.find("inertial/mass").set("value", "1.975")
         upstream.find("joint[@name='joint2']/limit").set("upper", "3.12")
+        for name in ("gripper_joint1", "gripper_joint2"):
+            limit = upstream.find(f"joint[@name='{name}']/limit")
+            limit.set("effort", "17")
+            limit.set("velocity", "0.02")
         upstream.getroot().remove(link)
         upstream.getroot().append(link)
         source = self.root / "upstream.urdf"
@@ -149,6 +169,10 @@ class TestModelExport(unittest.TestCase):
         self.assertEqual(u.find("joint[@name='joint2']/limit").get("upper"), "3.12")
         self.assertEqual(m.find(".//joint[@name='joint2']").get("range"), "0 3.12")
         self.assertEqual(u.find("joint[@name='pinion_joint']/mimic").get("multiplier"), "100")
+        self.assertEqual(u.find("joint[@name='pinion_joint']/limit").get("velocity"), "2")
+        self.assertEqual(m.find("custom/numeric[@name='finger_force_limit']").get("data"), "17")
+        self.assertEqual(m.find("custom/numeric[@name='finger_speed_limit']").get("data"), "0.02")
+        self.assertEqual(m.find("actuator/motor[@joint='joint7']").get("ctrlrange"), "-34 34")
         self.assertEqual(m.find("equality/joint[@name='rack_pinion']").get("polycoef"), "0 100 0 0 0")
         self.assertEqual([j.get("joint") for j in m.findall("actuator/motor")],
                          [f"joint{i}" for i in range(1, 8)])

@@ -412,7 +412,7 @@
     <parent link="end_link" />
     <child link="finger_left_link" />
     <axis xyz="0 1 0" />
-    <limit lower="0" upper="0.05" effort="8" velocity="0.08" />
+    <limit lower="0" upper="0.05" effort="32" velocity="0.024" />
   </joint>
   <link name="finger_right_link">
     <inertial>
@@ -460,7 +460,7 @@
     <parent link="end_link" />
     <child link="finger_right_link" />
     <axis xyz="0 1 0" />
-    <limit lower="-0.05" upper="0" effort="8" velocity="0.08" />
+    <limit lower="-0.05" upper="0" effort="32" velocity="0.024" />
     <mimic joint="finger_left" multiplier="-1" offset="0" />
   </joint>
   <!-- The palm already includes the rotor mass and its external envelope.
@@ -493,7 +493,7 @@
     <child link="gripper_pinion" />
     <origin xyz="-0.09070933 0 0" rpy="0 0 0" />
     <axis xyz="-1 0 0" />
-    <limit lower="0" upper="5.90553206725" effort="0" velocity="9.4488513076" />
+    <limit lower="0" upper="5.90553206725" effort="0" velocity="2.83465539228" />
     <mimic joint="finger_left" multiplier="118.110641345" offset="0" />
   </joint>
 </robot>

@@ -2,6 +2,11 @@
   <compiler angle="radian" coordinate="local" eulerseq="xyz" meshdir="../meshes"/>
   <option timestep="0.001" gravity="0 0 -9.81" iterations="100" noslip_iterations="20"/>
 
+  <custom>
+    <numeric name="finger_force_limit" data="32"/>
+    <numeric name="finger_speed_limit" data="0.024"/>
+  </custom>
+
   <visual>
     <headlight diffuse="0.65 0.65 0.65" ambient="0.25 0.25 0.25" specular="0.2 0.2 0.2"/>
     <rgba haze="0.15 0.18 0.20 1"/>
