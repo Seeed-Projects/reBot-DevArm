@@ -59,7 +59,7 @@ Rebot_Arm_description/
         ├── visual/             # 32 个 DM 显示和配色网格
         ├── collision/          # 10 个 DM URDF 碰撞整件
         ├── shared/             # 4 个：DM 显示与 MuJoCo 碰撞共用
-        └── mujoco_collision/   # 6 个：仅用于 DM MuJoCo 夹指碰撞
+        └── mujoco_collision/   # 9 个 DM 碰撞 XML 文件及 6 个指垫 STL
 ```
 
 独立 [Camera/](Camera/README.md) 包提供安装位姿、Xacro 和装配说明。RS 的 [cameras/](RS/cameras/README.md) 随整臂分发，包含匹配当前 MJCF 的网格与装配参数。单独复制 `RS/` 就能运行。
@@ -78,7 +78,7 @@ RS 的 [visual/](RS/meshes/visual/) 存放 URDF 和 MuJoCo 共用的显示网格
 | 机械臂本体 | 官方 RS STEP 装配树分色，黑色底板和八片银色装饰片 | DM 专用连杆及按材质拆分的网格 |
 | 夹爪 | RS 齿条、两侧滑块、硅胶垫及从动小齿轮 | DM 指爪、滑块、限位块、交叉齿条及从动小齿轮 |
 | URDF 碰撞 | 40 个精细表面，内部小齿轮和转子只参与显示 | 10 个独立整件碰撞网格 |
-| MuJoCo 夹爪碰撞 | 113 个凸包，来自 RS 装配 | 6 个夹指分段和 4 个共用的滑块、限位块网格 |
+| MuJoCo 夹爪碰撞 | 113 个凸包，来自 RS 装配 | 25 个掌部凸包，每根夹指 7 个碰撞体 |
 | 腕部相机 | 四款可切换装配，默认 D405 | 按末端参考系接入独立相机包 |
 
 RS 的 J1 轴线通过底板孔组中心，J2 至 J6 与 STEP 电机轴线对齐。J2、J3 的下限均为 0 rad。直接按旧版基座坐标保存的任务建议重新核对，详见[关节坐标与限位](RS/README_zh.md#关节坐标与限位)。两个型号按各自的几何、连杆名称和局部坐标系维护。
@@ -91,7 +91,7 @@ RS 的 J1 轴线通过底板孔组中心，J2 至 J6 与 STEP 电机轴线对齐
 
 DM 彩色版、简化 STL 版和 RS 的 MJCF 通过自定义数值 `finger_force_limit` 和 `finger_speed_limit` 提供单指限值。控制器每次更新单指目标位置时，应将变化量限制在 `finger_speed_limit × 控制周期` 以内。MuJoCo 不会自动执行该速度限制。
 
-- DM 由外部施力，左右滑块的力分别限制在 ±32 N，方向相反。简化 STL 版的指垫在零位相接，外侧面位置保持不变。
+- DM 由外部施力，左右滑块的力分别限制在 ±32 N，方向相反。单色 STL 版的指垫贴合夹指轮廓，在零位相接。
 - RS 由一个滑块驱动两条齿条。每条齿条的位移都等于滑块位移，因此 `joint7_motor` 的控制范围为 ±64 N。[原始 SolidWorks CSV](RS/urdf/ReBot_Arm_RS.csv) 保留用于导入校验，当前限值见 [rs_model.json](RS/config/rs_model.json)。
 
 ## URDF 路径约定
@@ -200,13 +200,15 @@ RS 的相机外观、碰撞几何和光学位姿记录在 [wrist_cameras.json](R
 
 RS 两个模型和 DM 的彩色版、单色 STL 版均由 `rack_pinion` 约束带动小齿轮。直接写入 `qpos` 时需同步两个滑块和齿轮，可参考 [DM 示例](DM/README_zh.md#齿轮齿条联动)和 [RS 示例](RS/README_zh.md#快速试用)。
 
+DM 彩色版和单色 STL 版的底座及六根活动连杆均参与碰撞。`tcp` 与 URDF 的 `end_link` 原点重合。旧位姿的用法和方块抓取点见 [DM 工具坐标系](DM/README_zh.md#碰撞与工具坐标系)。
+
 在仓库根目录检查引用路径与文件哈希：
 
 ```bash
 python3 Rebot_Arm_description/tools/verify_models.py
 # 可选：同时加载全部六个模型并进行短时仿真，需要 mujoco 和 numpy。
 python3 Rebot_Arm_description/tools/verify_models.py --mujoco
-# 使用 pytest 测试夹爪联动与抓放，安装 python-fcl 后还会检查齿面三角网格。
+# 使用 pytest 测试整臂碰撞、夹爪联动与抓放，安装 python-fcl 后还会检查齿面三角网格。
 python3 -m pytest -q Rebot_Arm_description/tests Rebot_Arm_description/RS/tests/test_step_gripper.py
 ```
 

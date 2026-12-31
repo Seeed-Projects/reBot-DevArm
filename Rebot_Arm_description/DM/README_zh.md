@@ -19,14 +19,14 @@ DM/
     ├── visual/             # URDF 和 MJCF 显示网格
     ├── collision/          # URDF 碰撞整件
     ├── shared/             # URDF 渲染与 MuJoCo 碰撞共用
-    └── mujoco_collision/   # MuJoCo 夹指分段碰撞网格
+    └── mujoco_collision/   # 整臂和夹爪的 MuJoCo 碰撞几何
 ```
 
 - `urdf/ReBot_Arm_DM.urdf` 是当前 DM 主模型，包含机械臂与夹爪定义。
 - `meshes/visual/` 包含 32 个用于 URDF 和 MJCF 渲染与配色的分件。
 - `meshes/collision/` 包含 10 个 URDF 碰撞整件。
 - `meshes/shared/` 包含 4 个由 URDF 渲染和 MuJoCo 碰撞共用的夹指滑块、限位块网格。
-- `meshes/mujoco_collision/` 包含 6 个 MuJoCo 使用的左右夹指前、中、后段碰撞网格。
+- `meshes/mujoco_collision/` 包含 9 个生成的碰撞 XML 文件和 6 个存档指垫 STL。场景沿用前、后段 STL，中段由 XML 细分。
 - URDF 使用 `../meshes/...` 相对路径，不依赖 ROS package URI，复制整个 `DM/` 目录即可使用。
 - ROS 2 运行时模型仍位于 `reBotArm_ros2_DM/src/rebotarm_bringup/description/`，两处模型更新后应同步核对。
 
@@ -41,6 +41,27 @@ urdf_path = Path("Rebot_Arm_description/DM/urdf/ReBot_Arm_DM.urdf")
 ## MJCF / MuJoCo
 
 完整模型和场景 XML 位于 [`mjcf/`](mjcf/)。复制整个机械臂目录即可保留网格相对路径。模型选择、加载和校验方法见上一级 [MuJoCo 说明](../README_zh.md#mujoco)，来源提交与哈希见 [`../source.json`](../source.json)。现有数字孪生运行工程保持原样。
+
+### 碰撞与工具坐标系
+
+彩色版和单色 STL 版用 251 个凸包覆盖底座及六根活动连杆，另有 25 个掌部凸包。每根夹指有四段指垫、滑块、限位块和齿条，共 7 个碰撞体。地面和桌面均参与碰撞。固定底座和 link1 共用 J1 安装面，两者之间排除接触。彩色版沿用双指间的接触排除和 0.15 mm 指垫裕量。单色 STL 版的指垫在零位相接，裕量保持为零，通过提高 `ccd_tolerance` 的求解精度来分辨接缝处的接触。各连杆的质量、质心和完整惯量张量与 URDF 一致。
+
+| 站点 | 在 `end_link` 中的 X 坐标 | 用途 |
+| --- | ---: | --- |
+| `tcp` | 0 mm | 指尖处的 URDF 末端坐标系 |
+| `grasp_center` | −32 mm | 抓取测试中 50 mm 方块的中心 |
+| `tcp_legacy` | −105 mm | 原 `tcp` 在掌内的位置 |
+
+三个站点的方向均与 `end_link` 相同，Y、Z 坐标均为零。沿用旧目标位姿时，可改用 `tcp_legacy`，也可将旧目标沿自身 X 轴正方向平移 105 mm 后再使用 `tcp`。抓取点只针对示例方块。另两个基础几何示例沿用各自的模型。
+
+标称开口可用 `finger_left` 减去 `finger_right` 的滑块位置计算，单位为米。MuJoCo 3.8.1 的 `mj_geomDistance` 偶尔会对已分离的网格返回零。回归测试通过实际顶点与接触列表核对整个行程。
+
+在 `Rebot_Arm_description/` 下运行以下可选检查。重建工具依赖 NumPy 和 SciPy，表面比对依赖 MuJoCo 和 python-fcl。检查结果分别列出凸包提前接触和三角网格相交漏检。
+
+```bash
+python3 tools/build_dm_contacts.py --check
+python3 tools/check_dm_contacts.py --samples 20000 --seed 31337
+```
 
 ## 齿轮齿条联动
 

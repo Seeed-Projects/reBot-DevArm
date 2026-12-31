@@ -1,0 +1,24 @@
+<mujocoinclude>
+  <geom class="arm_collision" name="link6_hull_0" mesh="link6_hull_0"/>
+  <geom class="arm_collision" name="link6_hull_1" mesh="link6_hull_1"/>
+  <geom class="arm_collision" name="link6_hull_2" mesh="link6_hull_2"/>
+  <geom class="arm_collision" name="link6_hull_3" mesh="link6_hull_3"/>
+  <geom class="arm_collision" name="link6_hull_4" mesh="link6_hull_4"/>
+  <geom class="arm_collision" name="link6_hull_5" mesh="link6_hull_5"/>
+  <geom class="arm_collision" name="link6_hull_6" mesh="link6_hull_6"/>
+  <geom class="arm_collision" name="link6_hull_7" mesh="link6_hull_7"/>
+  <geom class="arm_collision" name="link6_hull_8" mesh="link6_hull_8"/>
+  <geom class="arm_collision" name="link6_hull_9" mesh="link6_hull_9"/>
+  <geom class="arm_collision" name="link6_hull_10" mesh="link6_hull_10"/>
+  <geom class="arm_collision" name="link6_hull_11" mesh="link6_hull_11"/>
+  <geom class="arm_collision" name="link6_hull_12" mesh="link6_hull_12"/>
+  <geom class="arm_collision" name="link6_hull_13" mesh="link6_hull_13"/>
+  <geom class="arm_collision" name="link6_hull_14" mesh="link6_hull_14"/>
+  <geom class="arm_collision" name="link6_hull_15" mesh="link6_hull_15"/>
+  <geom class="arm_collision" name="link6_hull_16" mesh="link6_hull_16"/>
+  <geom class="arm_collision" name="link6_hull_17" mesh="link6_hull_17"/>
+  <geom class="arm_collision" name="link6_hull_18" mesh="link6_hull_18"/>
+  <geom class="arm_collision" name="link6_hull_19" mesh="link6_hull_19"/>
+  <geom class="arm_collision" name="link6_hull_23" mesh="link6_hull_23"/>
+  <geom class="arm_collision" name="link6_hull_24" mesh="link6_hull_24"/>
+</mujocoinclude>
