@@ -85,6 +85,15 @@ J1 passes through the base hole-pattern centre on RS. J2–J6 align with the STE
 
 The two grippers share a 16-tooth profile. To clear the rack corners during direction changes, the [mesh exporter](RS/tools/rs_gripper.py) moves each visual tooth flank tangentially by up to 50 µm. The relief tapers to zero at the roots and tips. It leaves the STEP assembly, contact hulls and joint limits unchanged.
 
+## Gripper limits
+
+Both URDFs use **32 N and 0.024 m/s per finger** for planning and simulation. Each finger travels 50 mm, so the full opening is 100 mm and changes at up to 0.048 m/s in a symmetric motion. These values do not set motor current or establish hardware ratings.
+
+The DM colored and STL models and the RS MJCF expose `finger_force_limit` and `finger_speed_limit` as custom numeric values. Limit the change in each finger's target to `finger_speed_limit × control_period` per update. MuJoCo does not enforce this speed automatically.
+
+- DM uses external forces. Clamp each slide to ±32 N and apply opposite signs. The simplified STL pads meet at zero travel and retain their original outer faces.
+- RS drives both racks through one slide. The `joint7_motor` control range is ±64 N because each rack moves as far as the slide. The [original SolidWorks CSV](RS/urdf/ReBot_Arm_RS.csv) is archived for import checks. Use [rs_model.json](RS/config/rs_model.json) for current limits.
+
 ## URDF path conventions
 
 Both main URDF files use relative paths, for example:

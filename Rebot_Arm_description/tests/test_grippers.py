@@ -10,11 +10,73 @@ ROOT = Path(__file__).resolve().parents[1]
 DM = ROOT / "DM"
 ARM_POSE = np.deg2rad([0, -45, -60, 0, 0, 0])
 RATIO = 118.110641345  # radians per metre of single-finger travel
+CUBE_OFFSET = [-.032, 0, 0]
 
 
 @pytest.fixture(scope="module", params=["colored", "stl"])
 def dm(request):
     return mj.MjModel.from_xml_path(str(DM / f"mjcf/rebotarm_b601_{request.param}.xml"))
+
+
+@pytest.mark.parametrize("arm, fingers", [
+    ("DM", ("finger_left", "finger_right")),
+    ("RS", ("gripper_joint1", "gripper_joint2")),
+])
+def test_urdf_finger_limits(arm, fingers):
+    robot = ET.parse(ROOT / arm / f"urdf/ReBot_Arm_{arm}.urdf")
+    for name in fingers:
+        limit = robot.find(f"./joint[@name='{name}']/limit")
+        assert float(limit.get("effort")) == 32
+        assert float(limit.get("velocity")) == .024
+    pinion = robot.find("./joint[@name='pinion_joint']/limit")
+    assert float(pinion.get("effort")) == 0
+    assert float(pinion.get("velocity")) == pytest.approx(.024 * RATIO)
+
+
+def test_dm_finger_limits(dm):
+    assert dm.numeric("finger_force_limit").data[0] == 32
+    assert dm.numeric("finger_speed_limit").data[0] == .024
+
+
+def test_dm_stl_pad_opening():
+    model = mj.MjModel.from_xml_path(str(DM / "mjcf/rebotarm_b601_stl.xml"))
+    data = mj.MjData(model)
+    for travel in (0., .025, .05):
+        data.joint("finger_left").qpos[0] = travel
+        data.joint("finger_right").qpos[0] = -travel
+        data.joint("pinion_joint").qpos[0] = RATIO * travel
+        mj.mj_forward(model, data)
+        palm = data.body("end_link")
+        axis = palm.xmat.reshape(3, 3)[:, 1]
+        for suffix in ("collision", "rear_collision"):
+            pads = [model.geom(f"finger_{side}_{suffix}") for side in ("left", "right")]
+            for pad in pads:
+                # Mesh compilation can permute the local box axes.
+                geom = data.geom(pad.id)
+                half_width = np.abs(axis @ geom.xmat.reshape(3, 3)) @ pad.size
+                center = abs((geom.xpos - palm.xpos) @ axis)
+                assert center + half_width == pytest.approx(travel + .021, abs=1e-8)
+            gap = mj.mj_geomDistance(model, data, pads[0].id, pads[1].id, .15, None)
+            assert gap == pytest.approx(2 * travel, abs=1e-8)
+
+
+def test_dm_stl_shallow_contact():
+    # A 2 nm overlap triggered spurious deep box contacts at some arm poses.
+    model = mj.MjModel.from_xml_path(str(DM / "mjcf/rebotarm_b601_stl.xml"))
+    data = mj.MjData(model)
+    joints = [model.joint(f"joint{i}") for i in range(1, 7)]
+    q = [j.qposadr[0] for j in joints]
+    lo, hi = np.array([j.range for j in joints]).T
+    pads = {model.geom(f"finger_{side}_{suffix}").id for side in ("left", "right")
+            for suffix in ("collision", "rear_collision")}
+    data.joint("finger_left").qpos[0] = -1e-9
+    data.joint("finger_right").qpos[0] = 1e-9
+    data.joint("pinion_joint").qpos[0] = -1e-9 * RATIO
+    for pose in np.random.default_rng(661).uniform(lo, hi, (128, 6)):
+        data.qpos[q] = pose
+        mj.mj_fwdPosition(model, data)
+        depths = [-c.dist for c in data.contact if set(c.geom) <= pads]
+        assert depths and 0 < max(depths) < 1e-6
 
 
 def test_dm_gripper_mass_properties(dm):
@@ -66,7 +128,7 @@ def test_dm_transmission(dm):
 
 
 def drive(dm, data, target, steps):
-    # Hold the arm against gravity. Only the left slide receives a drive force.
+    # Exercise the passive transmission with a reduced force on the left slide only.
     joints = [dm.joint(f"joint{i}") for i in range(1, 7)]
     q = [j.qposadr[0] for j in joints]
     v = [j.dofadr[0] for j in joints]
@@ -82,6 +144,38 @@ def drive(dm, data, target, steps):
     assert not data.warning.number.any()
 
 
+def place_cube(dm, data):
+    palm, cube = data.body("end_link"), dm.body("red_cube")
+    start = dm.jnt_qposadr[cube.jntadr[0]]
+    pose = data.qpos[start:start + 7]
+    pose[:3] = palm.xpos + palm.xmat.reshape(3, 3) @ CUBE_OFFSET
+    pose[3:] = palm.xquat
+    mj.mj_forward(dm, data)
+    return palm, cube, pose
+
+
+def test_dm_loaded_opening(dm):
+    # Start just clear of the 50 mm cube and apply opposing forces to both racks.
+    data = mj.MjData(dm)
+    arm = [dm.joint(f"joint{i}").dofadr[0] for i in range(1, 7)]
+    for i, angle in enumerate(ARM_POSE, 1):
+        data.joint(f"joint{i}").qpos[0] = angle
+    left, right = data.joint("finger_left"), data.joint("finger_right")
+    left.qpos[0], right.qpos[0] = .0253, -.0253
+    data.joint("pinion_joint").qpos[0] = RATIO * left.qpos[0]
+    mj.mj_forward(dm, data)
+    _, cube, _ = place_cube(dm, data)
+    limit = dm.numeric("finger_force_limit").data[0]
+    for i in range(500):
+        data.qfrc_applied[arm] = data.qfrc_bias[arm] - 10 * data.qvel[arm]
+        force = limit * min(1., (i + 1) / 30)
+        left.qfrc_applied[0], right.qfrc_applied[0] = -force, force
+        mj.mj_step(dm, data)
+    assert not data.warning.number.any()
+    width = 2 * dm.geom_size[cube.geomadr[0], 1]
+    assert left.qpos[0] - right.qpos[0] == pytest.approx(width, abs=.0005)
+
+
 def test_dm_travel_and_cube_release(dm):
     data = mj.MjData(dm)
     for i, angle in enumerate(ARM_POSE, 1):
@@ -91,20 +185,13 @@ def test_dm_travel_and_cube_release(dm):
         drive(dm, data, opening, 500)
         assert data.joint("finger_left").qpos[0] == pytest.approx(opening, abs=5e-5)
 
-    palm = data.body("end_link")
-    cube = dm.body("red_cube")
-    start = dm.jnt_qposadr[cube.jntadr[0]]
-    pose = data.qpos[start:start + 7]
-    offset = [-.032, 0, 0]
-    pose[:3] = palm.xpos + palm.xmat.reshape(3, 3) @ offset
-    pose[3:] = palm.xquat
-    mj.mj_forward(dm, data)
+    palm, cube, pose = place_cube(dm, data)
     drive(dm, data, 0., 700)
     contacts = {dm.geom(g).name for c in data.contact if cube.id in dm.geom_bodyid[c.geom]
                 for g in c.geom}
     for side in ("left", "right"):
         assert f"finger_{side}_rear_collision" in contacts
-    np.testing.assert_allclose((pose[:3] - palm.xpos) @ palm.xmat.reshape(3, 3), offset, atol=.003)
+    np.testing.assert_allclose((pose[:3] - palm.xpos) @ palm.xmat.reshape(3, 3), CUBE_OFFSET, atol=.003)
     height = pose[2]
     drive(dm, data, .05, 180)
     assert pose[2] < height - .10

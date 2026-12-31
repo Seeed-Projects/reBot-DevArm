@@ -529,7 +529,7 @@
     <parent link="gripper_end" />
     <child link="gripper_left" />
     <axis xyz="0 0 1" />
-    <limit lower="0" upper="0.05" effort="500" velocity="10" />
+    <limit lower="0" upper="0.05" effort="32" velocity="0.024" />
   </joint>
   <link name="gripper_right">
     <inertial>
@@ -598,7 +598,7 @@
     <parent link="gripper_end" />
     <child link="gripper_right" />
     <axis xyz="0 0 1" />
-    <limit lower="0" upper="0.05" effort="500" velocity="10" />
+    <limit lower="0" upper="0.05" effort="32" velocity="0.024" />
   </joint>
   <link name="gripper_pinion">
     <visual name="step_gripper_pinion_fastener_steel">
@@ -619,7 +619,7 @@
     <child link="gripper_pinion" />
     <origin xyz="-0.09071 0.0 0.0" />
     <axis xyz="-1 0 0" />
-    <limit effort="0" lower="0" upper="5.90553206725" velocity="1181.10641345" />
+    <limit effort="0" lower="0" upper="5.90553206725" velocity="2.83465539228" />
     <mimic joint="gripper_joint1" multiplier="118.110641345" offset="0" />
   </joint>
 </robot>

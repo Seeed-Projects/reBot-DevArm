@@ -27,6 +27,19 @@ def set_pose(model, data, travel):
     mj.mj_forward(model, data)
 
 
+def test_coupled_drive_limits(model):
+    assert model.numeric("finger_force_limit").data[0] == 32
+    assert model.numeric("finger_speed_limit").data[0] == .024
+    motor = model.actuator("joint7_motor")
+    assert motor.ctrllimited[0] and motor.gear[0] == 1
+    np.testing.assert_array_equal(motor.ctrlrange, [-64, 64])
+    data = mj.MjData(model)
+    for sign in (-1, 1):
+        data.actuator("joint7_motor").ctrl[0] = sign * 100
+        mj.mj_forward(model, data)
+        assert data.actuator("joint7_motor").force[0] == sign * 64
+
+
 def test_step_contacts_and_rotating_solids(model):
     assert model.nu == 7
     rotating = {s.split("/")[-1] for v in STEP["visuals"]
@@ -77,7 +90,7 @@ def advance(model, data, target):
     data.ctrl[:6] = (data.qfrc_bias[:6] - data.qpos[:6] * [80, 100, 100, 35, 25, 18]
                      - data.qvel[:6] * [8, 10, 10, 4, 3, 2.5])
     force = 1800 * (target - drive.qpos[0]) - 18 * drive.qvel[0]
-    data.actuator("joint7_motor").ctrl[0] = np.clip(force, -64, 64)
+    data.actuator("joint7_motor").ctrl[0] = force  # MuJoCo clamps at the coupled limit.
     mj.mj_step(model, data)
 
 

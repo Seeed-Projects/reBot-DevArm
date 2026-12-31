@@ -210,8 +210,8 @@
         "limit": {
           "lower": "0",
           "upper": "0.05",
-          "effort": "500",
-          "velocity": "10"
+          "effort": "32",
+          "velocity": "0.024"
         }
       }
     },
@@ -236,8 +236,8 @@
         "limit": {
           "lower": "0",
           "upper": "0.05",
-          "effort": "500",
-          "velocity": "10"
+          "effort": "32",
+          "velocity": "0.024"
         }
       }
     }
