@@ -59,7 +59,7 @@ Rebot_Arm_description/
         ├── visual/             # 32 meshes for DM rendering and colors
         ├── collision/          # 10 full-part meshes for DM URDF collisions
         ├── shared/             # 4 meshes: shared by DM rendering and MuJoCo collision
-        └── mujoco_collision/   # 6 meshes: DM MuJoCo finger collisions only
+        └── mujoco_collision/   # 9 DM contact XML files and 6 pad STLs
 ```
 
 The standalone [Camera/](Camera/README.md) package contains mounting poses, Xacros and assembly notes. The RS [cameras/](RS/cameras/README.md) directory supplies the meshes and transforms required by the current MJCF. Copying the RS directory alone is sufficient.
@@ -78,7 +78,7 @@ The current RS URDF uses measured masses and centers of mass. The model totals 6
 | Arm | Official STEP assembly finishes, black base plate and eight silver trim discs | DM links and material-separated meshes |
 | Gripper | RS racks, two slides, silicone pads and a passive pinion | DM fingers, carriages, travel stops, crossed racks and a passive pinion |
 | URDF collision | 40 detailed surfaces. The enclosed rotor and pinion are visual only | 10 separate full-part collision meshes |
-| MuJoCo gripper collision | 113 convex hulls from the RS assembly | Six finger sections and four shared carriage and travel-stop meshes |
+| MuJoCo gripper collision | 113 convex hulls from the RS assembly | 25 palm hulls and 7 contact shapes per finger |
 | Wrist cameras | Four switchable assemblies with D405 as the default | Attach a standalone assembly using the end-link reference frame |
 
 J1 passes through the base hole-pattern centre on RS. J2–J6 align with the STEP motor axes. The J2 and J3 lower limits are 0 rad. Recheck tasks saved in the previous base frame. See [Joint frames and limits](RS/README.md#joint-frames-and-limits). Use each model’s own geometry, link names and local frames.
@@ -91,7 +91,7 @@ Both URDFs use **32 N and 0.024 m/s per finger** for planning and simulation. Ea
 
 The DM colored and STL models and the RS MJCF expose `finger_force_limit` and `finger_speed_limit` as custom numeric values. Limit the change in each finger's target to `finger_speed_limit × control_period` per update. MuJoCo does not enforce this speed automatically.
 
-- DM uses external forces. Clamp each slide to ±32 N and apply opposite signs. The simplified STL pads meet at zero travel and retain their original outer faces.
+- DM uses external forces. Clamp each slide to ±32 N and apply opposite signs. The STL pads follow the finger profile and meet at zero travel.
 - RS drives both racks through one slide. The `joint7_motor` control range is ±64 N because each rack moves as far as the slide. The [original SolidWorks CSV](RS/urdf/ReBot_Arm_RS.csv) is archived for import checks. Use [rs_model.json](RS/config/rs_model.json) for current limits.
 
 ## URDF path conventions
@@ -198,6 +198,8 @@ mujoco.mj_step(model, data)
 
 RS [wrist_cameras.json](RS/config/wrist_cameras.json) records visuals, collision geometry and optical poses. Use the [switching helper](RS/tools/wrist_cameras.py) to change the active camera. D405 is active by default. Hidden variants do not collide. Update the model and camera configuration together.
 
+The DM colored and STL scenes use collision geometry on the base and all six links. Their `tcp` now coincides with the URDF `end_link` origin. For saved poses and the cube fixture see [DM tool frames](DM/README.md#contacts-and-tool-frames).
+
 The `rack_pinion` equality drives the gear on both RS models and the colored and STL DM models. When setting `qpos` directly, synchronize both slides and the gear as shown in the [DM example](DM/README.md#rack-and-pinion) and [RS example](RS/README.md#quick-start).
 
 Validate paths and pinned file hashes from the repository root:
@@ -206,7 +208,7 @@ Validate paths and pinned file hashes from the repository root:
 python3 Rebot_Arm_description/tools/verify_models.py
 # Optional: also load and step all six models (requires mujoco and numpy).
 python3 Rebot_Arm_description/tools/verify_models.py --mujoco
-# Gripper motion and grasp tests with pytest. Install python-fcl for the triangle sweep.
+# Arm contacts, gripper motion and grasp tests with pytest. Install python-fcl for the triangle sweep.
 python3 -m pytest -q Rebot_Arm_description/tests Rebot_Arm_description/RS/tests/test_step_gripper.py
 ```
 

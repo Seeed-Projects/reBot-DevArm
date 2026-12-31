@@ -38,52 +38,109 @@ def test_dm_finger_limits(dm):
     assert dm.numeric("finger_speed_limit").data[0] == .024
 
 
+# X interval and outer Y coordinates (left, right) of the closed STL pads, in mm.
+STL_PADS = {
+    "collision": (-30, 0, 12.74160, 12.74376),
+    "mid_collision": (-44, -30, 12.74160, 12.78122),
+    "transition_collision": (-49, -44, 14.21841, 14.62104),
+    "rear_collision": (-64.80933, -49, 31.37753, 31.96265),
+}
+
+
 def test_dm_stl_pad_opening():
     model = mj.MjModel.from_xml_path(str(DM / "mjcf/rebotarm_b601_stl.xml"))
     data = mj.MjData(model)
-    for travel in (0., .025, .05):
+    for i, angle in enumerate(ARM_POSE, 1):
+        data.joint(f"joint{i}").qpos[0] = angle
+    fingers = {model.body(f"finger_{side}_link").id for side in ("left", "right")}
+    for travel in np.linspace(0, .05, 101):
         data.joint("finger_left").qpos[0] = travel
         data.joint("finger_right").qpos[0] = -travel
         data.joint("pinion_joint").qpos[0] = RATIO * travel
-        mj.mj_forward(model, data)
+        mj.mj_fwdPosition(model, data)
+        if travel > 0:
+            assert not any(set(model.geom_bodyid[c.geom]) == fingers for c in data.contact)
         palm = data.body("end_link")
-        axis = palm.xmat.reshape(3, 3)[:, 1]
-        for suffix in ("collision", "rear_collision"):
-            pads = [model.geom(f"finger_{side}_{suffix}") for side in ("left", "right")]
-            for pad in pads:
-                # Mesh compilation can permute the local box axes.
+        for suffix, (lo, hi, left, right) in STL_PADS.items():
+            gap = 0.
+            pads = []
+            for side, sign, width in (("left", 1, left), ("right", -1, right)):
+                pad = model.geom(f"finger_{side}_{suffix}")
+                assert pad.contype[0] and pad.conaffinity[0] and pad.margin[0] == 0
+                pads.append(pad.id)
+                mesh = model.mesh(pad.dataid[0])
+                start = mesh.vertadr[0]
+                vertices = model.mesh_vert[start:start + mesh.vertnum[0]]
+                # The compiled bounding box rotates with the mesh principal axes.
+                # Measure the actual contact vertices in the end_link frame.
                 geom = data.geom(pad.id)
-                half_width = np.abs(axis @ geom.xmat.reshape(3, 3)) @ pad.size
-                center = abs((geom.xpos - palm.xpos) @ axis)
-                assert center + half_width == pytest.approx(travel + .021, abs=1e-8)
-            gap = mj.mj_geomDistance(model, data, pads[0].id, pads[1].id, .15, None)
+                world = vertices @ geom.xmat.reshape(3, 3).T + geom.xpos
+                local = (world - palm.xpos) @ palm.xmat.reshape(3, 3)
+                x, y = local[:, 0], sign * local[:, 1]
+                np.testing.assert_allclose([x.min(), x.max(), y.max() - travel],
+                                           np.array([lo, hi, width]) / 1000, atol=1e-8)
+                assert y.min() == pytest.approx(travel, abs=1e-8)
+                gap += y.min()
             assert gap == pytest.approx(2 * travel, abs=1e-8)
+            if travel in (0., .025, .05):
+                measured = mj.mj_geomDistance(model, data, *pads, .15, None)
+                assert measured == pytest.approx(2 * travel, abs=1e-8)
 
 
-def test_dm_stl_shallow_contact():
-    # A 2 nm overlap triggered spurious deep box contacts at some arm poses.
+@pytest.mark.parametrize("overlap", [0., 2e-9])
+def test_dm_stl_shallow_contact(overlap):
+    # Near-zero contacts can trigger deep spurious penetrations at section seams.
     model = mj.MjModel.from_xml_path(str(DM / "mjcf/rebotarm_b601_stl.xml"))
     data = mj.MjData(model)
     joints = [model.joint(f"joint{i}") for i in range(1, 7)]
     q = [j.qposadr[0] for j in joints]
     lo, hi = np.array([j.range for j in joints]).T
     pads = {model.geom(f"finger_{side}_{suffix}").id for side in ("left", "right")
-            for suffix in ("collision", "rear_collision")}
-    data.joint("finger_left").qpos[0] = -1e-9
-    data.joint("finger_right").qpos[0] = 1e-9
-    data.joint("pinion_joint").qpos[0] = -1e-9 * RATIO
+            for suffix in STL_PADS}
+    data.joint("finger_left").qpos[0] = -overlap / 2
+    data.joint("finger_right").qpos[0] = overlap / 2
+    data.joint("pinion_joint").qpos[0] = -overlap / 2 * RATIO
     for pose in np.random.default_rng(661).uniform(lo, hi, (128, 6)):
         data.qpos[q] = pose
         mj.mj_fwdPosition(model, data)
         depths = [-c.dist for c in data.contact if set(c.geom) <= pads]
-        assert depths and 0 < max(depths) < 1e-6
+        assert max(depths, default=0.) < 1e-6
+        if overlap:
+            assert depths and max(depths) > 0
 
 
-def test_dm_gripper_mass_properties(dm):
+def test_dm_stl_reopen_after_load():
+    # A spurious contact normal at a pad seam can lock the two opposed slides.
+    model = mj.MjModel.from_xml_path(str(DM / "mjcf/rebotarm_b601_stl.xml"))
+    arm = [model.joint(f"joint{i}").dofadr[0] for i in range(1, 7)]
+    for cap in (8., 32.):
+        data = mj.MjData(model)
+        for i, angle in enumerate(ARM_POSE, 1):
+            data.joint(f"joint{i}").qpos[0] = angle
+        left, right = data.joint("finger_left"), data.joint("finger_right")
+        mj.mj_forward(model, data)
+        for step in range(700):
+            data.qfrc_applied[arm] = data.qfrc_bias[arm] - 10 * data.qvel[arm]
+            for slide, sign in ((left, 1), (right, -1)):
+                if step < 200:
+                    force = -sign * cap * min(1., (step + 1) / 30)
+                else:
+                    target = sign * min(.006, (step - 200) * .024 * model.opt.timestep)
+                    force = 1800 * (target - slide.qpos[0]) - 18 * slide.qvel[0]
+                slide.qfrc_applied[0] = np.clip(force, -cap, cap)
+            mj.mj_step(model, data)
+            if step == 199:
+                assert abs(left.qpos[0] - right.qpos[0]) < 1e-5
+        assert not data.warning.number.any()
+        assert left.qpos[0] - right.qpos[0] == pytest.approx(.012, abs=.0001)
+
+
+def test_dm_mass_properties(dm):
     # The measured 500 g includes both fingers. The pinion is a numerical follower.
     assert dm.body("end_link").subtreemass[0] == pytest.approx(.500, abs=1e-7)
     robot = ET.parse(DM / "urdf/ReBot_Arm_DM.urdf")
-    for name in ("end_link", "finger_left_link", "finger_right_link"):
+    arm = ["base_link"] + [f"link{i}" for i in range(1, 7)]
+    for name in arm + ["end_link", "finger_left_link", "finger_right_link"]:
         body = dm.body(name)
         ref = robot.find(f"./link[@name='{name}']/inertial")
         assert body.mass[0] == pytest.approx(float(ref.find("mass").get("value")))
@@ -98,7 +155,9 @@ def test_dm_gripper_mass_properties(dm):
         keys = ("ixx", "iyy", "izz", "ixy", "ixz", "iyz")
         xx, yy, zz, xy, xz, yz = (float(inertia.get(k)) for k in keys)
         expected = [[xx, xy, xz], [xy, yy, yz], [xz, yz, zz]]
-        np.testing.assert_allclose(tensor, expected, atol=1e-10)
+        # The 3.8 diagonalizer leaves up to 2.2e-9 kg m² on the long links.
+        tolerance = 3e-9 if name in ("link2", "link3") else 1e-10
+        np.testing.assert_allclose(tensor, expected, rtol=0, atol=tolerance)
 
 
 def test_dm_transmission(dm):
@@ -148,7 +207,7 @@ def place_cube(dm, data):
     palm, cube = data.body("end_link"), dm.body("red_cube")
     start = dm.jnt_qposadr[cube.jntadr[0]]
     pose = data.qpos[start:start + 7]
-    pose[:3] = palm.xpos + palm.xmat.reshape(3, 3) @ CUBE_OFFSET
+    pose[:3] = data.site("grasp_center").xpos
     pose[3:] = palm.xquat
     mj.mj_forward(dm, data)
     return palm, cube, pose

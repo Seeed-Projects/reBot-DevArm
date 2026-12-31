@@ -123,6 +123,43 @@
       "transformation": "Keep the right finger body, carriage and stop, and take its crossed rack from left_finger.stl. Original triangles regrouped by tools/build_dm_gripper.py."
     },
     {
+      "path": "DM/meshes/mujoco_collision/arm.xml",
+      "sha256": "4bbb7591b6355016facc923d49ed5884254c1e834a041654fb3b93c8d16d62ac",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_paths": [
+        "Rebot_Arm_description/DM/meshes/collision/base_link.STL",
+        "Rebot_Arm_description/DM/meshes/collision/link1.STL",
+        "Rebot_Arm_description/DM/meshes/collision/link2.STL",
+        "Rebot_Arm_description/DM/meshes/collision/link3.STL",
+        "Rebot_Arm_description/DM/meshes/collision/link4.STL",
+        "Rebot_Arm_description/DM/meshes/collision/link5.STL",
+        "Rebot_Arm_description/DM/meshes/collision/link6.STL",
+        "Rebot_Arm_description/DM/meshes/collision/gripper_base.stl",
+        "Rebot_Arm_description/DM/meshes/visual/colored_left_finger_finger_black.stl",
+        "Rebot_Arm_description/DM/meshes/visual/colored_right_finger_finger_black.stl"
+      ],
+      "transformation": "tools/build_dm_contacts.py splits connected shells at housing recesses and pad shoulders, drops enclosed hulls and exports convex vertices in metres. Input hashes are recorded under the corresponding DM mesh paths."
+    },
+    {
+      "path": "DM/meshes/mujoco_collision/base_link.xml",
+      "sha256": "f800a193d88cc0ca71c74fb97748109e503ce437fe15fe1aae7111f6915f366e",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_path": "Rebot_Arm_description/DM/meshes/collision/base_link.STL",
+      "source_sha256": "14d98e291f5eb20ce50886fcbc99427606a46ea5cc60fe3e89326e7c45b3d73f",
+      "transformation": "Generate contact geoms for base_link using tools/build_dm_contacts.py and the convex vertices in arm.xml."
+    },
+    {
+      "path": "DM/meshes/mujoco_collision/end_link.xml",
+      "sha256": "03b96bc1d6bae4c797a7393f32ba23b2ab360e2e55f9a195ebbda3c53202d82c",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_path": "Rebot_Arm_description/DM/meshes/collision/gripper_base.stl",
+      "source_sha256": "5e7b0473acaf31fc5c511a3591311e6561ad6066af8e135e21e18c096e1e7da5",
+      "transformation": "Generate contact geoms for end_link using tools/build_dm_contacts.py and the convex vertices in arm.xml."
+    },
+    {
       "path": "DM/meshes/mujoco_collision/left_finger_front.stl",
       "sha256": "936693f1bb04d9804eaf3acb372decd441114a9fd86bd0d9ee4b7809b45388fc",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
@@ -148,6 +185,60 @@
       "source_path": "reBotArm_ros2_DM/src/rebotarm_bringup/description/meshes/left_finger_rear.stl",
       "source_sha256": "06bdb9aafaf8b2d0f852627e4de35400cf4e6333a9f5221b294d03cb4831f069",
       "transformation": "unchanged"
+    },
+    {
+      "path": "DM/meshes/mujoco_collision/link1.xml",
+      "sha256": "211e379122f67bec1a502c05b27a77ee20ecca8d18b6b3e9cdc389b9acc76f53",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_path": "Rebot_Arm_description/DM/meshes/collision/link1.STL",
+      "source_sha256": "33fc9ebe2654cc27d47edd97fb90b13d2611ed2eba734332b9110d93c24cc25d",
+      "transformation": "Generate contact geoms for link1 using tools/build_dm_contacts.py and the convex vertices in arm.xml."
+    },
+    {
+      "path": "DM/meshes/mujoco_collision/link2.xml",
+      "sha256": "154bab2dabea929c857f71cfba26fa51fc7d231deffd108aff7b44e629410326",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_path": "Rebot_Arm_description/DM/meshes/collision/link2.STL",
+      "source_sha256": "3dc33c484f02966f43c37b38d848669d31018140a56e3ac5c9366add36cc3fa0",
+      "transformation": "Generate contact geoms for link2 using tools/build_dm_contacts.py and the convex vertices in arm.xml."
+    },
+    {
+      "path": "DM/meshes/mujoco_collision/link3.xml",
+      "sha256": "2d6235765e8ed61f7a12e43048b5e2a01101e95f5094a30043a3d2bd593649e7",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_path": "Rebot_Arm_description/DM/meshes/collision/link3.STL",
+      "source_sha256": "783383016dbe0a258bd94e7fffb66c7056c9aa9dd42b61e5abb24cb228a99035",
+      "transformation": "Generate contact geoms for link3 using tools/build_dm_contacts.py and the convex vertices in arm.xml."
+    },
+    {
+      "path": "DM/meshes/mujoco_collision/link4.xml",
+      "sha256": "e8d443bca1e4257ba472392309b1e7a060ab2375106a31f187fbccec41168236",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_path": "Rebot_Arm_description/DM/meshes/collision/link4.STL",
+      "source_sha256": "95364d6a7008b62fe173f447219c2ce2cd2e6f0882997374cb1d8f60652c5848",
+      "transformation": "Generate contact geoms for link4 using tools/build_dm_contacts.py and the convex vertices in arm.xml."
+    },
+    {
+      "path": "DM/meshes/mujoco_collision/link5.xml",
+      "sha256": "1bfda25b0cf464bf3e3f6bb2d3e4e0cc94c42cc326c508f4d9b13a5137bdb568",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_path": "Rebot_Arm_description/DM/meshes/collision/link5.STL",
+      "source_sha256": "19ea62cabf41394d4de0ce4437298484227f37fe5e0f99c20cea2d260ede45e8",
+      "transformation": "Generate contact geoms for link5 using tools/build_dm_contacts.py and the convex vertices in arm.xml."
+    },
+    {
+      "path": "DM/meshes/mujoco_collision/link6.xml",
+      "sha256": "03a41e0f762292971f45a573b80cba6bb4fbda2d4bea0def2a485d9e02eceeff",
+      "source_repository": "Seeed-Projects/reBot-DevArm",
+      "source_commit": "bec21f7d00116fcfd536cf728dd6c63c392b06dd",
+      "source_path": "Rebot_Arm_description/DM/meshes/collision/link6.STL",
+      "source_sha256": "6315a8ae1c03a2806f9e3ade2ca7e8740f34dfe05898fc02b620b0a2e459546a",
+      "transformation": "Generate contact geoms for link6 using tools/build_dm_contacts.py and the convex vertices in arm.xml."
     },
     {
       "path": "DM/meshes/mujoco_collision/right_finger_front.stl",
@@ -511,12 +602,12 @@
     },
     {
       "path": "DM/mjcf/rebotarm_b601_colored.xml",
-      "sha256": "62abbf447b733211e1efe5a7de4495f73fa73908bcef619d1844ddcbc2074e29",
+      "sha256": "b7664e01361ee44edbb1e28b9fb3fa71e5a82782ba03367b3a1fdea720e1d811",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_mujoco/models/rebotarm_b601_colored.xml",
       "source_sha256": "902fdcab1bedc970eb3046fa0f49b38f71fee712cdb79b4cbf2ed50b217c182c",
-      "transformation": "Local mesh references, separate fixed and rotating palm visuals, couple opposed slides and passive pinion to finger_left. Palm and finger inertials from LAN-GER/Rebot-PolicyIK@aa768775bb1807baf33d93323ca1f35ea383a8c5 (models/dm/dm_reach.xml), matching the DM URDF. Expose 32 N and 0.024 m/s per finger to external controllers."
+      "transformation": "Local mesh references, separate fixed and rotating palm visuals, couple opposed slides and passive pinion to finger_left. Palm and finger inertials from LAN-GER/Rebot-PolicyIK@aa768775bb1807baf33d93323ca1f35ea383a8c5 (models/dm/dm_reach.xml), matching the DM URDF. Expose 32 N and 0.024 m/s per finger to external controllers. Align base and arm full inertias with the URDF, enable ground and full-arm contacts, split palm and finger hulls, and include moving racks. Place tcp at end_link with grasp_center and tcp_legacy sites."
     },
     {
       "path": "DM/mjcf/rebotarm_b601_kinematic.xml",
@@ -529,12 +620,12 @@
     },
     {
       "path": "DM/mjcf/rebotarm_b601_stl.xml",
-      "sha256": "f9e76685a006e71482f820070bb398409bade9c262eabf41de8d008ad20021c1",
+      "sha256": "e809c822be5dec9010c449a3e10a18c67a1959ee8c31445028568c9be6fd93cf",
       "source_repository": "Yang-Ci/ReBot_Arm_DigitalTwin_DM",
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_mujoco/models/rebotarm_b601_stl.xml",
       "source_sha256": "db5111229a4505aa1f610a8beb50ef0fff0de47579ce6fe81d2226f2532c1cc5",
-      "transformation": "Local mesh references, separate fixed and rotating palm visuals, couple opposed slides and passive pinion to finger_left. Palm and finger inertials from LAN-GER/Rebot-PolicyIK@aa768775bb1807baf33d93323ca1f35ea383a8c5 (models/dm/dm_reach.xml), matching the DM URDF. Expose 32 N and 0.024 m/s per finger. Extend the pads to the centerline, use eight-vertex hulls for stable closure and stiffen pad contacts under load."
+      "transformation": "Local mesh references, separate fixed and rotating palm visuals, couple opposed slides and passive pinion to finger_left. Palm and finger inertials from LAN-GER/Rebot-PolicyIK@aa768775bb1807baf33d93323ca1f35ea383a8c5 (models/dm/dm_reach.xml), matching the DM URDF. Expose 32 N and 0.024 m/s per finger. Align base and arm full inertias with the URDF, enable ground and full-arm contacts, split palm and finger hulls, and include moving racks. Place tcp at end_link with grasp_center and tcp_legacy sites. Replace long pad boxes with the finger profile, preserve centerline closure and pad priority, and tighten CCD convergence at shallow contact."
     },
     {
       "path": "DM/mjcf/simple_rebotarm.xml",

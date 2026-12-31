@@ -19,14 +19,14 @@ DM/
     ├── visual/             # URDF and MJCF visuals
     ├── collision/          # Complete URDF collision meshes
     ├── shared/             # Shared by URDF rendering and MuJoCo collision
-    └── mujoco_collision/   # Segmented MuJoCo finger-collision meshes
+    └── mujoco_collision/   # Arm and gripper contact geometry
 ```
 
 - `urdf/ReBot_Arm_DM.urdf` is the current main DM model and defines both the arm and gripper.
 - `meshes/visual/` contains 32 material-separated parts for URDF and MJCF rendering.
 - `meshes/collision/` contains 10 complete URDF collision meshes.
 - `meshes/shared/` contains four finger-carriage and travel-stop meshes shared by URDF rendering and MuJoCo collision.
-- `meshes/mujoco_collision/` contains six MuJoCo collision meshes for the front, middle, and rear segments of both fingers.
+- `meshes/mujoco_collision/` contains nine generated contact XML files and six archived pad STLs. The scenes reuse the front and rear STLs and split the middle section in XML.
 - The URDF uses `../meshes/...` relative paths and does not depend on ROS package URIs. Copy the complete `DM/` directory to use it.
 - The ROS 2 runtime model remains in `reBotArm_ros2_DM/src/rebotarm_bringup/description/`. Compare and synchronize the two locations after model updates.
 
@@ -41,6 +41,27 @@ urdf_path = Path("Rebot_Arm_description/DM/urdf/ReBot_Arm_DM.urdf")
 ## MJCF / MuJoCo
 
 The complete model and scene XML files are in [`mjcf/`](mjcf/). Copy this entire arm directory to preserve relative mesh references. See the parent [MuJoCo instructions](../README.md#mujoco) for model selection, loading and validation. Source commits and hashes are in [`../source.json`](../source.json). Existing DigitalTwin runtime projects are unchanged.
+
+### Contacts and tool frames
+
+The colored and STL scenes use 251 convex pieces for the base and six moving links, 25 for the palm and seven per moving finger. Each finger has four pad sections, a carriage, a travel stop and a rack. The ground and table participate in contact. The fixed base and link1 share the J1 mounting interface and are excluded from each other. The colored scene keeps its existing finger-to-finger exclusion and 0.15 mm pad margin. The STL pads meet at zero travel and use zero margin. Its tighter `ccd_tolerance` resolves near-coincident pad edges. All arm masses, centers of mass and full tensors follow the URDF.
+
+| Site | X in `end_link` | Use |
+| --- | ---: | --- |
+| `tcp` | 0 mm | URDF end frame at the fingertips |
+| `grasp_center` | −32 mm | Center of the 50 mm cube in the grasp test |
+| `tcp_legacy` | −105 mm | Previous `tcp` position inside the palm |
+
+All three sites share the orientation of `end_link`, with Y and Z at zero. For targets saved with the old site, use `tcp_legacy` or transform the target by +105 mm along its local X axis before using `tcp`. The test cube position is specific to this fixture. The primitive examples have separate geometry.
+
+Use `finger_left - finger_right` (slide positions in metres) for the nominal opening. On MuJoCo 3.8.1, `mj_geomDistance` can return zero for separated mesh pairs. The tests check transformed vertices and the contact list throughout the stroke.
+
+Run these optional checks from `Rebot_Arm_description/`. The builder uses NumPy and SciPy. The surface comparison uses MuJoCo and python-fcl. It reports conservative hull contacts separately from missed triangle intersections.
+
+```bash
+python3 tools/build_dm_contacts.py --check
+python3 tools/check_dm_contacts.py --samples 20000 --seed 31337
+```
 
 ## Rack and pinion
 

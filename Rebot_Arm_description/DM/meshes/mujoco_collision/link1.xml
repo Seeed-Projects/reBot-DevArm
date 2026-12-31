@@ -1,0 +1,11 @@
+<mujocoinclude>
+  <geom class="arm_collision" name="link1_hull_0" mesh="link1_hull_0"/>
+  <geom class="arm_collision" name="link1_hull_1" mesh="link1_hull_1"/>
+  <geom class="arm_collision" name="link1_hull_2" mesh="link1_hull_2"/>
+  <geom class="arm_collision" name="link1_hull_3" mesh="link1_hull_3"/>
+  <geom class="arm_collision" name="link1_hull_4" mesh="link1_hull_4"/>
+  <geom class="arm_collision" name="link1_hull_5" mesh="link1_hull_5"/>
+  <geom class="arm_collision" name="link1_hull_6" mesh="link1_hull_6"/>
+  <geom class="arm_collision" name="link1_hull_7" mesh="link1_hull_7"/>
+  <geom class="arm_collision" name="link1_hull_8" mesh="link1_hull_8"/>
+</mujocoinclude>

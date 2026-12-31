@@ -75,11 +75,28 @@ def verify_link_inertials(urdf, mjcf, names, model):
             raise ValueError(f'URDF and MJCF inertials differ in {model}: {name}')
 
 
-def verify_dm_gripper_inertials(arm):
+def verify_dm_models(arm):
     urdf = ET.parse(arm / 'urdf/ReBot_Arm_DM.urdf')
-    names = ('end_link', 'finger_left_link', 'finger_right_link')
+    names = [link.attrib['name'] for link in urdf.findall('./link') if link.find('inertial') is not None]
     for filename in ('rebotarm_b601_colored.xml', 'rebotarm_b601_stl.xml'):
-        verify_link_inertials(urdf, ET.parse(arm / 'mjcf' / filename), names, filename)
+        scene = ET.parse(arm / 'mjcf' / filename)
+        verify_link_inertials(urdf, scene, names, filename)
+        for name in names:
+            inertia = scene.find(f'.//body[@name="{name}"]/inertial')
+            if 'fullinertia' not in inertia.attrib:
+                raise ValueError(f'Missing full inertia tensor in {filename}: {name}')
+        tcp = scene.find('.//body[@name="end_link"]/site[@name="tcp"]')
+        if tcp is None or vector(tcp, 'pos') != (0, 0, 0):
+            raise ValueError(f'TCP must be at the end_link origin in {filename}')
+        for joint in urdf.findall('./joint'):
+            limit = joint.find('limit')
+            if limit is None:
+                continue
+            name = joint.attrib['name']
+            expected = tuple(float(limit.attrib[k]) for k in ('lower', 'upper'))
+            actual = scene.find(f'.//worldbody//joint[@name="{name}"]')
+            if actual is None or vector(actual, 'range') != expected:
+                raise ValueError(f'URDF and MJCF joint ranges differ in {filename}: {name}')
 
 
 def verify_rs_inertials(arm):
@@ -197,7 +214,7 @@ def verify(description, simulate=False):
                     contained(base, model.parent / texturedir / texture.attrib['file'])
             models.append(model)
     verify_rs_inertials(description / 'RS')
-    verify_dm_gripper_inertials(description / 'DM')
+    verify_dm_models(description / 'DM')
     if simulate:
         import mujoco
         import numpy as np
