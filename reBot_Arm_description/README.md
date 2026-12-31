@@ -1,6 +1,6 @@
 # reBot Arm B601 models
 
-[简体中文](README_zh.md) · [DM specifications](#b601-dm) · [RS specifications](#b601-rs) · [Grippers](#grippers) · [Wrist cameras](#wrist-cameras) · [MuJoCo example](#mujoco)
+[简体中文](README_zh.md) · [DM specifications](#b601-dm) · [RS specifications](#b601-rs) · [Collision models](#collision-models) · [Grippers](#grippers) · [Wrist cameras](#wrist-cameras) · [MuJoCo example](#mujoco)
 
 | B601-DM | B601-RS |
 |:--:|:--:|
@@ -131,6 +131,30 @@ The seventh motor drives the slide joint `joint7`. Equality constraints couple i
 Object settings apply to the red cube, blue block and yellow cylinder.
 
 [RS model guide](RS/README.md)
+
+## Collision models
+
+The images show only the geometry MuJoCo uses for contact detection. Colors identify the parts. Separate visual meshes retain details such as bolt holes and lettering on the [DM arm](DM/images/dm-arm.png) and [RS arm](RS/images/rs-arm.png).
+
+Each pair uses the same joint angles, 52 mm gripper opening and camera view. Counts include active collision geoms on the arm and standard gripper only. Wrist cameras and scene objects are excluded. Select a column heading to open the corresponding MJCF.
+
+### DM collision geometry
+
+| [Before · 11 collision geoms](https://github.com/Seeed-Projects/reBot-DevArm/blob/bec21f7d00116fcfd536cf728dd6c63c392b06dd/Rebot_Arm_description/DM/mjcf/rebotarm_b601_colored.xml) | [Current · 290 collision geoms](DM/mjcf/dm_arm.xml) |
+|:--:|:--:|
+| [![Earlier DM model showing only the palm and two fingers in the collision layer](DM/images/dm-contacts-before.png)](DM/images/dm-contacts-before.png) | [![Current DM collision geometry covering the base, six links, palm and fingers](DM/images/dm-contacts-after.png)](DM/images/dm-contacts-after.png) |
+| Base and six links 0 · Palm 1 · Each finger 5 | Base and six links 251 · Palm 25 · Each finger 7 |
+
+The empty space on the left shows where the base and arm links had no active collision geometry. Only the palm and fingers could make contact. The [DM builder](tools/build_dm_contacts.py) separates disconnected parts of the STL meshes, then cuts along the side plates, flanges and wrist recesses. A convex hull for each piece lets the arm detect contact while preserving clearance for joint motion.
+
+### RS collision geometry
+
+| [Before · 18 collision geoms](https://github.com/Seeed-Projects/reBot-DevArm/blob/bb8561f5902a826d7fa5ba6424e7485aa3aa6aa8/Rebot_Arm_description/RS/mjcf/rs_arm.xml) | [Current · 492 collision geoms](RS/mjcf/rs_arm.xml) |
+|:--:|:--:|
+| [![Earlier RS model with single hulls spanning recesses in the brackets and wrist](RS/images/rs-contacts-before.png)](RS/images/rs-contacts-before.png) | [![Current RS hulls preserving the gap between the turquoise upper arm and orange wrist](RS/images/rs-contacts-after.png)](RS/images/rs-contacts-after.png) |
+| Base and six links 7 · Palm 1 · Each finger 5 | Base and six links 379 · Palm 27 · Each finger 43 |
+
+Look at the gap between the turquoise upper arm and the orange wrist. A single hull per link can bridge recesses and report contact before the parts touch. The [RS builder](tools/rs_geometry.py) reads the official STEP assembly tree and [splits the parts](tools/contact_geometry.py) at the base slots, motor mounts and wrist flanges to preserve these clearances.
 
 ## Grippers
 

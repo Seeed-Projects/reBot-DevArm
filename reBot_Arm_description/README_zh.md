@@ -1,6 +1,6 @@
 # reBot Arm B601 机械臂模型
 
-[English](README.md) · [DM 参数](#b601-dm) · [RS 参数](#b601-rs) · [夹爪](#夹爪) · [腕部相机](#腕部相机) · [MuJoCo 示例](#mujoco)
+[English](README.md) · [DM 参数](#b601-dm) · [RS 参数](#b601-rs) · [碰撞模型](#碰撞模型) · [夹爪](#夹爪) · [腕部相机](#腕部相机) · [MuJoCo 示例](#mujoco)
 
 | B601-DM | B601-RS |
 |:--:|:--:|
@@ -131,6 +131,30 @@
 抓取物参数适用于红色方块、蓝色长方体和黄色圆柱。
 
 [RS 详细说明](RS/README_zh.md)
+
+## 碰撞模型
+
+下图只显示 MuJoCo 用于接触计算的碰撞体，颜色区分不同部件。[DM 外观](DM/images/dm-arm.png)和 [RS 外观](RS/images/rs-arm.png)使用独立的显示网格，保留螺孔、字标等细节。
+
+每组左右图使用相同的关节角度、夹爪开口（52 mm）和视角。数量按机械臂本体与标准夹爪启用的 `geom` 统计，不含腕部相机和场景物体。点击表头查看对应版本的 MJCF。
+
+### DM 碰撞模型
+
+| [优化前 · 11 个碰撞体](https://github.com/Seeed-Projects/reBot-DevArm/blob/bec21f7d00116fcfd536cf728dd6c63c392b06dd/Rebot_Arm_description/DM/mjcf/rebotarm_b601_colored.xml) | [优化后 · 290 个碰撞体](DM/mjcf/dm_arm.xml) |
+|:--:|:--:|
+| [![DM 优化前仅掌座和两指参与碰撞，臂身位置留空](DM/images/dm-contacts-before.png)](DM/images/dm-contacts-before.png) | [![DM 分片后的碰撞体覆盖底座、六段连杆、掌座和两指](DM/images/dm-contacts-after.png)](DM/images/dm-contacts-after.png) |
+| 底座及六段连杆 0 个，掌座 1 个，每根夹指 5 个 | 底座及六段连杆 251 个，掌座 25 个，每根夹指 7 个 |
+
+左图中底座和连杆的位置留空，因为旧版只为掌座和两指启用了碰撞。当前 [DM 生成脚本](tools/build_dm_contacts.py)先分离 STL 网格中互不相连的部分，再沿侧板、法兰和腕部凹槽切分，分别生成凸包。这样既能检测臂身接触，也能保留关节活动所需的间隙。
+
+### RS 碰撞模型
+
+| [优化前 · 18 个碰撞体](https://github.com/Seeed-Projects/reBot-DevArm/blob/bb8561f5902a826d7fa5ba6424e7485aa3aa6aa8/Rebot_Arm_description/RS/mjcf/rs_arm.xml) | [优化后 · 492 个碰撞体](RS/mjcf/rs_arm.xml) |
+|:--:|:--:|
+| [![RS 优化前每段连杆用单个凸包，凸包跨过支架与腕部的凹槽](RS/images/rs-contacts-before.png)](RS/images/rs-contacts-before.png) | [![RS 分片后保留青色上臂和橙色腕部之间的间隙](RS/images/rs-contacts-after.png)](RS/images/rs-contacts-after.png) |
+| 底座及六段连杆 7 个，掌座 1 个，每根夹指 5 个 | 底座及六段连杆 379 个，掌座 27 个，每根夹指 43 个 |
+
+看青色上臂与橙色腕部之间的间隙。旧版每段连杆用一个凸包，容易填平凹槽，导致零件还未接触就被判定为碰撞。当前 [RS 生成脚本](tools/rs_geometry.py)按官方 STEP 装配树提取零件，再沿底板安装槽、电机座和腕部法兰[分片](tools/contact_geometry.py)，保留这些间隙。
 
 ## 夹爪
 

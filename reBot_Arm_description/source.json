@@ -10,7 +10,7 @@
       "repository": "Yang-Ci/reBot_Arm_DigitalTwin_RS",
       "commit": "130c65075cfe0116a961e622ef39539331539a1e",
       "snapshot_date": "2026-12-31",
-      "snapshot_sha256": "9a1c94c2584576bdcd5428caf4ef9439138378245a151ca0cb7e3a53a800e293",
+      "snapshot_sha256": "fbacbf37553a5f98b9727233579ad0f4f5f5cc361ef03e76415c882d26c24864",
       "snapshot_format": "SHA-256 of sorted RS file records in UTF-8: sha256, two spaces, path, LF.",
       "step": {
         "path": "hardware/reBot_B601_RS/reBot_B601_RS_v1.0_20260625.step",
@@ -962,6 +962,16 @@
       "sha256": "6568d73467c6228ad9a8a05db90c656019ae558874aefb8ca64ebf3ddb3b8935"
     },
     {
+      "path": "DM/images/dm-contacts-after.png",
+      "sha256": "fbc907bd7bd51c3303a4538c84d8b362ad589ce7ec56f9270ff170d7ac8ae6d4",
+      "transformation": "MuJoCo rendering of 290 enabled arm and gripper collision geoms from Yang-Ci/reBot_Arm_description@4ff5681c791f5dc2b84ac3d75d0a0dadd97e7c83/DM/mjcf/dm_arm.xml. Color by body. J1-J6 (degrees) [0, -3.5, -3.5, 0, 0, -35], opening 52 mm, camera azimuth 91 degrees, elevation -7 degrees."
+    },
+    {
+      "path": "DM/images/dm-contacts-before.png",
+      "sha256": "b637b595a30710a92f92754b94d3b3c18c326da843ccfc892c24c103fc33c9d8",
+      "transformation": "MuJoCo rendering of 11 enabled arm and gripper collision geoms from Seeed-Projects/reBot-DevArm@bec21f7d00116fcfd536cf728dd6c63c392b06dd/Rebot_Arm_description/DM/mjcf/rebotarm_b601_colored.xml. Color by body. J1-J6 (degrees) [0, -3.5, -3.5, 0, 0, -35], opening 52 mm, camera azimuth 91 degrees, elevation -7 degrees."
+    },
+    {
       "path": "DM/images/dm-pinion.gif",
       "sha256": "89be22971148f2213ed7eeb124ce0ee3610de18fc3b7cde01c14454ef691d9f1"
     },
@@ -1616,6 +1626,16 @@
     {
       "path": "RS/images/rs-arm.png",
       "sha256": "c16c36228d591b72021c69362f2ab88606e3e2b8cd6f03ada7371bf9b984ba46"
+    },
+    {
+      "path": "RS/images/rs-contacts-after.png",
+      "sha256": "1dd2d8f4d6d44ea59d8ef246fe3e2f94951903b2a893eb977a75fa3d3aa7f101",
+      "transformation": "MuJoCo rendering of 492 enabled arm and gripper collision geoms from Yang-Ci/reBot_Arm_description@4ff5681c791f5dc2b84ac3d75d0a0dadd97e7c83/RS/mjcf/rs_arm.xml. Color by body. J1-J6 (degrees) [0, 3.5, 3.5, 0, 0, 35], opening 52 mm, camera azimuth 91 degrees, elevation -7 degrees."
+    },
+    {
+      "path": "RS/images/rs-contacts-before.png",
+      "sha256": "ca1396f2fc6603b09ff46e697e554cd1020366a8ab435cbb80c69182435bfa22",
+      "transformation": "MuJoCo rendering of 18 enabled arm and gripper collision geoms from Seeed-Projects/reBot-DevArm@bb8561f5902a826d7fa5ba6424e7485aa3aa6aa8/Rebot_Arm_description/RS/mjcf/rs_arm.xml. Color by body. J1-J6 (degrees) [0, 3.5, 3.5, 0, 0, 35], opening 52 mm, camera azimuth 91 degrees, elevation -7 degrees."
     },
     {
       "path": "RS/images/rs-gripper-contacts.png",
