@@ -1,20 +1,136 @@
 # reBot Arm B601 机械臂模型
 
-[English](README.md) · [DM 说明](DM/README_zh.md) · [RS 说明](RS/README_zh.md) · [夹爪](#夹爪) · [腕部相机](#腕部相机)
+[English](README.md) · [DM 参数](#b601-dm) · [RS 参数](#b601-rs) · [夹爪](#夹爪) · [腕部相机](#腕部相机) · [MuJoCo 示例](#mujoco)
 
 | B601-DM | B601-RS |
 |:--:|:--:|
 | [![DM 彩色整臂](DM/images/dm-arm.png)](DM/README_zh.md) | [![RS 彩色整臂](RS/images/rs-arm.png)](RS/README_zh.md) |
 
-## 选一个入口
+以下参数适用于标准夹爪、未安装腕部相机的模型。使用时只需打开一个入口文件。
 
-| 用途 | DM | RS |
-| --- | --- | --- |
-| ROS 2、RViz、MoveIt、网页和运动学 | [reBot_Arm_DM.urdf](DM/urdf/reBot_Arm_DM.urdf) | [reBot_Arm_RS.urdf](RS/urdf/reBot_Arm_RS.urdf) |
-| MuJoCo 整臂，含标准夹爪和 7 路电机 | [dm_arm.xml](DM/mjcf/dm_arm.xml) | [rs_arm.xml](RS/mjcf/rs_arm.xml) |
-| MuJoCo 抓取，含桌面、物体和俯视相机 | [dm_grasp_scene.xml](DM/mjcf/dm_grasp_scene.xml) | [rs_grasp_scene.xml](RS/mjcf/rs_grasp_scene.xml) |
+## B601-DM
 
-**每次只需打开一个入口。** 两款本体默认都不带腕部相机。抓取场景会加载对应本体，并保留固定的俯视相机。使用标准模型只需对应型号目录。
+| 文件 | 用途 |
+| --- | --- |
+| [reBot_Arm_DM.urdf](DM/urdf/reBot_Arm_DM.urdf) | ROS 2、RViz、MoveIt 和运动学计算 |
+| [dm_arm.xml](DM/mjcf/dm_arm.xml) | MuJoCo 机械臂本体、标准夹爪、碰撞体和 7 路电机 |
+| [dm_grasp_scene.xml](DM/mjcf/dm_grasp_scene.xml) | 自动加载本体，加入桌面、三个抓取物、IK 目标和俯视相机 |
+
+### DM 外观与标准夹爪
+
+| 项目 | 参数 |
+| --- | --- |
+| 显示分件 | 45 个，URDF 与 MuJoCo 共用 |
+| URDF 材质 | 13 种 |
+| 电机与外壳 | 黑色电机、哑黑外壳、银灰色金属件 |
+| seeed studio 字标 | 前臂两侧按 STEP 字形轮廓分色，黄绿色底、黑色字 |
+| 夹指 | 哑黑色 |
+| 滑块 | 石墨灰 |
+| 导轨与齿条 | 银色 |
+| 齿轮与紧固件 | 钢色 |
+| 夹爪电机转子 | 黑色 |
+| 导轨支架 | 黄绿色 |
+| 夹爪行程 | 单指 0–50 mm，总开口 0–100 mm |
+| MuJoCo 灯光 | 头灯、主光、轮廓光，主光投射阴影 |
+
+### DM 七路执行器
+
+本体和抓取场景均有 7 个 `motor`（`model.nu == 7`）。前六路输入关节力矩，第七路输入夹爪驱动力。也可通过 `data.qfrc_applied` 施加外力。
+
+| 输入 | 控制对象 | 执行器 | 仿真范围 |
+| --- | --- | --- | --- |
+| `data.ctrl[0]` | J1 | `joint1_motor` | ±27 N·m |
+| `data.ctrl[1]` | J2 | `joint2_motor` | ±27 N·m |
+| `data.ctrl[2]` | J3 | `joint3_motor` | ±27 N·m |
+| `data.ctrl[3]` | J4 | `joint4_motor` | ±7 N·m |
+| `data.ctrl[4]` | J5 | `joint5_motor` | ±7 N·m |
+| `data.ctrl[5]` | J6 | `joint6_motor` | ±7 N·m |
+| `data.ctrl[6]` | 夹爪 | `joint7_motor` | ±64 N |
+
+第七路通过固定肌腱 `gripper_drive` 驱动双指。输入 `F` 时，左右滑块分别受力 `F/2` 和 `−F/2`。正值张开，负值闭合。直接设置单指行程 `q` 时，左右滑块位移分别为 `q` 和 `−q`。
+
+### DM 抓取场景参数
+
+| 参数 | 数值 |
+| --- | --- |
+| 俯视相机 `overhead_rgb` 垂直视场角 | 50° |
+| 俯视相机世界坐标 (X, Y, Z) | (0.42, 0, 0.86) m |
+| 仿真步长 `timestep` | 0.001 s |
+| 积分器 `integrator` | Euler |
+| 求解器 `solver` | Newton |
+| 最大迭代次数 `iterations` | 100 |
+| 无滑移迭代次数 `noslip_iterations` | 20 |
+| 摩擦锥 `cone` | `pyramidal`（MuJoCo 默认值） |
+| `impratio` | 1（MuJoCo 默认值） |
+| 抓取物 `friction` | `1.5 0.04 0.01` |
+| 抓取物 `solref` | `0.002 1` |
+| 抓取物 `solimp` | `0.98 0.995 0.0005` |
+
+抓取物参数适用于红色方块、蓝色长方体和黄色圆柱。
+
+[DM 详细说明](DM/README_zh.md)
+
+## B601-RS
+
+| 文件 | 用途 |
+| --- | --- |
+| [reBot_Arm_RS.urdf](RS/urdf/reBot_Arm_RS.urdf) | ROS 2、RViz、MoveIt 和运动学计算 |
+| [rs_arm.xml](RS/mjcf/rs_arm.xml) | MuJoCo 机械臂本体、标准夹爪、碰撞体和 7 路电机 |
+| [rs_grasp_scene.xml](RS/mjcf/rs_grasp_scene.xml) | 自动加载本体，加入桌面、三个抓取物、IK 目标和俯视相机 |
+
+### RS 外观与标准夹爪
+
+| 项目 | 参数 |
+| --- | --- |
+| 显示分件 | 42 个，URDF 与 MuJoCo 共用 |
+| URDF 材质 | 9 种 |
+| 电机与外壳 | 黑色电机、阳极氧化银色外壳和银色端盖 |
+| seeed studio 字标 | 黄绿色嵌件上的黑色字标 |
+| 夹指 | 哑黑色 |
+| 滑块 | 石墨灰 |
+| 导轨与齿条 | 银色 |
+| 齿轮与紧固件 | 钢色 |
+| 夹爪电机转子 | 黑色 |
+| 导轨支架 | 黄绿色 |
+| 夹爪行程 | 单指 0–50 mm，总开口 0–100 mm |
+| MuJoCo 灯光 | 头灯、主光、轮廓光，抓取场景另有一盏定向灯 |
+
+### RS 七路执行器
+
+本体和抓取场景均有 7 个 `motor`（`model.nu == 7`）。前六路输入关节力矩，第七路输入夹爪驱动力。也可通过 `data.qfrc_applied` 施加外力。
+
+| 输入 | 控制对象 | 执行器 | 仿真范围 |
+| --- | --- | --- | --- |
+| `data.ctrl[0]` | J1 | `joint1_motor` | ±36 N·m |
+| `data.ctrl[1]` | J2 | `joint2_motor` | ±36 N·m |
+| `data.ctrl[2]` | J3 | `joint3_motor` | ±36 N·m |
+| `data.ctrl[3]` | J4 | `joint4_motor` | ±14 N·m |
+| `data.ctrl[4]` | J5 | `joint5_motor` | ±14 N·m |
+| `data.ctrl[5]` | J6 | `joint6_motor` | ±14 N·m |
+| `data.ctrl[6]` | 夹爪 | `joint7_motor` | ±64 N |
+
+第七路驱动滑动关节 `joint7`，通过等式约束联动 `joint_left` 和 `joint_right`。正值张开，负值闭合。直接设置单指行程 `q` 时，三个滑动关节的位移均为 `q`。
+
+### RS 抓取场景参数
+
+| 参数 | 数值 |
+| --- | --- |
+| 俯视相机 `overhead_rgb` 垂直视场角 | 70° |
+| 俯视相机世界坐标 (X, Y, Z) | (0.34, 0, 0.78) m |
+| 仿真步长 `timestep` | 0.001 s |
+| 积分器 `integrator` | Euler |
+| 求解器 `solver` | Newton |
+| 最大迭代次数 `iterations` | 100 |
+| 无滑移迭代次数 `noslip_iterations` | 0（MuJoCo 默认值） |
+| 摩擦锥 `cone` | `elliptic` |
+| `impratio` | 100 |
+| 抓取物 `friction` | `3.5 0.08 0.01` |
+| 抓取物 `solref` | `0.002 1` |
+| 抓取物 `solimp` | `0.4 0.995 0.0005` |
+
+抓取物参数适用于红色方块、蓝色长方体和黄色圆柱。
+
+[RS 详细说明](RS/README_zh.md)
 
 ## 夹爪
 
@@ -36,7 +152,7 @@
 |:--:|:--:|
 | [![Orbbec Gemini 2 腕部装配与机身特写](Camera/images/gemini2-mujoco.png)](Camera/images/gemini2-mujoco.png) | [![UVC 32 × 32 mm 腕部装配与机身特写](Camera/images/uvc32-mujoco.png)](Camera/images/uvc32-mujoco.png) |
 
-两款机械臂均可选装下列四款腕部相机。点击名称查看装配 URDF，点击图片放大。在 `reBot_Arm_description/` 下任选一条命令即可预览。
+两款机械臂均可选装这四款腕部相机。点击名称查看装配 URDF，点击图片放大。在 `reBot_Arm_description/` 下任选一条命令即可预览。
 
 ```bash
 python -m tools.wrist_cameras DM/mjcf/dm_arm.xml d405
@@ -65,10 +181,7 @@ print([model.actuator(i).name for i in range(model.nu)])
 mj.mj_step(model, data)
 ```
 
-- 两款都用 `data.ctrl[0:6]` 控制六个手臂关节，`data.ctrl[6]` 控制夹爪。`motor` 接收力矩或驱动力指令。目标位置需要配合控制器使用。
-- DM 继续支持 `data.qfrc_applied`。用外力单独控制时保持 `data.ctrl[:] = 0`，避免同一自由度重复施力。抓取场景含自由物体，按关节名称查找速度索引。
-- 两款夹爪单侧行程均为 0–50 mm。直接设置位姿时，DM 左右指位移分别为 `q`、`-q`，RS 的两个滑块均为 `q`。齿轮关系见各自说明。
-- RS 抓取场景沿用 [RS 数字孪生的场景](https://github.com/Yang-Ci/reBot_Arm_DigitalTwin_RS/commit/130c65075cfe0116a961e622ef39539331539a1e)，俯视相机垂直视场角为 70°，采用椭圆摩擦锥和 `impratio="100"`，三个抓取物共用 `solimp="0.4 0.995 0.0005"`。
+仅使用外力控制时，设置 `data.ctrl[:] = 0`，避免力叠加。抓取场景含自由物体，建议按关节名施力，例如 `data.joint("joint1").qfrc_applied[0] = 1.0`。位置控制需要配合控制器使用。
 
 ## 模型和共用资源
 

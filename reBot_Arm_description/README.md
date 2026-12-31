@@ -1,20 +1,136 @@
 # reBot Arm B601 models
 
-[简体中文](README_zh.md) · [DM guide](DM/README.md) · [RS guide](RS/README.md) · [Grippers](#grippers) · [Wrist cameras](#wrist-cameras)
+[简体中文](README_zh.md) · [DM specifications](#b601-dm) · [RS specifications](#b601-rs) · [Grippers](#grippers) · [Wrist cameras](#wrist-cameras) · [MuJoCo example](#mujoco)
 
 | B601-DM | B601-RS |
 |:--:|:--:|
 | [![DM arm](DM/images/dm-arm.png)](DM/README.md) | [![RS arm](RS/images/rs-arm.png)](RS/README.md) |
 
-## Choose one entry point
+These specifications apply to the standard gripper with no wrist camera installed. Choose one file for your task.
 
-| Task | DM | RS |
-| --- | --- | --- |
-| ROS 2, RViz, MoveIt, web and kinematics | [reBot_Arm_DM.urdf](DM/urdf/reBot_Arm_DM.urdf) | [reBot_Arm_RS.urdf](RS/urdf/reBot_Arm_RS.urdf) |
-| MuJoCo arm with the standard gripper and seven motors | [dm_arm.xml](DM/mjcf/dm_arm.xml) | [rs_arm.xml](RS/mjcf/rs_arm.xml) |
-| MuJoCo tabletop, grasp objects and overhead camera | [dm_grasp_scene.xml](DM/mjcf/dm_grasp_scene.xml) | [rs_grasp_scene.xml](RS/mjcf/rs_grasp_scene.xml) |
+## B601-DM
 
-**Open one entry point.** Both arms ship without a wrist camera. The grasp scenes include the corresponding arm and a fixed overhead camera. The standard models work with just the selected arm directory.
+| File | Use |
+| --- | --- |
+| [reBot_Arm_DM.urdf](DM/urdf/reBot_Arm_DM.urdf) | ROS 2, RViz, MoveIt and kinematics |
+| [dm_arm.xml](DM/mjcf/dm_arm.xml) | MuJoCo arm, standard gripper, collision geometry and seven motors |
+| [dm_grasp_scene.xml](DM/mjcf/dm_grasp_scene.xml) | Loads the arm and adds a table, three grasp objects, an IK target and an overhead camera |
+
+### DM appearance and standard gripper
+
+| Item | Specification |
+| --- | --- |
+| Visual meshes | 45 shared by URDF and MuJoCo |
+| URDF materials | 13 |
+| Motors and housings | Black motors, matte black covers and silver-grey metal parts |
+| seeed studio wordmark | Black lettering on lime inlays on both sides of the forearm, following the STEP outlines |
+| Fingers | Matte black |
+| Carriages | Graphite grey |
+| Rails and racks | Silver |
+| Pinion and fasteners | Steel |
+| Gripper motor rotor | Black |
+| Rail bracket | Lime green |
+| Gripper travel | 0–50 mm per finger, 0–100 mm total opening |
+| MuJoCo lighting | Headlight, key light with shadows and rim light |
+
+### DM motor inputs
+
+Both XML entry points define seven `motor` actuators (`model.nu == 7`). The first six inputs command joint torque. The seventh commands gripper force. Use `data.qfrc_applied` for external forces.
+
+| Input | Target | Actuator | Simulation range |
+| --- | --- | --- | --- |
+| `data.ctrl[0]` | J1 | `joint1_motor` | ±27 N·m |
+| `data.ctrl[1]` | J2 | `joint2_motor` | ±27 N·m |
+| `data.ctrl[2]` | J3 | `joint3_motor` | ±27 N·m |
+| `data.ctrl[3]` | J4 | `joint4_motor` | ±7 N·m |
+| `data.ctrl[4]` | J5 | `joint5_motor` | ±7 N·m |
+| `data.ctrl[5]` | J6 | `joint6_motor` | ±7 N·m |
+| `data.ctrl[6]` | Gripper | `joint7_motor` | ±64 N |
+
+The seventh motor drives both fingers through the fixed tendon `gripper_drive`. An input `F` applies `F/2` to the left slide and `−F/2` to the right. Positive values open the gripper and negative values close it. For direct pose assignment, set the slides to `q` and `−q`.
+
+### DM grasp scene settings
+
+| Parameter | Value |
+| --- | --- |
+| `overhead_rgb` vertical field of view | 50° |
+| Overhead camera world position (X, Y, Z) | (0.42, 0, 0.86) m |
+| Time step `timestep` | 0.001 s |
+| Integrator `integrator` | Euler |
+| Solver `solver` | Newton |
+| Iteration limit `iterations` | 100 |
+| No-slip iterations `noslip_iterations` | 20 |
+| Friction cone `cone` | `pyramidal` (MuJoCo default) |
+| `impratio` | 1 (MuJoCo default) |
+| Object `friction` | `1.5 0.04 0.01` |
+| Object `solref` | `0.002 1` |
+| Object `solimp` | `0.98 0.995 0.0005` |
+
+Object settings apply to the red cube, blue block and yellow cylinder.
+
+[DM model guide](DM/README.md)
+
+## B601-RS
+
+| File | Use |
+| --- | --- |
+| [reBot_Arm_RS.urdf](RS/urdf/reBot_Arm_RS.urdf) | ROS 2, RViz, MoveIt and kinematics |
+| [rs_arm.xml](RS/mjcf/rs_arm.xml) | MuJoCo arm, standard gripper, collision geometry and seven motors |
+| [rs_grasp_scene.xml](RS/mjcf/rs_grasp_scene.xml) | Loads the arm and adds a table, three grasp objects, an IK target and an overhead camera |
+
+### RS appearance and standard gripper
+
+| Item | Specification |
+| --- | --- |
+| Visual meshes | 42 shared by URDF and MuJoCo |
+| URDF materials | 9 |
+| Motors and housings | Black motors, anodized silver housings and silver end caps |
+| seeed studio wordmark | Black lettering on a lime inlay |
+| Fingers | Matte black |
+| Carriages | Graphite grey |
+| Rails and racks | Silver |
+| Pinion and fasteners | Steel |
+| Gripper motor rotor | Black |
+| Rail bracket | Lime green |
+| Gripper travel | 0–50 mm per finger, 0–100 mm total opening |
+| MuJoCo lighting | Headlight, key light and rim light, plus a directional light in the grasp scene |
+
+### RS motor inputs
+
+Both XML entry points define seven `motor` actuators (`model.nu == 7`). The first six inputs command joint torque. The seventh commands gripper force. Use `data.qfrc_applied` for external forces.
+
+| Input | Target | Actuator | Simulation range |
+| --- | --- | --- | --- |
+| `data.ctrl[0]` | J1 | `joint1_motor` | ±36 N·m |
+| `data.ctrl[1]` | J2 | `joint2_motor` | ±36 N·m |
+| `data.ctrl[2]` | J3 | `joint3_motor` | ±36 N·m |
+| `data.ctrl[3]` | J4 | `joint4_motor` | ±14 N·m |
+| `data.ctrl[4]` | J5 | `joint5_motor` | ±14 N·m |
+| `data.ctrl[5]` | J6 | `joint6_motor` | ±14 N·m |
+| `data.ctrl[6]` | Gripper | `joint7_motor` | ±64 N |
+
+The seventh motor drives the slide joint `joint7`. Equality constraints couple it to `joint_left` and `joint_right`. Positive values open the gripper and negative values close it. For direct pose assignment, set all three slides to `q`.
+
+### RS grasp scene settings
+
+| Parameter | Value |
+| --- | --- |
+| `overhead_rgb` vertical field of view | 70° |
+| Overhead camera world position (X, Y, Z) | (0.34, 0, 0.78) m |
+| Time step `timestep` | 0.001 s |
+| Integrator `integrator` | Euler |
+| Solver `solver` | Newton |
+| Iteration limit `iterations` | 100 |
+| No-slip iterations `noslip_iterations` | 0 (MuJoCo default) |
+| Friction cone `cone` | `elliptic` |
+| `impratio` | 100 |
+| Object `friction` | `3.5 0.08 0.01` |
+| Object `solref` | `0.002 1` |
+| Object `solimp` | `0.4 0.995 0.0005` |
+
+Object settings apply to the red cube, blue block and yellow cylinder.
+
+[RS model guide](RS/README.md)
 
 ## Grippers
 
@@ -65,10 +181,7 @@ print([model.actuator(i).name for i in range(model.nu)])
 mj.mj_step(model, data)
 ```
 
-- `data.ctrl[0:6]` commands arm torques and `data.ctrl[6]` commands gripper force. Use a controller for position targets. Each arm keeps its own motor limits.
-- DM still supports `data.qfrc_applied`. For external-force control alone, keep `data.ctrl[:] = 0` to avoid double actuation. Use joint names to locate DOFs since scenes include free objects.
-- Each slide travels 0–50 mm. For direct pose assignment use `q` and `-q` for the two DM fingers and `q` for both RS slides. See the arm guides for pinion coupling.
-- The RS scene matches [the RS digital twin](https://github.com/Yang-Ci/reBot_Arm_DigitalTwin_RS/commit/130c65075cfe0116a961e622ef39539331539a1e). It uses a 70° vertical overhead field of view, an elliptic friction cone, `impratio="100"` and `solimp="0.4 0.995 0.0005"` on all three grasp objects.
+For external forces alone, set `data.ctrl[:] = 0` to avoid adding motor force. The scenes contain free objects, so address joints by name, for example `data.joint("joint1").qfrc_applied[0] = 1.0`. Position targets require a controller.
 
 ## Models and shared assets
 
