@@ -33,7 +33,7 @@ mj.mj_forward(model, data)
 print(data.site("tcp").xpos, data.joint("pinion_joint").qpos[0])
 ```
 
-在仓库根目录执行 `python -m tools.wrist_cameras RS/mjcf/rs_grasp_scene.xml d435i` 可选装 D435i。也可以用 [Python 接口](../Camera/README.md#mount-a-camera)切换 `d405`、`d435i`、`gemini2`、`uvc32`。DigitalTwin_RS 启动时默认加载 D405。
+在 `reBot_Arm_description/` 下执行 `python -m tools.wrist_cameras RS/mjcf/rs_grasp_scene.xml d435i` 可选装 D435i。也可以用 [Python 接口](../Camera/README.md#mount-a-camera)切换 `d405`、`d435i`、`gemini2`、`uvc32`。DigitalTwin_RS 默认不装腕部相机。按 `C` 或使用相机选择窗口可装配、更换和卸下腕部相机。
 
 ## 关节坐标与限位
 

@@ -36,7 +36,7 @@
 |:--:|:--:|
 | [![Orbbec Gemini 2 腕部装配与机身特写](Camera/images/gemini2-mujoco.png)](Camera/images/gemini2-mujoco.png) | [![UVC 32 × 32 mm 腕部装配与机身特写](Camera/images/uvc32-mujoco.png)](Camera/images/uvc32-mujoco.png) |
 
-两款机械臂均可选装下列四款腕部相机。点击名称查看装配 URDF，点击图片放大。在仓库根目录任选一条命令即可预览。
+两款机械臂均可选装下列四款腕部相机。点击名称查看装配 URDF，点击图片放大。在 `reBot_Arm_description/` 下任选一条命令即可预览。
 
 ```bash
 python -m tools.wrist_cameras DM/mjcf/dm_arm.xml d405
@@ -45,7 +45,7 @@ python -m tools.wrist_cameras RS/mjcf/rs_grasp_scene.xml d435i
 
 相机参数可选 `d405`、`d435i`、`gemini2`、`uvc32`。标准和柔性夹爪的本体、抓取场景均可使用。[加载工具](tools/wrist_cameras.py)在内存中加入机身、支架、碰撞体和 `wrist_rgb` 视角，不修改原始 XML。[Python 调用示例](Camera/README.md#mount-a-camera)
 
-数字孪生启动时自行加载相机。DigitalTwin_DM 保留四个没有机身的光学视角，DigitalTwin_RS 默认安装 D405，并支持切换相机。
+DM 和 RS 数字孪生默认不安装腕部相机。选装后，`wrist_rgb` 随当前相机切换。切回「无相机」会关闭腕部画面和相机碰撞，俯视相机继续工作。
 
 [相机目录与文件用途](Camera/README.md#camera-files) · [支架对比图](Camera/images/wrist-mounts.png) · [相机参数](Camera/config/wrist_cameras.json)
 

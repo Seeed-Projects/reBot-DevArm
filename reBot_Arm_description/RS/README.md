@@ -33,7 +33,7 @@ mj.mj_forward(model, data)
 print(data.site("tcp").xpos, data.joint("pinion_joint").qpos[0])
 ```
 
-To try a D435i, run `python -m tools.wrist_cameras RS/mjcf/rs_grasp_scene.xml d435i` from the repository root. The [Python API](../Camera/README.md#mount-a-camera) switches among `d405`, `d435i`, `gemini2` and `uvc32`. DigitalTwin_RS mounts the D405 at startup.
+To try a D435i, run `python -m tools.wrist_cameras RS/mjcf/rs_grasp_scene.xml d435i` from `reBot_Arm_description/`. The [Python API](../Camera/README.md#mount-a-camera) switches among `d405`, `d435i`, `gemini2` and `uvc32`. DigitalTwin_RS starts without a wrist camera. Press `C` or use the camera selector to mount, switch or remove it.
 
 ## Joint frames and limits
 

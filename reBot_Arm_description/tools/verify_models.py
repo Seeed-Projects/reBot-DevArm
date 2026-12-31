@@ -173,9 +173,11 @@ def verify_cameras(description):
     shared = description / 'Camera'
     config = json.loads((shared / 'config/wrist_cameras.json').read_text(encoding='utf8'))
     # Verify optional fragments independently of the bare arm definitions.
-    views = ET.Element("views")
-    for fragment in ("wrist_rgb.xml", "extra_views.xml"):
-        views.extend(load_mjcf(description, shared / "mjcf" / fragment))
+    views = load_mjcf(description, shared / "mjcf/wrist_rgb.xml")
+    if [c.get("name") for c in views.iter("camera")] != ["wrist_rgb"]:
+        raise ValueError("Expected one switchable wrist frame")
+    if set(config) != {"d405", "d435i", "gemini2", "uvc32"}:
+        raise ValueError("Incomplete wrist camera configuration")
     assets = load_mjcf(description, shared / "mjcf/assets.xml")
     for mesh in assets.iter("mesh"):
         if mesh.get("file"):
@@ -195,12 +197,18 @@ def verify_cameras(description):
         for asset in ET.parse(urdf).findall('.//*[@filename]'):
             contained(shared, urdf.parent / asset.attrib['filename'])
         contained(shared, f'images/{name}-mujoco.png')
-        view = 'wrist_rgb' if name == 'd405' else f'wrist_{name}_rgb'
         reference = assembly['camera']
+        if (len(reference["pos"]) != 3 or len(reference["quat"]) != 4
+                or not all(math.isfinite(x) for x in reference["pos"] + reference["quat"])
+                or not math.isclose(math.hypot(*reference["quat"]), 1, abs_tol=1e-8)
+                or not 0 < reference["fovy"] < 180):
+            raise ValueError(f'Invalid wrist optics: {name}')
         missing = set(assembly["geoms"] + assembly["contacts"]) - geom_names
         if missing:
             raise ValueError(f'Missing geometry for {name}: {sorted(missing)}')
-        sensor = views.find(f'.//camera[@name="{view}"]')
+        if name != "d405":
+            continue  # The other poses are applied from the configuration on selection.
+        sensor = views.find(".//camera[@name='wrist_rgb']")
         if sensor is None or any(
             len(vector(sensor, key)) != len(values)
             or any(not math.isclose(a, b, rel_tol=0, abs_tol=1e-11)

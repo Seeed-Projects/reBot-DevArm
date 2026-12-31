@@ -264,19 +264,18 @@ def build():
             "camera": {**pose(optical), "fovy": 62.82},
         }
 
-    def view(name):
-        camera = definitions[name]["camera"]
-        label = "wrist_rgb" if name == "d405" else f"wrist_{name}_rgb"
+    def view():
+        # The mounted assembly supplies the active pose at runtime.
+        camera = definitions["d405"]["camera"]
         pos, quat = (" ".join(f"{v:.13g}" for v in camera[key]) for key in ("pos", "quat"))
-        return (f'  <camera name="{label}" mode="fixed" pos="{pos}" '
+        return (f'  <camera name="wrist_rgb" mode="fixed" pos="{pos}" '
                 f'quat="{quat}" fovy="{camera["fovy"]}"/>')
 
     collision = SOURCE / "meshes/collision/cameras.xml"
     files[collision] = contact_xml(collision, hulls)
     files[SOURCE / "mjcf/assets.xml"] = include_xml(assets)
     files[SOURCE / "mjcf/geoms.xml"] = include_xml(geoms)
-    files[SOURCE / "mjcf/wrist_rgb.xml"] = include_xml([view("d405")])
-    files[SOURCE / "mjcf/extra_views.xml"] = include_xml(view(k) for k in ("d435i", "gemini2", "uvc32"))
+    files[SOURCE / "mjcf/wrist_rgb.xml"] = include_xml([view()])
     files[SOURCE / "config/wrist_cameras.json"] = json_bytes(definitions)
     return files
 

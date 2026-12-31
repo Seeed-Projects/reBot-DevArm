@@ -20,7 +20,7 @@ plate in the v1.0 assembly before generating visual and contact geometry.
 
 ## RS model lineage
 
-The [previous MJCF archive](https://github.com/Seeed-Projects/reBot-DevArm/tree/bb8561f5902a826d7fa5ba6424e7485aa3aa6aa8/reBot_Arm_description/RS)
+The [previous MJCF archive](https://github.com/Seeed-Projects/reBot-DevArm/tree/bb8561f5902a826d7fa5ba6424e7485aa3aa6aa8/Rebot_Arm_description/RS)
 tracked the [RS DigitalTwin](https://github.com/Yang-Ci/reBot_Arm_DigitalTwin_RS)
 and credited `LAN-GER/reBot-B601-RS-for-mujoco_sim` at
 `1249cb6efdf393ba636056fc41df30dc6ba389aa`. The [original source record](https://github.com/Yang-Ci/reBot_Arm_DigitalTwin_RS/blob/aa807cf2affe85b13b86221159871aae7742c01b/rebotarm_ros2_RS/src/rebotarm_mujoco_rs/README.md)

@@ -7,9 +7,9 @@ This directory provides 32×32 UVC, RealSense D405, RealSense D435i and Orbbec G
 <a id="mount-a-camera"></a>
 ## Mount a camera · 选装腕部相机
 
-Direct URDF and MJCF loading leaves the wrist empty. The grasp scenes retain `overhead_rgb`. The same [loader](../tools/wrist_cameras.py) works with standard and soft grippers on either arm. Run from the repository root with MuJoCo installed.
+Direct URDF and MJCF loading leaves the wrist empty. The grasp scenes retain `overhead_rgb`. The same [loader](../tools/wrist_cameras.py) works with standard and soft grippers on either arm. Run from `reBot_Arm_description/` with MuJoCo installed.
 
-直接打开 URDF 或 MJCF 时默认不带腕部相机。抓取场景保留 `overhead_rgb`。两款机械臂的标准和柔性夹爪均可选装。安装 MuJoCo 后，在仓库根目录任选一条命令预览。
+直接打开 URDF 或 MJCF 时默认不带腕部相机。抓取场景保留 `overhead_rgb`。两款机械臂的标准和柔性夹爪均可选装。安装 MuJoCo 后，在 `reBot_Arm_description/` 下任选一条命令预览。
 
 ```bash
 python -m tools.wrist_cameras DM/mjcf/dm_arm.xml d405
@@ -108,8 +108,7 @@ Camera/
 ├── mjcf/
 │   ├── assets.xml             Mesh, texture and material definitions
 │   ├── geoms.xml              Camera bodies, brackets and contact geometry
-│   ├── wrist_rgb.xml          D405 optics for the optional assembly and twin views
-│   └── extra_views.xml        Three additional fixed views for DigitalTwin_DM
+│   └── wrist_rgb.xml          Shared optical frame for the selected assembly
 ├── source/                    Original Xacro and CAD files for rebuilding
 ├── textures/                  Optical coatings, front panels and PCB artwork
 ├── urdf/                      One mounting assembly per camera
@@ -121,8 +120,8 @@ Camera/
 | Consumer / 使用方 | Files loaded / 使用内容 |
 | --- | --- |
 | Standard models / 标准模型 | Both arms and their grasp scenes load without `Camera/`. 默认本体和抓取场景不读取本目录。 |
-| DigitalTwin_DM | [wrist_rgb.xml](mjcf/wrist_rgb.xml) and [extra_views.xml](mjcf/extra_views.xml) provide four fixed optical views. 保留四个固定视角，无相机外壳。 |
-| Optional assembly / 选装相机与 DigitalTwin_RS | [assets.xml](mjcf/assets.xml), [geoms.xml](mjcf/geoms.xml), [cameras.xml](meshes/collision/cameras.xml) and [wrist_rgb.xml](mjcf/wrist_rgb.xml) define the assemblies and default view. The [switching configuration](config/wrist_cameras.json) selects one at runtime. 加载机身、支架、碰撞和默认视角，运行时按配置切换。 |
+| DigitalTwin_DM & DigitalTwin_RS | Both start without a wrist camera. Select an assembly with `C`. 两款默认均无腕部相机，按 `C` 循环选装或卸下。 |
+| Optional assembly / 选配组件 | [assets.xml](mjcf/assets.xml), [geoms.xml](mjcf/geoms.xml) and [cameras.xml](meshes/collision/cameras.xml) supply the housing, bracket and contact hulls. The [camera configuration](config/wrist_cameras.json) updates [wrist_rgb](mjcf/wrist_rgb.xml) for the selected camera. 启用相机后，机身、支架、碰撞与视角随型号切换。 |
 | URDF and web / 网页 | The selected [assembly URDF](urdf/) references meshes and textures. 网页按所选相机读取网格与贴图。 |
 | Rebuilding / 重建 | [source/](source/) contains the original mounting CAD and Xacro files. 原始文件供开发工具重新生成模型使用。 |
 | Documentation / 说明 | [images/](images/) contains previews. [licenses/](licenses/) and [source.json](source.json) record licensing and provenance. 预览图、许可和来源记录不参与仿真。 |

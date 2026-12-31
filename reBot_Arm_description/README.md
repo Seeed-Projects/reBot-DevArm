@@ -36,7 +36,7 @@ The simulation treats the soft fingers as rigid in their unloaded shape. It uses
 |:--:|:--:|
 | [![Orbbec Gemini 2 wrist mount and close-up](Camera/images/gemini2-mujoco.png)](Camera/images/gemini2-mujoco.png) | [![UVC 32 × 32 mm wrist mount and close-up](Camera/images/uvc32-mujoco.png)](Camera/images/uvc32-mujoco.png) |
 
-The four wrist cameras are optional for both arms. Select a name to open the assembly URDF or an image for the full-size view. To preview a camera in MuJoCo, run either command from the repository root.
+The four wrist cameras are optional for both arms. Select a name to open the assembly URDF or an image for the full-size view. To preview a camera in MuJoCo, run either command from `reBot_Arm_description/`.
 
 ```bash
 python -m tools.wrist_cameras DM/mjcf/dm_arm.xml d405
@@ -45,7 +45,7 @@ python -m tools.wrist_cameras RS/mjcf/rs_grasp_scene.xml d435i
 
 Use `d405`, `d435i`, `gemini2` or `uvc32` with any arm or grasp scene, including the soft gripper. The [camera loader](tools/wrist_cameras.py) adds the housing, mount, contacts and `wrist_rgb` view in memory. The XML on disk stays unchanged. [Python example](Camera/README.md#mount-a-camera)
 
-The digital twins enable their own camera settings at startup. DigitalTwin_DM provides four optical views without a housing. DigitalTwin_RS mounts the D405 and supports switching cameras.
+Both digital twins start without a wrist camera. After installation, `wrist_rgb` follows the selected assembly. Removing it stops the wrist stream and disables camera contacts while the overhead view stays available.
 
 [Camera files and their uses](Camera/README.md#camera-files) · [Mount comparison](Camera/images/wrist-mounts.png) · [Camera parameters](Camera/config/wrist_cameras.json)
 

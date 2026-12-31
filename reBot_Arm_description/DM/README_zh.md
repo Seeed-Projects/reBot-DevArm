@@ -43,18 +43,9 @@ DM 沿用自己的机械结构，按官方 [B601-DM v1.1 STEP](https://github.co
 
 ### 腕部相机
 
-直接打开两个 XML 时均不加载腕部相机。在仓库根目录执行 `python -m tools.wrist_cameras DM/mjcf/dm_arm.xml d405` 即可在 `end_link` 上安装 D405。[相机加载工具](../Camera/README.md#mount-a-camera)也支持抓取场景和柔性夹爪。
+直接打开两个 XML 时均不加载腕部相机。在 `reBot_Arm_description/` 下执行 `python -m tools.wrist_cameras DM/mjcf/dm_arm.xml d405` 即可在 `end_link` 上安装 D405。[相机加载工具](../Camera/README.md#mount-a-camera)也支持抓取场景和柔性夹爪。
 
-DigitalTwin_DM 启动时单独加入下列四个光学视角，保持原有机身外观、质量和碰撞参数。
-
-| 相机 | MuJoCo 相机名 |
-| --- | --- |
-| RealSense D405 | `wrist_rgb` |
-| RealSense D435i | `wrist_d435i_rgb` |
-| Orbbec Gemini 2 | `wrist_gemini2_rgb` |
-| 32×32 UVC ET-S231 | `wrist_uvc32_rgb` |
-
-在 DigitalTwin_DM 中用 `renderer.update_scene(data, camera="wrist_rgb")` 选择视角。抓取场景始终保留固定的 `overhead_rgb` 俯视相机。
+DigitalTwin_DM 默认不装腕部相机。可在网页「图层 → 腕部相机」中选择 `d405`、`d435i`、`gemini2` 或 `uvc32`，也可以在 MuJoCo 窗口按 `C` 循环切换。机身、支架、碰撞和 `wrist_rgb` 视角会同步更新。选择「无相机」后，腕部停止发布画面，抓取场景保留 `overhead_rgb`。
 
 ### 七路电机控制
 

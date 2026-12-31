@@ -43,18 +43,9 @@ The arm embeds the 13 URDF material definitions so standalone viewers and Digita
 
 ### Wrist cameras
 
-Both XML files open without a wrist camera. To mount a D405 on the `end_link` frame, run `python -m tools.wrist_cameras DM/mjcf/dm_arm.xml d405` from the repository root. The [camera loader](../Camera/README.md#mount-a-camera) also supports the grasp scene and the soft gripper.
+Both XML files open without a wrist camera. To mount a D405 on the `end_link` frame, run `python -m tools.wrist_cameras DM/mjcf/dm_arm.xml d405` from `reBot_Arm_description/`. The [camera loader](../Camera/README.md#mount-a-camera) also supports the grasp scene and the soft gripper.
 
-DigitalTwin_DM adds the following optical views at startup without adding a housing, bracket, mass or collision geometry.
-
-| Camera | MuJoCo name |
-| --- | --- |
-| RealSense D405 | `wrist_rgb` |
-| RealSense D435i | `wrist_d435i_rgb` |
-| Orbbec Gemini 2 | `wrist_gemini2_rgb` |
-| 32×32 UVC ET-S231 | `wrist_uvc32_rgb` |
-
-In DigitalTwin_DM, select a view with `renderer.update_scene(data, camera="wrist_rgb")`. The fixed `overhead_rgb` camera remains in the grasp scene even when no wrist camera is attached.
+DigitalTwin_DM starts without a wrist camera. Choose `d405`, `d435i`, `gemini2` or `uvc32` under **Layers → Wrist camera** or press `C` in the MuJoCo viewer. The housing, mount, contacts and `wrist_rgb` pose switch together. Selecting **No camera** stops the wrist stream. The grasp scene retains `overhead_rgb`.
 
 ### Seven motor controls
 
@@ -106,7 +97,7 @@ python3 tools/check_dm_contacts.py --samples 20000 --seed 31337
 
 The arm uses the same 16-tooth transmission as the URDF. Each finger travels 0–50 mm. Moving `finger_left` by `s` metres moves `finger_right` by `-s` and turns the pinion by `118.110641345 * s` radians about −X. The rotor and shaft fasteners follow the gear.
 
-URDF uses `mimic` and MuJoCo uses two equality constraints. The extra `pinion_joint` coordinate is passive. Access joints by name. When writing a pose directly, set all three coordinates before calling `mj_forward`. This example runs from the repository root and sets a nominal 50 mm opening.
+URDF uses `mimic` and MuJoCo uses two equality constraints. The extra `pinion_joint` coordinate is passive. Access joints by name. When writing a pose directly, set all three coordinates before calling `mj_forward`. This example runs from `reBot_Arm_description/` and sets a nominal 50 mm opening.
 
 ```python
 import mujoco as mj

@@ -10,7 +10,7 @@
       "repository": "Yang-Ci/reBot_Arm_DigitalTwin_RS",
       "commit": "130c65075cfe0116a961e622ef39539331539a1e",
       "snapshot_date": "2026-12-31",
-      "snapshot_sha256": "1501a6cb89c4d50a46b9258a187841bf19606407468343a22c5ea86548ac9638",
+      "snapshot_sha256": "9a1c94c2584576bdcd5428caf4ef9439138378245a151ca0cb7e3a53a800e293",
       "snapshot_format": "SHA-256 of sorted RS file records in UTF-8: sha256, two spaces, path, LF.",
       "step": {
         "path": "hardware/reBot_B601_RS/reBot_B601_RS_v1.0_20260625.step",
@@ -56,7 +56,7 @@
     },
     {
       "path": "Camera/README.md",
-      "sha256": "67b21ce5fd568188111ff444cb63e253d184ed190400549d7946f356ae673401",
+      "sha256": "ca8463d2adc2bb14f502a32efb051734958bae753035c8dc4d954c89f2e60aac",
       "provenance": "Camera/source.json"
     },
     {
@@ -768,11 +768,6 @@
       "provenance": "Camera/source.json"
     },
     {
-      "path": "Camera/mjcf/extra_views.xml",
-      "sha256": "5bcf51fee624cc1e85ffc55ff0f438f18a71bfa45fd609339873c6c4b8d08f0d",
-      "provenance": "Camera/source.json"
-    },
-    {
       "path": "Camera/mjcf/geoms.xml",
       "sha256": "407e1dcb486c0be7fa18ffaebbb8117a90e938bd4a563bb2aad32238228a824f",
       "provenance": "Camera/source.json"
@@ -948,11 +943,11 @@
     },
     {
       "path": "DM/README.md",
-      "sha256": "ac3da1636dfdb91599cb08bcadec882192314b2b90e5104a4933fb14a53d75fd"
+      "sha256": "d1873c1c29d14e9932c3c10b5943e343007229aa4a3fcefb4ed833a3ec135011"
     },
     {
       "path": "DM/README_zh.md",
-      "sha256": "c50491c367366d944e1edcd5730fc223985647b5ff5fb0613b0e67dd1ea967a2"
+      "sha256": "68d01863e9e5cbdbe3e02ca69d193d42dcf081fb29470ba34b594c586e12c65a"
     },
     {
       "path": "DM/config/dm_step.json",
@@ -1563,7 +1558,7 @@
       "source_commit": "7456d8bc3cc6d9c470680988543f90bc8f3b03b0",
       "source_path": "reBotArm_ros2_DM/src/rebotarm_mujoco/models/rebotarm_b601_colored.xml",
       "source_sha256": "902fdcab1bedc970eb3046fa0f49b38f71fee712cdb79b4cbf2ed50b217c182c",
-      "transformation": "Local mesh references, separate fixed and rotating palm visuals, couple opposed slides and passive pinion to finger_left. Palm and finger inertials from LAN-GER/Rebot-PolicyIK@aa768775bb1807baf33d93323ca1f35ea383a8c5 (models/dm/dm_reach.xml), matching the DM URDF. Expose 32 N and 0.024 m/s per finger to external controllers. Align base and arm full inertias with the URDF, enable full-arm contacts, split palm and finger hulls, and include moving racks. Place tcp at end_link with grasp_center and tcp_legacy sites. Define seven motors inline, including a fixed tendon distributing the gripper force equally across the opposed slides. External joint forces remain supported. Extract the arm and gripper into a reusable model. Use the DM STEP surfaces and the shared DM URDF palette. Match RS finishes, headlight and directional lights, with a shadow-casting key. Hide finger contact overlays. Use a bare wrist by default. The DM digital twin mounts four optical views at runtime. Wrist assemblies are optional."
+      "transformation": "Local mesh references, separate fixed and rotating palm visuals, couple opposed slides and passive pinion to finger_left. Palm and finger inertials from LAN-GER/Rebot-PolicyIK@aa768775bb1807baf33d93323ca1f35ea383a8c5 (models/dm/dm_reach.xml), matching the DM URDF. Expose 32 N and 0.024 m/s per finger to external controllers. Align base and arm full inertias with the URDF, enable full-arm contacts, split palm and finger hulls, and include moving racks. Place tcp at end_link with grasp_center and tcp_legacy sites. Define seven motors inline, including a fixed tendon distributing the gripper force equally across the opposed slides. External joint forces remain supported. Extract the arm and gripper into a reusable model. Use the DM STEP surfaces and the shared DM URDF palette. Match RS finishes, headlight and directional lights, with a shadow-casting key. Hide finger contact overlays. Use a bare wrist by default. The DM digital twin supports one optional wrist assembly at a time."
     },
     {
       "path": "DM/mjcf/dm_grasp_scene.xml",
@@ -1588,15 +1583,15 @@
     },
     {
       "path": "RS/README.md",
-      "sha256": "09d9fda412696334a74498d1c975f2a8cd06c98b56ce42ebe67f6a12e38ba209"
+      "sha256": "71ea3f5dabb743b4a39a6b434a85be2ba6d861a555dae993381580478adaa2e2"
     },
     {
       "path": "RS/README_zh.md",
-      "sha256": "1c7d64fde120e5544d1f9566f45ffc1cc1961f8b7eb793637d422fe006e0d337"
+      "sha256": "543aa94ef50690f634dd951cc37f72e87fbf85e29f6601e3949fe5b198c19f6f"
     },
     {
       "path": "RS/THIRD_PARTY_MODELS.md",
-      "sha256": "946bbe58871f0c31eec1916be7b965ed0ddc3ee94d3efd7d4220867b14c762f8",
+      "sha256": "986aeb1797cf9cb8f204faeb75fa8fec611e9ee494ddfd1485c40ca2c6a8b1c8",
       "source_repository": "Yang-Ci/reBot_Arm_DigitalTwin_RS",
       "source_commit": "1bec88decc5bf7e28d5449b03805e5b4f39e6d5b",
       "source_sha256": "3da611aa4478ee2d77cab9ffe681dd59ab3893bddc92c28e1dc676013037f025",
