@@ -107,7 +107,7 @@ B601 腕部相机支架由 **B601-RS 和 B601-DM 通用**。模型、预览图�
 | 大小臂关节连接件右 | <img src="./Metal_Parts/images/02_Lower_Upper_Link_R.png" width="80"> | `02_Lower_Upper_Link_R.step` |铝合金5052  | 1 | CNC|  | 
 | 小臂与腕关节连接件左 | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_L.png" width="80"> | `02_Lower_Wrist_Link_L.step` |铝合金5052  | 1 | CNC|  | 
 | 小臂与腕关节连接件右 | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_R.png" width="80"> | `02_Lower_Wrist_Link_R.step` |铝合金5052  | 1 | CNC| | 
-| 齿轮连接器  | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | `02_Gear_Connector.step` |  铝合金5052  |  1 |  CNC |  |
+| 齿轮连接器  | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | [`02_Gear_Connector.step`](./Metal_Parts/02_Gear_Connector.step) |  铝合金5052  |  1 |  CNC | 旧版物料表曾用 `02-8MM.png` 作为此件的预览图。v1.1 总成只需一个齿轮连接器。 |
 | 齿条  | <img src="./Metal_Parts/images/Rack.png" width="80"> | `02_Rack.step` |  铝合金5052  |  2 |  CNC |  |
 | 连杆1  | <img src="./Metal_Parts/images/Link1.png" width="80"> | `03_Link1.step` |  铝合金5052  |  1 |  CNC+钣金 | |
 | 连杆2  | <img src="./Metal_Parts/images/Link2.png" width="80"> | `03_Link2.step` |  铝合金5052  |  2 |  CNC+钣金 |  |

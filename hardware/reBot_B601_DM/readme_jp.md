@@ -115,7 +115,7 @@ B601 の手首カメラマウントは **B601-RS と B601-DM で共通**です�
 | 上下アームリンク右 | <img src="./Metal_Parts/images/02_Lower_Upper_Link_R.png" width="80"> | 02_Lower_Upper_Link_R.step | アルミニウム合金 5052 | 1 | CNC | |
 | 下アーム-手首リンク左 | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_L.png" width="80"> | 02_Lower_Wrist_Link_L.step | アルミニウム合金 5052 | 1 | CNC | |
 | 下アーム-手首リンク右 | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_R.png" width="80"> | 02_Lower_Wrist_Link_R.step | アルミニウム合金 5052 | 1 | CNC | |
-| ギアコネクタ | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | 02_Gear_Connector.step | アルミニウム合金 5052 | 1 | CNC | |
+| ギアコネクタ | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | [`02_Gear_Connector.step`](./Metal_Parts/02_Gear_Connector.step) | アルミニウム合金 5052 | 1 | CNC | 旧版の部品表では、この部品の画像に `02-8MM.png` を使用していました。v1.1 の組み立てに必要なギアコネクタは1個です。 |
 | ラック | <img src="./Metal_Parts/images/Rack.png" width="80"> | 02_Rack.step | アルミニウム合金 5052 | 2 | CNC | |
 | リンク 1 | <img src="./Metal_Parts/images/Link1.png" width="80"> | 03_Link1.step | アルミニウム合金 5052 | 1 | CNC + 板金 | |
 | リンク 2 | <img src="./Metal_Parts/images/Link2.png" width="80"> | 03_Link2.step | アルミニウム合金 5052 | 2 | CNC + 板金 | |

@@ -116,7 +116,7 @@ Los soportes de cámara de muñeca B601 son comunes a **B601-RS y B601-DM**. Los
 | Eslabón derecho entre brazo superior e inferior | <img src="./Metal_Parts/images/02_Lower_Upper_Link_R.png" width="80"> | 02_Lower_Upper_Link_R.step | Aleación de aluminio 5052 | 1 | CNC | |
 | Eslabón izquierdo entre brazo inferior y muñeca | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_L.png" width="80"> | 02_Lower_Wrist_Link_L.step | Aleación de aluminio 5052 | 1 | CNC | |
 | Eslabón derecho entre brazo inferior y muñeca | <img src="./Metal_Parts/images/02_Lower_Wrist_Link_R.png" width="80"> | 02_Lower_Wrist_Link_R.step | Aleación de aluminio 5052 | 1 | CNC | |
-| Conector del engranaje | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | 02_Gear_Connector.step | Aleación de aluminio 5052 | 1 | CNC | |
+| Conector del engranaje | <img src="./Metal_Parts/images/02_Gear_Connector.png" width="80"> | [`02_Gear_Connector.step`](./Metal_Parts/02_Gear_Connector.step) | Aleación de aluminio 5052 | 1 | CNC | En la lista anterior, `02-8MM.png` era la imagen de este conector. El conjunto v1.1 lleva un solo conector de engranaje. |
 | Cremallera | <img src="./Metal_Parts/images/Rack.png" width="80"> | 02_Rack.step | Aleación de aluminio 5052 | 2 | CNC | |
 | Eslabón 1 | <img src="./Metal_Parts/images/Link1.png" width="80"> | 03_Link1.step | Aleación de aluminio 5052 | 1 | CNC + chapa metálica | |
 | Eslabón 2 | <img src="./Metal_Parts/images/Link2.png" width="80"> | 03_Link2.step | Aleación de aluminio 5052 | 2 | CNC + chapa metálica | |
